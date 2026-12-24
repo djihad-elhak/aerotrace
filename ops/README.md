@@ -3,7 +3,7 @@
 | Folder | What it does | Tested |
 | --- | --- | --- |
 | [`azure/`](azure) | Public demo on Azure Container Apps, with Terraform | Files validated against the azurerm 4.40 provider. **Not applied to a real account** |
-| [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) | Tests, image, update of Azure, check of the live site, return to the old image if it fails | Syntax checked. **Not run** |
+| [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) | Tests, image, update of Azure, check of the live site, return to the old image if it fails | Tests and image: run on GitHub. **The Azure part has not run yet** |
 | [`monitoring/`](monitoring) | Prometheus, 5 alerts, Grafana dashboard | Prometheus on live metrics: all 8 panels return data, 2 alerts have unit tests. **Grafana itself not started** |
 | [`eval/track.py`](../eval/track.py) | MLflow: records each evaluation, refuses a worse version | Run on the three real result files |
 | [`airflow/`](airflow) | Weekly update of the regulations | Run twice with Airflow 3.0.2 on the real source |
@@ -30,6 +30,12 @@ python eval/run_agent.py                 # 24 agent tasks, about 100 calls: most
 On 23 December 2026, Groq's page showed 10 requests a minute and 100 a day for each model. That is why the default setup has two models, a daily limit of 180 calls and 30 per visitor. **Check the current limits in your account.**
 
 **The published results belong to Qwen3-8B** (see [`eval/FINAL_TEST.md`](../eval/FINAL_TEST.md)). A different model gives different results. Do not present those numbers as the accuracy of the live site.
+
+**What your account allows.** Student accounts have limits on regions and processors. This reads them and changes nothing:
+
+```bash
+bash ops/azure/check.sh
+```
 
 **First time**
 
