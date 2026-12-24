@@ -6,6 +6,8 @@ An agent does tasks that take several steps, and a person approves its report. A
 
 ![Change impact of § 25.1309(b)](docs/img/impact.png)
 
+**Paper:** [AeroTrace: verifiable question answering and change impact analysis for airworthiness regulations](paper/main.pdf) (7 pages). `python paper/figures.py` redraws its result figures from `eval/results`.
+
 ## What it does
 
 | Function | How | Output |

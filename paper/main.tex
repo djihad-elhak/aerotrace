@@ -1,0 +1,329 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,graphicx,booktabs,tabularx,array,multirow,textcomp}
+\usepackage[a4paper,top=20mm,bottom=22mm,left=17mm,right=17mm,columnsep=7mm]{geometry}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{11pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt}{3pt}
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,backgrounds}
+\definecolor{ink}{HTML}{1C2733}\definecolor{blue}{HTML}{2F6690}\definecolor{red}{HTML}{C8553D}\definecolor{grey}{HTML}{8A949E}\definecolor{pale}{HTML}{E9EEF3}
+\usepackage[hidelinks,pdftitle={AeroTrace: verifiable question answering and change impact analysis for airworthiness regulations},pdfauthor={Djoud El Hak Belkhir}]{hyperref}
+\usepackage{url}\usepackage{balance}\urlstyle{same}
+\newcommand{\para}{\S\,}
+\newcommand{\ci}[2]{{\footnotesize[#1,\,#2]}}
+\tikzset{
+ box/.style={draw=ink,line width=.4pt,rounded corners=1.2pt,fill=white,align=center,font=\scriptsize,inner sep=3pt,minimum height=7.5mm},
+ model/.style={box,fill=blue!38}, rule/.style={box,fill=pale}, stopbox/.style={box,draw=red,fill=red!10},
+ flow/.style={-{Stealth[length=1.6mm]},line width=.45pt,draw=ink}, lab/.style={font=\tiny,text=ink,inner sep=1pt}}
+\setlength{\textfloatsep}{9pt plus 2pt}\setlength{\floatsep}{8pt plus 2pt}\setlength{\dbltextfloatsep}{9pt plus 2pt}
+\renewcommand{\topfraction}{.92}\renewcommand{\dbltopfraction}{.92}\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.8}
+\setcounter{dbltopnumber}{3}
+\begin{document}
+\twocolumn[{\begin{center}
+{\LARGE\bfseries AeroTrace: verifiable question answering and\\[3pt] change impact analysis for airworthiness regulations\par}
+\vspace{9pt}{\large Djoud El Hak Belkhir\par}\vspace{3pt}
+{\small Master 2 Data, Knowledge and Hybrid AI, Universit\'e Paris-Saclay, Gif-sur-Yvette, France\quad \texttt{djoudelhak@gmail.com}\par}
+\vspace{9pt}
+\begin{minipage}{.9\textwidth}\small
+\textbf{Abstract.} Engineers who certify aircraft need answers that can be traced to one paragraph of the rules, and a clear refusal when the rules are silent. We present AeroTrace, an open system over 1,369 sections of the US airworthiness regulations (14 CFR parts 1 and 21 to 45). It combines hybrid retrieval over the legal hierarchy, a language model that writes short claims tied to numbered passages, rules that check each claim against its source, a graph of 1,914 paragraph-level citations for change impact, and private documents whose access rights are applied before the search. We evaluated the answers on 149 new questions, 60 of them unanswerable, frozen with their analysis plan before any model saw them. The first design failed this test: it answered 17 of the 60 unanswerable questions, against 5 for a plain retrieval-augmented baseline that was told it may refuse, with the same 83 of 89 correct answers. Two causes explain the gap: the system showed the closest passage when no claim survived, and its prompt did not let the model refuse. With both corrected, the same saved outputs give 4 false answers and 80 correct ones, a result that still needs new questions. Permission to refuse mattered more than checking the text. For change impact, plain text similarity restricted to the same part finds 54\% of hidden links in ten suggestions, more than a learned model (49\%). The system runs offline on a processor, and a public version is online.\\[4pt]
+\textbf{Keywords:} retrieval-augmented generation, refusal, claim verification, airworthiness, traceability, change impact.
+\end{minipage}\end{center}\vspace{8pt}}]
+
+\section{Introduction}
+An aircraft is certified against thousands of requirements. An engineer who asks ``how long must the emergency lights work?'' needs the number, the paragraph that sets it (\para25.812(i)) and the certainty that no other rule was mixed in. When the answer is not in the text, the only useful reply is that it is not there. The same engineer also needs the opposite direction: if one paragraph changes, which others must be looked at again?
+
+Large language models with retrieval \cite{lewis2020} are a natural tool for the first task, but retrieval does not remove errors. In a preregistered study of commercial legal research tools, products described as free of hallucinations still produced them in more than 17\% of cases \cite{magesh2025}. Regulations add their own difficulties: the same subject is treated separately for airplanes, rotorcraft and engines; meaning depends on parent paragraphs; and a wrong number is worse than no number.
+
+This paper describes AeroTrace, a complete system for these tasks, and what happened when we tested it. Our contributions are:
+\begin{enumerate}
+\item a pipeline in which a language model writes claims and deterministic rules decide which are shown (Section~\ref{sec:method});
+\item an evaluation on questions with \emph{and without} an answer, whose second part was frozen in advance and contradicted our first design (Sections~\ref{sec:protocol} and \ref{sec:final});
+\item an analysis of where false answers come from, showing that permission to refuse matters more than verification for this model (Section~\ref{sec:causes});
+\item a paragraph-level impact analysis judged on two kinds of real links, where a simple rule beats a learned model (Section~\ref{sec:impact});
+\item an open implementation with private documents, traceability, an agent, an offline mode and a public deployment (Sections~\ref{sec:other} and \ref{sec:system}).
+\end{enumerate}
+
+\begin{figure*}[t]\centering
+\begin{tikzpicture}[node distance=5mm and 4.4mm]
+\node[box] (q) {Question};
+\node[rule,right=of q] (route) {Route by\\aircraft type};
+\node[rule,right=6mm of route,yshift=5.6mm,minimum width=17mm] (bm) {BM25\\50 best};
+\node[rule,right=6mm of route,yshift=-5.6mm,minimum width=17mm] (em) {Embeddings\\50 best};
+\node[rule,right=29mm of route] (rrf) {Rank\\fusion};
+\node[rule,right=of rrf] (ce) {Cross-encoder\\reads 30, keeps 5};
+\node[model,right=of ce] (llm) {Language model\\0 to 3 claims,\\each with a source};
+\node[rule,right=of llm] (chk) {Claim checks\\1 to 6};
+\node[box,right=5mm of chk,yshift=5.6mm] (ans) {Claims and\\official text};
+\node[stopbox,right=5mm of chk,yshift=-5.6mm] (ref) {No checked\\answer};
+\draw[flow] (q)--(route); \draw[flow] (route.east)--(bm.west); \draw[flow] (route.east)--(em.west);
+\draw[flow] (bm.east)--(rrf.west); \draw[flow] (em.east)--(rrf.west);
+\draw[flow] (rrf)--(ce); \draw[flow] (ce)--(llm); \draw[flow] (llm)--(chk);
+\draw[flow] (chk.east)--(ans.west); \draw[flow] (chk.east)--(ref.west);
+\node[rule,below=8mm of em] (idx) {3,654\\passages};
+\node[rule,left=6mm of idx] (par) {Hierarchy\\parser};
+\node[box,left=6mm of par] (reg) {14 CFR text\\1,369 sections};
+\node[box,right=12mm of idx] (priv) {Private files that\\this person may read};
+\node[rule,below=5mm of idx] (gr) {1,914\\citations};
+\node[rule,right=12mm of gr] (imp) {Impact: paragraphs that cite it, that cite those,\\similar sections, test sheets};
+\node[box,right=8mm of imp] (chg) {Changed\\paragraph};
+\draw[flow] (reg)--(par); \draw[flow] (par)--(idx); \draw[flow] (par.south)|-(gr.west);
+\draw[flow] (idx)--(em); \draw[flow] (priv)--(idx); \draw[flow] (gr)--(imp); \draw[flow] (chg)--(imp);
+\end{tikzpicture}
+\caption{The system. The answer path is above, the impact path below. Only the blue step writes text; the grey steps are rules or fixed scoring models.}\label{fig:arch}
+\end{figure*}
+
+\section{Related work}
+\textbf{Attributed generation.} Asking a model to cite its evidence is now common; ALCE \cite{gao2023} and attributed question answering \cite{bohnet2022} measure whether citations support the text. We keep the citation unit very small (one paragraph) and use rules rather than a second model to check it, so that each decision can be explained and replayed.
+
+\textbf{Unanswerable questions.} SQuAD~2.0 \cite{rajpurkar2018} showed that systems which look accurate fail when some questions have no answer. We follow the same idea with traps that a regulation reader would meet.
+
+\textbf{Regulatory text.} RIRAG \cite{gokhan2024} introduced a large question set over financial regulation. Closest to our domain, Zheng et al.\ \cite{zheng2025} apply retrieval-augmented generation to airworthiness regulations and report accuracy on 4,688 question--answer pairs; we found no test on unanswerable questions in it, which are our focus.
+
+\textbf{Traceability and impact.} Recovering links between requirements and other artefacts from their text has a long history \cite{antoniol2002,clelandhuang2014}, including the use of intermediate artefacts \cite{rodriguez2021}. We reuse two public projects from that line of work to measure our link suggestions.
+
+\section{Corpus}\label{sec:corpus}
+We use the text of 14 CFR as amended to 24 July 2026, parts 1, 21, 23, 25 to 27, 29, 33 to 36, 39, 43 and 45. It is in the public domain. Appendices are missing from our source, which matters later.
+
+\textbf{Hierarchy.} A parser rebuilds the structure (a)(1)(i)(A) from the running text, so every passage has an exact address. Text is split on this structure, never on length alone: a chunk is a paragraph with what is under it, up to 200 words, and repeats the opening words of its parents, because ``(2) four pounds'' means nothing alone. This gives 3,654 chunks from 1,369 sections.
+
+\textbf{Citations.} References between paragraphs (``as required by \para25.571(b)'', ``paragraph (c) of this section'') are resolved into a directed graph of 1,914 citations.
+
+\section{Method}\label{sec:method}
+Figure~\ref{fig:arch} shows the two paths. Everything except one step is deterministic or a frozen scoring model.
+
+\subsection{Retrieval}
+A few patterns send a question that names a product (``transport rotorcraft'', ``propeller'') to its parts. Abbreviations are expanded with definitions read from \para1.2 itself. Two rankings are then computed: BM25 \cite{robertson2009} and the cosine similarity of MiniLM sentence embeddings \cite{reimers2019,wang2020}. They are merged by reciprocal rank fusion \cite{cormack2009},
+\begin{equation}
+F(d)=\sum_{r\in\{\text{words},\,\text{meaning}\}}\frac{1}{60+\operatorname{rank}_r(d)},
+\end{equation}
+where $\operatorname{rank}_r(d)$ is the position of passage $d$ in ranking $r$. A cross-encoder \cite{nogueira2019} reads the 30 best candidates with the question and keeps five. Its score is comparable between questions, so it can also say how relevant the best passage is.
+
+\subsection{Generation}
+The model receives the five passages, numbered S1 to S5, and returns a JSON list of at most three claims, each with the number of its passage. Where the server supports it, decoding is constrained to a schema in which the source is an enumeration: the model cannot cite a passage that it was not given.
+
+\subsection{Claim checks}
+Each claim $c$ with its passage $p$ goes through six rules, in order:
+\begin{enumerate}
+\item its source exists;
+\item the sentence is finished;
+\item every number in $c$ is in $p$, after normalisation (``eight'' = 8, ``2,000'' = 2000, labels and section numbers ignored);
+\item enough of its words come from the passage,
+\begin{equation}
+s(c,p)=\frac{|W(c)\cap W(p)|}{|W(c)|}\ge 0.6,
+\end{equation}
+where $W(\cdot)$ is the set of content words;
+\item it adds no negation that $p$ does not have;
+\item it answers the question: the cross-encoder scores the claim, with its section title, at 0.25 or more.
+\end{enumerate}
+A claim that fails is deleted and shown struck through with its reason. The last rule exists because a true sentence can belong to another case: ``4 pounds'' is a real bird mass, but not for the empennage. The rules compare words and numbers, not meaning; Section~\ref{sec:limits} returns to this.
+
+\subsection{Refusal: three rules and a correction}\label{sec:rules}
+We compared ways to decide when to answer. \emph{Rule A}, the first design, refuses when the best passage scores below 0.25, a threshold set on 38 development questions. \emph{Rule B} answers if a claim survives the checks, and otherwise shows the best passage if it scores 0.25 or more. \emph{Rule C} answers only with surviving claims. In A and B, when no claim survives, the user sees the closest passage. The \emph{corrected} system, designed after the final test, uses rule C and a prompt that adds one sentence: \emph{if the passages do not answer the question, return no claims}.
+
+\subsection{Change impact}
+For a changed paragraph the system lists, from certain to suggested: (i) paragraphs that cite it; (ii) paragraphs that cite those; (iii) sections with no citation, ranked by BM25 similarity, same part first, with all citations masked from the text. Test sheets linked to any of them are marked for review or a new run.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[node distance=5mm and 5mm]
+\node[box] (t) {Task}; \node[model,right=of t] (d) {Model chooses\\the next step};
+\node[rule,right=9mm of d] (a) {search, read,\\impact, compare};
+\node[model,below=7mm of d] (w) {Model writes\\claims}; \node[rule,right=9mm of w] (c) {Checks 1 to 5};
+\node[box,below=6mm of c] (r) {Report}; \node[box,left=9mm of r] (h) {A person\\approves};
+\draw[flow] (t)--(d); \draw[flow] ($(d.east)+(0,1.2mm)$)--($(a.west)+(0,1.2mm)$); \draw[flow] ($(a.west)-(0,1.2mm)$)--($(d.east)-(0,1.2mm)$);
+\draw[flow] (d)--node[lab,left]{done, or 6 steps}(w); \draw[flow] (w)--(c);
+\draw[flow,draw=red] (c.north)--++(0,2.6mm)-|node[lab,pos=.22,above]{all removed, once}($(w.north)+(4mm,0)$);
+\draw[flow] (c)--(r); \draw[flow] (r)--(h);
+\end{tikzpicture}
+\caption{The agent. The tools can only read. Lists and differences are computed, so the model cannot forget a line or invent one.}\label{fig:agent}
+\end{figure}
+
+\subsection{Agent}
+Longer tasks (``if \para25.1309(b) changes, what else must I check?'') are given to an agent built as a state machine (Fig.~\ref{fig:agent}). The model chooses among four read-only tools, for at most six steps, then writes claims from the paragraphs it opened. Text returned by a tool is treated as evidence, never as an instruction, and nothing is saved until a person approves it.
+
+\subsection{Private documents and traceability}\label{sec:private}
+Engineers also ask about their own specifications and test reports. For each question the index is built only from the passages that the person may read: a forbidden passage is never scored, counted or sent to a model. By default, the text of private documents is not sent to a model outside the network. From the same files the system reads requirements, components, tests and anomalies, links them when the text states it, reports what is failed or untested, and proposes up to three requirements for a test that names none. A person confirms or rejects each proposal.
+
+\section{Evaluation protocol}\label{sec:protocol}
+\textbf{Questions.} Passages were drawn at random by part and one question was written for each, avoiding the wording of the rule. A question is \emph{correct} when every key fact, stored as a pattern, appears in the shown answer. A script checks that each fact is in the source and is not given away by the question. Unanswerable questions are realistic traps: a limit that the rules do not set, a rule of another part of the CFR, a European rule, data of one product, or a table in a missing appendix.
+
+\textbf{Two tests.} The \emph{first test} has 56 answerable and 20 unanswerable questions; 38 others served for development. After it, we wrote 149 new questions for a \emph{final test}, 89 answerable and 60 unanswerable. The questions (with their SHA-256), prompts, thresholds, the six comparisons and the rule for adopting a new design were frozen in a dated document before any model answered them.
+
+\textbf{Systems.} Every system uses the same model and the same five passages. \emph{Plain RAG} has no threshold and no check. In the final test it is told that it may return no claim, which makes it a stronger and fairer baseline than in the first. The model is Qwen3-8B \cite{qwen2025} in 16-bit precision on two T4 GPUs.
+
+\textbf{Statistics.} We give 95\% Wilson intervals for proportions of the final test and bootstrap intervals elsewhere, exact McNemar tests \cite{mcnemar1947} for paired answers, and Holm's correction \cite{holm1979} over the six planned comparisons.
+
+\section{Results: answers}
+\subsection{Retrieval}
+Words and meaning fail on different questions, so their fusion puts the right paragraph in the first five for 91\% of questions, against 84\% for each alone (Fig.~\ref{fig:retrieval}). The cross-encoder and routing mostly improve the first place (68\%). The cost is about 1.5\,s per question on two processor cores, nearly all in the cross-encoder.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/retrieval}
+\caption{Right paragraph found on the 56 answerable questions of the first test, adding one stage at a time. Bars: 95\% bootstrap intervals.}\label{fig:retrieval}\end{figure}
+
+\subsection{First test: a flattering result}
+On the first test AeroTrace answered 49 of 56 questions correctly and none of the 20 unanswerable ones; plain RAG answered 52 and 7 (Table~\ref{tab:first}). The language model alone was right for 15 of 56 and answered 15 of the 20 traps. Taken alone, this table says that the design works. It has two weaknesses that we had written down: the traps were easy, and plain RAG had not been told that it may refuse. For the two smaller models it could not: their output format required a claim.
+
+\begin{table}[t]\centering\small
+\caption{First test: correct answers (of 56) and false answers (of 20).}\label{tab:first}
+\setlength{\tabcolsep}{3.6pt}\begin{tabular}{@{}lcccccc@{}}\toprule
+& \multicolumn{2}{c}{Qwen3-0.6B}&\multicolumn{2}{c}{Qwen3-4B}&\multicolumn{2}{c}{Qwen3-8B}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+& corr. & false & corr. & false & corr. & false\\\midrule
+Model alone & 2 & 13 & 9 & 8 & 15 & 15\\
+Plain RAG & 42 & 20$^\dagger$ & 46 & 19$^\dagger$ & \textbf{52} & 7\\
+AeroTrace, rule A & 44 & 0 & 45 & 0 & 49 & \textbf{0}\\\midrule
+Best passage only & 39 & 0 & 39 & 0 & 39 & 0\\\bottomrule
+\end{tabular}\\[2pt]{\footnotesize $^\dagger$ The output format did not allow a refusal.}
+\end{table}
+
+\subsection{Final test: the design does not hold}\label{sec:final}
+Figure~\ref{fig:final} gives the frozen test. Correct answers do not differ between systems (81 to 83 of 89 with a model). False answers do. Rule A answered 16 of 60 unanswerable questions and plain RAG only 5: AeroTrace was worse on 12 questions and better on 1 (Table~\ref{tab:tests}). Rule C cut the false answers of rule A from 16 to 7 but missed the limit that we had set (corrected $p=0.059$). By the frozen decision rule, rule B had to be adopted; it changes one question in each direction, which is no real improvement.
+
+\begin{figure*}[t]\centering\includegraphics[width=.97\textwidth]{figures/final}
+\caption{Final test, 149 frozen questions, Qwen3-8B. Numbers are counts; bars are 95\% Wilson intervals. * The corrected system was designed afterwards and scored on the outputs saved during the test: a hint, not a confirmation.}\label{fig:final}\end{figure*}
+
+\begin{table}[t]\centering\small
+\caption{Planned comparisons of the final test. ``More'' and ``less'' count questions where only one of the two systems gave the outcome.}\label{tab:tests}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccc@{}}\toprule
+Comparison & Outcome & More & Less & $p$ & $p$ (Holm)\\\midrule
+A vs plain RAG & correct & 2 & 3 & 1 & 1\\
+ & false answer & \textbf{12} & 1 & 0.003 & \textbf{0.021}\\
+C vs A & correct & 1 & 2 & 1 & 1\\
+ & false answer & 1 & 10 & 0.012 & 0.059\\
+B vs A & correct & 1 & 0 & 1 & 1\\
+ & false answer & 1 & 0 & 1 & 1\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Where the false answers come from}\label{sec:causes}
+\textbf{Showing a passage is answering.} Of the 17 false answers of rule B, 10 contain no claim at all: the checks had removed everything, and the interface fell back to the closest passage (Fig.~\ref{fig:anatomy}, right). A reader takes an official paragraph shown under a question as its answer, and so does our score.
+
+\textbf{A score is not an answerability test.} The best passage separates the two kinds of questions well overall (area under the curve 0.975, Fig.~\ref{fig:threshold}), yet the threshold 0.25 lets 17 of 60 traps through. A higher threshold would not repair this: at 3, six traps still pass and eight real questions are lost. The hard cases are questions whose \emph{subject} is in the rules while the \emph{answer} is not. Seven of the 11 questions on limits that the rules do not set fooled rule B, and none fooled the model that was allowed to refuse (Fig.~\ref{fig:anatomy}, left).
+
+\textbf{Permission is the largest effect.} With the sentence that allows an empty list, the same model wrote a claim for only 5 of the 60 traps, before any check. Of the four errors that remain in the corrected system, three concern missing appendices, where a rule that \emph{mentions} the appendix looks like an answer.
+
+\begin{figure*}[t]\centering\includegraphics[width=.97\textwidth]{figures/anatomy}
+\caption{Anatomy of the false answers. Left: by kind of trap, with the number of questions of each kind. Right: from rule B to the corrected system. The two blue bars use the prompt that lets the model refuse; without checks, it is plain RAG. * Scored afterwards.}\label{fig:anatomy}\end{figure*}
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/threshold}
+\caption{Score of the best passage in the final test. Left: distribution. Right: share of questions that pass each threshold. Dashed: 0.25, fixed on development questions.}\label{fig:threshold}\end{figure}
+
+
+\begin{table*}[t]\centering\small
+\caption{Four outcomes of the corrected system on the final test, chosen to show each kind of behaviour.}\label{tab:examples}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{45mm}>{\raggedright\arraybackslash}Xp{37mm}@{}}\toprule
+Question & What the model wrote & Outcome\\\midrule
+What does IFSD stand for? & ``IFSD means in-flight shutdown.'' \para1.2 & Kept, correct\\[2pt]
+Which ATA chapter covers landing gear? \emph{(An industry standard)} & Three claims, such as ``\para29.477 Landing gear arrangement applies to landing gear with two wheels aft, and one or more wheels forward, of the center of gravity.'' & Deleted, rightly: they do not answer the question\\[2pt]
+For which range of pilot heights must the cockpit controls of a transport airplane move freely? & ``The cockpit controls must move freely for pilots ranging from 5$'$2$''$ to 6$'$3$''$ in height.'' & Deleted, wrongly: only 57\% of its words are in the source\\[2pt]
+What liquid water content defines continuous maximum icing at 0\,$^\circ$C? \emph{(In a missing appendix)} & ``The Continuous Maximum icing conditions defined in Appendix C of part 25 of this chapter for turbojet, turbofan, and turboprop engines include a 40 percent liquid water content margin.'' \para33.68(b)(2)(ii) & Kept, wrongly: the subject is right, the value is not there\\\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{What the checks are worth}
+In the corrected system the model wrote 115 claims for the 149 questions and the checks deleted 14: 13 as not answering the question and one for lack of shared words. This removed one of the five false answers and cost three correct ones, deleted wrongly (Table~\ref{tab:examples}). The difference with plain RAG is not significant in either direction (correct: 0 against 3, $p=0.25$; false: 0 against 1). With this model and these questions, \textbf{we cannot show that the checks reduce errors}. What they add for certain is a reason for each deleted sentence, and a guarantee on numbers and sources that does not depend on the model. They matter more when the model is weak: offline, with a 0.6-billion-parameter model that is allowed to refuse, they brought false answers from 4 to 0 of 60, for four correct answers lost (20 to 16 of 89).
+
+\section{Results: change impact}\label{sec:impact}
+\textbf{Two kinds of truth.} (A) \emph{Hidden links}: the citations written by the regulator are masked, and the system must find the linked sections again, for 356 held-out sections. (B) \emph{Co-amendment}: sections really changed by the same FAA amendment, for 188 amendments of 2 to 25 sections; from one, find the others.
+
+\textbf{Similarity wins.} A logistic regression over six features (words, embeddings, titles, subpart, distance, part) is clearly better than neighbouring section numbers, but BM25 with the same part first is better still on hidden links in the first ten: 54\% against 49\%, a difference of 5 points \ci{2}{9} (Fig.~\ref{fig:impact}). We therefore deploy the simple rule. With explicit citations first, it finds 54\% of the sections that were really amended together in ten suggestions.
+
+\textbf{Paragraphs, not sections.} Following citations at the level of the paragraph instead of the whole section leaves 5,092 items to review instead of 7,096, 28\% fewer. For the safety paragraph \para25.1309(b), the graph gives nine paragraphs that cite it and three that cite those.
+
+\begin{figure*}[t]\centering\includegraphics[width=.97\textwidth]{figures/impact}
+\caption{Share of linked sections found among the first suggestions. Bars: 95\% bootstrap intervals. In B, all sections of an amendment are nearly always in the same part, so both BM25 variants coincide.}\label{fig:impact}\end{figure*}
+
+\section{Results: documents, agent, offline}\label{sec:other}
+\textbf{Reading links.} On the three PDF files of a published project, the reader found the 144 stated links and one that does not exist. It was improved while looking at these files, so this shows that it works on them, not how it does on others.
+
+\textbf{Suggesting links.} The method was chosen on one public project (requirements at two levels, 79 items) and judged on another (25 tests, 41 requirements). Averaging the similarity of words and meaning puts a right requirement among three suggestions for 92\% of the tests \ci{80}{100}; chance would put one first for 5\%.
+
+\textbf{Access rights.} It is often said that filtering after the search loses results. With each section playing a private document and readers allowed 1 to 100\% of them, we found no difference in finding the right passage (99\% for both at 1, 5 and 20\%). Filtering afterwards did leave fewer passages (2.3 of 5 for a reader of 1\%). The reason to filter first is therefore safety, not accuracy: forbidden text never enters the computation.
+
+\textbf{Agent.} On 24 tasks scored by code (does the result rest on the right paragraphs?), the smallest model passes 14: 5 of 6 impact tasks and 4 of 4 tasks outside the rules, but 2 of 6 comparisons and none of the two that need several rules. Its usual error is a badly filled tool. Larger models have been tried by hand only.
+
+\textbf{Offline.} The 0.6B model answers in a median of 9\,s on two processor cores, with 18\% of answers correct: it refuses most questions. It proves that the chain runs disconnected. Real use needs a larger model inside the network.
+
+\section{System and deployment}\label{sec:system}
+\begin{figure*}[t]\centering
+\includegraphics[height=48mm]{figures/screen-ask}\hfill\includegraphics[height=48mm]{figures/screen-trace}
+\caption{The website. Left: an answer, its citation, the scores of the passages and where the rules apply on the aircraft. Right: from rule to requirement, test and anomaly, for two invented documents; the failed test and the untested requirements are marked.}\label{fig:site}\end{figure*}
+
+\textbf{Application.} The website (Fig.~\ref{fig:site}) is a React client over a FastAPI server and PostgreSQL. It streams each stage of an answer, runs the agent, holds documents and their readers, and keeps the experiments of this paper with a blind review page. Every push is tested, built, published and deployed, then the live site is checked. The public version runs on Azure Container Apps and sleeps when unused.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[node distance=4.5mm and 6mm]
+\node[box] (u) {Internet}; \node[rule,right=7mm of u] (p) {HTTPS\\proxy}; \node[model,right=6mm of p] (l) {Website\\2 machines};
+\node[box,right=10mm of l,yshift=6.5mm] (db) {PostgreSQL}; \node[box,right=10mm of l,yshift=-6.5mm] (kv) {Key Vault};
+\node[box,below=12mm of p] (adm) {Engineer}; \node[rule,right=6mm of adm] (az) {Azure checks\\and records}; \node[box,right=8mm of az] (api) {Cluster\\control};
+\draw[flow] (u)--(p); \draw[flow] (p)--(l); \draw[flow] (l.east)--node[lab,above,sloped]{token}(db.west); \draw[flow] (l.east)--(kv.west);
+\draw[flow] (adm)--(az); \draw[flow] (az)--(api);
+\begin{scope}[on background layer]\node[fit=(p)(l)(db)(kv)(api),draw=grey,dashed,inner sep=2.6mm,label={[lab]above:private network}]{};\end{scope}
+\end{tikzpicture}
+\caption{The platform for private documents. Only the proxy is on the internet, and no password links the parts. Written as code and tested locally, not yet on Azure.}\label{fig:platform}
+\end{figure}
+
+\textbf{Platform for private documents.} A second configuration (Fig.~\ref{fig:platform}) keeps the database, the keys and the control of the cluster off the internet. The website proves its identity with a short-lived token instead of a password, and its database role cannot change a table or rewrite the activity log. A program tries, from inside the website, what an intruder would try. On a local Kubernetes cluster all ten attempts were refused, and two succeeded once the network rules were removed, so the program does detect a hole. This configuration has not yet run on Azure.
+
+\textbf{Offline.} In the disconnected mode every way out of the cluster is closed. New containers could still reach the outside for up to 0.9\,s before the network rules applied, so a guard holds each program back until all exits are shut.
+
+\begin{table}[t]\centering\small
+\caption{Checks of the running system.}\label{tab:system}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xl@{}}\toprule
+Check & Result\\\midrule
+Ways out open, offline mode & 0 of 5 (without rules: 5)\\
+Failed requests during an update & 0 of 11,947\\
+Failed requests, one copy deleted & 0 of 5,968\\
+Attacks refused inside the platform & 10 of 10\\
+Automated tests & 104 core, 109 website\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Limitations}\label{sec:limits}
+\textbf{The corrected system is not confirmed.} It was designed after seeing the final questions. It needs new ones, and we do not present 7\% as its error rate.
+
+\textbf{Questions and review.} The questions were written and reviewed by an AI assistant, not by an aviation expert. A pattern of key facts does not penalise a superfluous claim, and one model was run once.
+
+\textbf{Checks compare words, not meaning.} In use, we saw a kept sentence say that exemptions ``rely on'' a paragraph from which the rule in fact exempts them. All its words were in the source.
+
+\textbf{Coverage.} Appendices are missing, and three of the four remaining false answers come from there. Amended sections are searched in today's text, which already contains the amendment, so results on a future change may be lower. The test sheets and the documents of the demonstration are invented.
+
+AeroTrace is a research tool. It is not a means of compliance.
+
+\section{Conclusion}
+AeroTrace answers questions on airworthiness rules with a citation for each sentence, refuses with a reason, and follows a change through the text. Its first design looked perfect on a first test and lost to a simple baseline on a harder one that had been fixed in advance. The analysis of that failure is the main result: the right to say nothing, given to the model in one sentence, removed more false answers than a threshold and a set of checks, and an interface that shows a passage ``for information'' is giving an answer. The next steps are new questions reviewed by an engineer, the missing appendices, and a check of meaning.
+
+\section*{Availability}
+Code, questions, frozen protocol, raw outputs and the scripts of every figure: \url{https://github.com/djihad-elhak/aerotrace} (MIT). Public version: \href{https://aerotrace.salmondune-c2fb5e72.germanywestcentral.azurecontainerapps.io/}{\underline{live site}}.
+
+\section*{Use of AI}
+An AI assistant was used to write code, to write and review the test questions, and to draft this text. All numbers come from the scripts and result files in the repository.
+
+\balance\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1.5pt}
+\bibitem{lewis2020} P. Lewis et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. In \emph{NeurIPS}, 2020.
+\bibitem{magesh2025} V. Magesh, F. Surani, M. Dahl, M. Suzgun, C. D. Manning and D. E. Ho. Hallucination-free? Assessing the reliability of leading AI legal research tools. \emph{Journal of Empirical Legal Studies}, 22(2):216--242, 2025.
+\bibitem{gao2023} T. Gao, H. Yen, J. Yu and D. Chen. Enabling large language models to generate text with citations. In \emph{EMNLP}, pages 6465--6488, 2023.
+\bibitem{bohnet2022} B. Bohnet et al. Attributed question answering: evaluation and modeling for attributed large language models. arXiv:2212.08037, 2022.
+\bibitem{rajpurkar2018} P. Rajpurkar, R. Jia and P. Liang. Know what you don't know: unanswerable questions for SQuAD. In \emph{ACL}, 2018.
+\bibitem{gokhan2024} T. Gokhan, K. Wang, I. Gurevych and T. Briscoe. RIRAG: regulatory information retrieval and answer generation. arXiv:2409.05677, 2024.
+\bibitem{zheng2025} T. Zheng, S. Shen and C. Zeng. A retrieval-augmented generation method for question answering on airworthiness regulations. \emph{Electronics}, 14(16):3314, 2025.
+\bibitem{antoniol2002} G. Antoniol, G. Canfora, G. Casazza, A. De Lucia and E. Merlo. Recovering traceability links between code and documentation. \emph{IEEE Transactions on Software Engineering}, 28(10):970--983, 2002.
+\bibitem{clelandhuang2014} J. Cleland-Huang, O. Gotel, J. Huffman Hayes, P. M\"ader and A. Zisman. Software traceability: trends and future directions. In \emph{Future of Software Engineering}, 2014.
+\bibitem{rodriguez2021} A. D. Rodriguez, J. Cleland-Huang and D. Falessi. Leveraging intermediate artifacts to improve automated trace link retrieval. In \emph{ICSME}, 2021.
+\bibitem{robertson2009} S. Robertson and H. Zaragoza. The probabilistic relevance framework: BM25 and beyond. \emph{Foundations and Trends in Information Retrieval}, 3(4):333--389, 2009.
+\bibitem{reimers2019} N. Reimers and I. Gurevych. Sentence-BERT: sentence embeddings using Siamese BERT-networks. In \emph{EMNLP}, 2019.
+\bibitem{wang2020} W. Wang et al. MiniLM: deep self-attention distillation for task-agnostic compression of pre-trained transformers. In \emph{NeurIPS}, 2020.
+\bibitem{cormack2009} G. V. Cormack, C. L. A. Clarke and S. B\"uttcher. Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. In \emph{SIGIR}, 2009.
+\bibitem{nogueira2019} R. Nogueira and K. Cho. Passage re-ranking with BERT. arXiv:1901.04085, 2019.
+\bibitem{qwen2025} Qwen Team. Qwen3 technical report. arXiv:2505.09388, 2025.
+\bibitem{mcnemar1947} Q. McNemar. Note on the sampling error of the difference between correlated proportions or percentages. \emph{Psychometrika}, 12(2):153--157, 1947.
+\bibitem{holm1979} S. Holm. A simple sequentially rejective multiple test procedure. \emph{Scandinavian Journal of Statistics}, 6(2):65--70, 1979.
+\end{thebibliography}
+\end{document}
