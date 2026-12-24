@@ -16,10 +16,20 @@ capabilities: { drop: [ALL] }
 - { name: LAB_TRUST_PROXY, value: "true" }
 - { name: LAB_METRICS_PORT, value: "9100" }
 - { name: LAB_OFFLINE, value: {{ .Values.offline.enabled | quote }} }
+{{- if .Values.azure.enabled }}
+- { name: LAB_DATABASE_LOGIN, value: azure }
+- name: LAB_DATABASE_URL
+  value: "postgresql+psycopg://{{ .Values.azure.labRole }}@{{ .Values.azure.databaseHost }}/aerotrace?sslmode=verify-full&sslrootcert=/etc/ssl/certs/ca-certificates.crt"
+- { name: LAB_SECRET_KEY_FILE, value: /vault/secret-key }
+{{- else }}
 - name: LAB_DATABASE_URL
   valueFrom: { secretKeyRef: { name: {{ .Values.secretName }}, key: database-url } }
 - name: LAB_SECRET_KEY
   valueFrom: { secretKeyRef: { name: {{ .Values.secretName }}, key: secret-key } }
+{{- end }}
+{{- end }}
+{{- define "vault" -}}
+{ name: vault, csi: { driver: secrets-store.csi.k8s.io, readOnly: true, volumeAttributes: { secretProviderClass: {{ .Release.Name }}-{{ .class }} } } }
 {{- end }}
 {{- /* The model inside the cluster, by the address that Kubernetes gives, or the one of the values */ -}}
 {{- define "llm.env" -}}

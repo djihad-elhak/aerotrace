@@ -26,7 +26,7 @@ from .models import (
     Workspace,
 )
 from .security import hash_password, password_problem
-from .settings import SERVER_DIR
+from .settings import SERVER_DIR, read_key_files
 
 EXAMPLE_NOTES = [
     ("Does verification beat plain RAG?",
@@ -41,6 +41,7 @@ EXAMPLE = SERVER_DIR.parents[1] / "eval"
 
 def _password(email: str) -> str:
     """From LAB_ADMIN_PASSWORD (automation) or typed twice. Never a command-line argument."""
+    read_key_files()
     if value := os.environ.get("LAB_ADMIN_PASSWORD"):
         first = value
     else:
@@ -73,6 +74,22 @@ def create_owner(email: str, name: str, workspace: str) -> None:
         db.add(Membership(user_id=user.id, workspace_id=space.id, role="owner"))
         db.commit()
     print(f"Account {email} created. It owns the workspace “{workspace}”.")
+
+
+def first_setup(email: str) -> None:
+    """Each step looks for its own result, so a setup that was stopped halfway can go on."""
+    from .models import Document
+
+    def missing(what) -> bool:
+        with Session(get_engine()) as db:
+            return not db.scalar(select(what).limit(1))
+
+    if missing(User.id):
+        create_owner(email, "Owner", "AeroTrace")
+    if missing(QuestionSet.id):
+        load_example(email)
+    if missing(Document.id):
+        load_documents(email)
 
 
 def reset_password(email: str) -> None:
@@ -281,6 +298,16 @@ def main(argv: list[str] | None = None) -> None:
     ld = sub.add_parser("load-documents", help="load two invented documents, to try the feature")
     ld.add_argument("email")
     sub.add_parser("load-demo", help="fill the throwaway database of a public demo")
+    f = sub.add_parser("first-setup", help="first account, results, documents. Runs once")
+    f.add_argument("email")
+    d = sub.add_parser(
+        "prepare-database", help="create or update it, with a limited role for the website"
+    )
+    d.add_argument("--app-role", required=True)
+    d.add_argument(
+        "--app-id", default="", help="object id of its Azure identity, to create the role"
+    )
+    sub.add_parser("check-access", help="try what the website must not be able to do")
     c = sub.add_parser("check-offline", help="try to reach the internet: it must fail")
     c.add_argument("--wait", action="store_true", help="wait until every way out is closed")
     s = sub.add_parser("serve")
@@ -301,6 +328,19 @@ def main(argv: list[str] | None = None) -> None:
         load_documents(a.email)
     elif a.cmd == "load-demo":
         load_demo()
+    elif a.cmd == "first-setup":
+        first_setup(a.email)
+    elif a.cmd == "prepare-database":
+        from . import rights
+
+        rights.create_database(a.app_role, a.app_id)
+        migrate()
+        rights.give_rights(a.app_role)
+        print("Database ready.")
+    elif a.cmd == "check-access":
+        from . import access
+
+        sys.exit(access.main())
     elif a.cmd == "check-offline":
         from . import offline
 

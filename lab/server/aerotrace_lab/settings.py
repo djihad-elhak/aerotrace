@@ -1,7 +1,9 @@
 """Configuration, read from the environment (prefix LAB_). Unsafe production values stop startup."""
 
+import os
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -14,6 +16,7 @@ class Settings(BaseSettings):
 
     env: str = "development"  # "production" turns on secure cookies, HSTS, and hides the API docs
     database_url: str = f"sqlite:///{SERVER_DIR / 'lab.db'}"
+    database_login: Literal["", "azure"] = ""  # azure: a short-lived token, no password
     public_url: str = "http://127.0.0.1:8080"
     web_dir: Path = SERVER_DIR.parent / "web" / "dist"
     secret_key: str = "development-only-key"  # noqa: S105  encrypts two-factor secrets
@@ -66,6 +69,15 @@ class Settings(BaseSettings):
         return self
 
 
+def read_key_files() -> None:
+    """LAB_SECRET_KEY_FILE=/vault/x stands for LAB_SECRET_KEY, and so for every key and password.
+    A vault can then hand over a file, and the value never appears in the cluster's settings."""
+    for name, path in list(os.environ.items()):
+        if name.startswith(("LAB_", "AEROTRACE_")) and name.endswith(("_KEY_FILE", "_PASSWORD_FILE")):  # fmt: skip
+            os.environ[name.removesuffix("_FILE")] = Path(path).read_text("utf-8").strip()
+
+
 @lru_cache
 def get_settings() -> Settings:
+    read_key_files()
     return Settings()

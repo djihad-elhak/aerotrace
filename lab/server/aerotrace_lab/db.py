@@ -34,7 +34,13 @@ class Base(DeclarativeBase):
 def get_engine() -> Engine:
     url = get_settings().database_url
     if not url.startswith("sqlite"):
-        return create_engine(url, pool_pre_ping=True, pool_size=10, max_overflow=10)
+        pool = {"pool_pre_ping": True, "pool_size": 10, "max_overflow": 10}
+        engine = create_engine(url, **pool)
+        if get_settings().database_login == "azure":
+            from .azure_login import give_token
+
+            event.listen(engine, "do_connect", give_token)
+        return engine
     engine = create_engine(url, connect_args={"check_same_thread": False, "timeout": 15})
 
     @event.listens_for(engine, "connect")

@@ -1,3 +1,4 @@
+{{- if not .Values.azure.enabled }}
 # The database is updated once, before the new version starts
 apiVersion: batch/v1
 kind: Job
@@ -22,6 +23,7 @@ spec:
           command: [aerotrace-lab, migrate]
           env: {{- include "lab.env" . | nindent 12 }}
           securityContext: {{- include "container" . | nindent 12 }}
+{{- end }}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -31,8 +33,18 @@ spec:
   selector: { matchLabels: { app: lab } }
   strategy: { rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
   template:
-    metadata: { labels: { app: lab } }
+    metadata:
+      labels:
+        app: lab
+        {{- if .Values.azure.enabled }}
+        azure.workload.identity/use: "true"
+        {{- end }}
     spec:
+      {{- if .Values.azure.enabled }}
+      serviceAccountName: {{ .Release.Name }}-lab
+      topologySpreadConstraints:   # one copy on each machine: losing a machine does not stop the site
+        - { maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app: lab } } }
+      {{- end }}
       automountServiceAccountToken: false
       securityContext: {{- include "pod" . | nindent 8 }}
       {{- include "closed" . | nindent 6 }}
@@ -46,8 +58,12 @@ spec:
             {{- include "llm.env" (dict "root" . "url" .Values.lab.llmUrl "model" .Values.lab.llmModel) | nindent 12 }}
             {{- if and .Values.lab.llmUrl (not .Values.llm.enabled) }}
             - { name: AEROTRACE_LLM_EFFORT, value: {{ $.Values.lab.llmEffort | quote }} }
+            {{- if .Values.azure.enabled }}
+            - { name: AEROTRACE_LLM_KEY_FILE, value: /vault/llm-key }
+            {{- else }}
             - name: AEROTRACE_LLM_KEY
               valueFrom: { secretKeyRef: { name: {{ $.Values.secretName }}, key: llm-key, optional: true } }
+            {{- end }}
             {{- end }}
           ports: [{ name: http, containerPort: 8080 }, { name: metrics, containerPort: 9100 }]
           startupProbe:
@@ -61,8 +77,16 @@ spec:
           lifecycle: { preStop: { sleep: { seconds: 10 } } }
           resources: {{- toYaml .Values.lab.resources | nindent 12 }}
           securityContext: {{- include "container" . | nindent 12 }}
-          volumeMounts: [{ name: tmp, mountPath: /tmp }]
-      volumes: [{ name: tmp, emptyDir: {} }]
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+            {{- if .Values.azure.enabled }}
+            - { name: vault, mountPath: /vault, readOnly: true }
+            {{- end }}
+      volumes:
+        - { name: tmp, emptyDir: {} }
+        {{- if .Values.azure.enabled }}
+        - {{ include "vault" (dict "Release" .Release "class" "lab") }}
+        {{- end }}
 ---
 apiVersion: v1
 kind: Service
@@ -75,6 +99,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata: { name: {{ .Release.Name }}-lab }
 spec: { maxUnavailable: 1, selector: { matchLabels: { app: lab } } }
+{{- if .Values.ingress.enabled }}
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -89,3 +114,4 @@ spec:
   rules:
     - host: {{ .Values.host }}
       http: { paths: [{ path: /, pathType: Prefix, backend: { service: { name: {{ .Release.Name }}-lab, port: { name: http } } } }] }
+{{- end }}

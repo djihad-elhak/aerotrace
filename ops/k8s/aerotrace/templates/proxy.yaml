@@ -1,0 +1,85 @@
+{{- if .Values.proxy.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: {{ .Release.Name }}-proxy }
+data:
+  Caddyfile: |
+    {
+      http_port 8080
+      https_port 8443
+      admin off
+    }
+    {{ .Values.host }} {
+      {{ .Values.proxy.tls }}
+      encode zstd gzip
+      request_body {
+        max_size 21MB
+      }
+      reverse_proxy {{ .Release.Name }}-lab:80
+    }
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: {{ .Release.Name }}-certificates }
+spec: { accessModes: [ReadWriteOnce], resources: { requests: { storage: 1Gi } } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: {{ .Release.Name }}-proxy, labels: { app: proxy } }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }   # the disk of the certificates has one user at a time
+  selector: { matchLabels: { app: proxy } }
+  template:
+    metadata:
+      labels: { app: proxy }
+      annotations: { checksum/config: {{ list .Values.host .Values.proxy.tls | join " " | sha256sum }} }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {{- include "pod" . | nindent 8 }}
+      containers:
+        - name: caddy
+          image: {{ .Values.proxy.image }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          command: [caddy, run, --config, /etc/caddy/Caddyfile]
+          env: [{ name: XDG_DATA_HOME, value: /data }, { name: XDG_CONFIG_HOME, value: /tmp }]
+          ports: [{ name: http, containerPort: 8080 }, { name: https, containerPort: 8443 }]
+          readinessProbe: { tcpSocket: { port: https }, periodSeconds: 5 }
+          resources: { requests: { cpu: 50m, memory: 64Mi }, limits: { memory: 256Mi } }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL], add: [NET_BIND_SERVICE] }   # its program file does not start without it
+          volumeMounts: [{ name: config, mountPath: /etc/caddy }, { name: data, mountPath: /data }, { name: tmp, mountPath: /tmp }]
+      volumes:
+        - { name: config, configMap: { name: {{ .Release.Name }}-proxy } }
+        - { name: data, persistentVolumeClaim: { claimName: {{ .Release.Name }}-certificates } }
+        - { name: tmp, emptyDir: {} }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-proxy
+  annotations: { service.beta.kubernetes.io/azure-dns-label-name: {{ .Values.proxy.dnsLabel | quote }} }
+spec:
+  type: LoadBalancer
+  externalTrafficPolicy: Local   # keeps the real address of the visitor, for the limits on wrong passwords
+  selector: { app: proxy }
+  ports: [{ name: http, port: 80, targetPort: http }, { name: https, port: 443, targetPort: https }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: {{ .Release.Name }}-proxy }
+spec:
+  podSelector: { matchLabels: { app: proxy } }
+  policyTypes: [Ingress, Egress]
+  ingress: [{ ports: [{ port: http }, { port: https }] }]
+  egress:
+    - to: [{ podSelector: { matchLabels: { app: lab } } }]
+      ports: [{ port: http }]
+    - to: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: kube-system } }, podSelector: { matchLabels: { k8s-app: kube-dns } } }]
+      ports: [{ port: 53, protocol: UDP }, { port: 53, protocol: TCP }]
+    # The certificate authorities
+    - to: [{ ipBlock: { cidr: 0.0.0.0/0, except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16, 168.63.129.16/32] } }]
+      ports: [{ port: 443 }]
+{{- end }}

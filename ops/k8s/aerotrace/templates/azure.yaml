@@ -1,0 +1,125 @@
+{{- if .Values.azure.enabled }}
+{{- $a := .Values.azure }}
+# Two identities. The website cannot change the structure of its database, and the program that can
+# runs for a few seconds, during an update
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ .Release.Name }}-lab
+  annotations: { azure.workload.identity/client-id: {{ required "azure.labClientId" $a.labClientId }} }
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ .Release.Name }}-migrate
+  annotations:
+    azure.workload.identity/client-id: {{ required "azure.migrateClientId" $a.migrateClientId }}
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-5"
+    helm.sh/hook-delete-policy: before-hook-creation
+automountServiceAccountToken: false
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-migrate
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 6   # a new identity takes a few minutes to be known everywhere
+  template:
+    metadata: { labels: { app: lab-migrate, azure.workload.identity/use: "true" } }
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ .Release.Name }}-migrate
+      automountServiceAccountToken: false
+      securityContext: {{- include "pod" . | nindent 8 }}
+      containers:
+        - name: migrate
+          image: {{ .Values.lab.image }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          command: [aerotrace-lab, prepare-database, --app-role, {{ $a.labRole }}, --app-id, {{ $a.labObjectId | quote }}]
+          env:
+            {{- include "lab.env" . | nindent 12 | replace "LAB_SECRET_KEY_FILE, value: /vault/secret-key" "LAB_SECRET_KEY, value: this-program-does-not-use-the-secret-key" | replace (printf "://%s@" $a.labRole) (printf "://%s@" $a.migrateRole) }}
+          securityContext: {{- include "container" . | nindent 12 }}
+---
+{{- range $class, $keys := dict "lab" (list "secret-key") "setup" (list "secret-key" "owner-password") }}
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata: { name: {{ $.Release.Name }}-{{ $class }} }
+spec:
+  provider: azure
+  parameters:
+    clientID: {{ $a.labClientId }}
+    tenantId: {{ $a.tenantId }}
+    keyvaultName: {{ $a.vault }}
+    objects: |
+      array:
+        {{- if and $a.modelKey (eq $class "lab") }}{{ $keys = append $keys "llm-key" }}{{ end }}
+        {{- range $keys }}
+        - |
+          objectName: {{ . }}
+          objectType: secret
+        {{- end }}
+---
+{{- end }}
+{{- if $a.owner }}
+# The first account and the published results. Does nothing the second time
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-setup
+  annotations: { helm.sh/hook: "post-install,post-upgrade", helm.sh/hook-delete-policy: "before-hook-creation,hook-succeeded" }
+spec:
+  backoffLimit: 2
+  template:
+    metadata: { labels: { app: lab-setup, azure.workload.identity/use: "true" } }
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ .Release.Name }}-lab
+      automountServiceAccountToken: false
+      securityContext: {{- include "pod" . | nindent 8 }}
+      containers:
+        - name: setup
+          image: {{ .Values.lab.image }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          command: [aerotrace-lab, first-setup, {{ $a.owner | quote }}]
+          env:
+            {{- include "lab.env" . | nindent 12 }}
+            - { name: LAB_ADMIN_PASSWORD_FILE, value: /vault/owner-password }
+          securityContext: {{- include "container" . | nindent 12 }}
+          volumeMounts: [{ name: tmp, mountPath: /tmp }, { name: vault, mountPath: /vault, readOnly: true }]
+      volumes: [{ name: tmp, emptyDir: {} }, {{ include "vault" (dict "Release" .Release "class" "setup") }}]
+---
+{{- end }}
+# Nothing may leave unless a rule below says so
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: {{ .Release.Name }}-deny-out }
+spec: { podSelector: {}, policyTypes: [Egress] }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: {{ .Release.Name }}-names }
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: kube-system } }, podSelector: { matchLabels: { k8s-app: kube-dns } } }]
+      ports: [{ port: 53, protocol: UDP }, { port: 53, protocol: TCP }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: {{ .Release.Name }}-lab-out }
+spec:
+  podSelector: { matchExpressions: [{ key: app, operator: In, values: [lab, lab-migrate, lab-setup] }] }
+  policyTypes: [Egress]
+  egress:
+    - to: [{ ipBlock: { cidr: {{ required "azure.endpoints" $a.endpoints }} } }]   # the database
+      ports: [{ port: 5432 }]
+    # Microsoft's sign-in service and the language model, on the internet. Never a machine inside
+    - to: [{ ipBlock: { cidr: 0.0.0.0/0, except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16, 168.63.129.16/32] } }]
+      ports: [{ port: 443 }]
+{{- end }}

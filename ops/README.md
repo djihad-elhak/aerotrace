@@ -2,8 +2,9 @@
 
 | Folder | What it does | Tested |
 | --- | --- | --- |
-| [`azure/`](azure) | Public demo on Azure Container Apps, with Terraform | Plan tested with a simulated Azure (`terraform test`). **Not applied to a real account** |
-| [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) | Tests, image, update of Azure, check of the live site, return to the old image if it fails | Tests and image: run on GitHub. **The Azure part has not run yet** |
+| [`azure/`](azure) | Public demo on Azure Container Apps, with Terraform | Online since 24 December 2026 |
+| [`azure/platform/`](azure/platform) | Private cluster, database and vault, without passwords. One command to build, prove, delete | Plan, script and chart tested without Azure. **Not applied to a real account yet** |
+| [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) | Tests, image, update of Azure, check of the live site, return to the old image if it fails | Run many times. The return to the old image was never needed, so it is untested |
 | [`monitoring/`](monitoring) | Prometheus, 5 alerts, Grafana dashboard | Prometheus on live metrics: all 8 panels return data, 2 alerts have unit tests. **Grafana itself not started** |
 | [`eval/track.py`](../eval/track.py) | MLflow: records each evaluation, refuses a worse version | Run on the three real result files |
 | [`airflow/`](airflow) | Weekly update of the regulations | Run twice with Airflow 3.0.2 on the real source |
@@ -57,6 +58,44 @@ It turns on the services, finds a region that your account allows, keeps the Ter
 **First visit after a pause is slow**, because the site has to wake up. Open the link yourself a minute before an interview.
 
 The Terraform state holds the secret key and the key of the language model. It is in a storage account with no public access. Do not share it.
+
+### The secure platform
+
+The demo above is one public container. This is the same website as a company would run it on private documents: a private cluster, a private database, a private vault, and no password between them. It costs money while it exists, so one command builds it and one deletes it.
+
+```
+internet ──HTTPS──> Caddy ──> website (2 copies, 2 machines) ──private link──> PostgreSQL
+                                    │                         ──private link──> Key Vault
+                                    └──HTTPS──> Microsoft sign-in, language model
+you ──> Azure (checks and records who asks) ──> control of the cluster (no public address)
+```
+
+```bash
+bash ops/azure/platform/platform.sh check   # is the account ready? Creates nothing
+bash ops/azure/platform/platform.sh up      # builds it, or continues after a stop
+bash ops/azure/platform/platform.sh prove   # attacks it and prints what was refused
+bash ops/azure/platform/platform.sh down    # deletes everything
+```
+
+| Question | Answer |
+| --- | --- |
+| What is on the internet? | Ports 80 and 443 of Caddy. Not the database, the vault or the control of the cluster |
+| Where is the database password? | There is none. Kubernetes signs who the pod is, Microsoft gives it a token for about an hour, PostgreSQL accepts the token |
+| What if someone takes over the website? | They have its rights: read and write rows. They cannot change a table, rewrite the activity log, reach the cluster's control or the machine's keys (`aerotrace-lab check-access` tries) |
+| Who can change the tables? | Another identity, used for some seconds during an update |
+| Where are the keys? | In the vault, read as files. They are not in Kubernetes secrets, nor in Terraform's state |
+| Who can give orders to the cluster? | A Microsoft account that Azure allows. The shared administrator file is switched off |
+
+**Choices for a student account:** at most 6 processors, so 2 machines and room for a third during an update. Azure refuses new databases to some accounts in some regions, so the database can be in another region: the private link crosses regions.
+
+**Tested so far:** the plan against a simulated Azure, and the whole chart on k3s 1.32 with a real PostgreSQL. There, a program played Microsoft's sign-in service, a Kubernetes secret played the vault, and a small forwarder played Caddy (Caddy itself is tested on GitHub). Without the network rules, `check-access` finds two ways out, so it does see a hole. **Azure itself has not run this yet.**
+
+**Limits**
+
+- What a pod may reach on the internet is limited to port 443, not to names. That needs a paid firewall. For documents that must not leave, use the offline mode below: then nothing goes out.
+- The website can read every key of the vault, the first password of the owner included. Change that password after the first sign-in.
+- The free control plane has no promise of availability, and the proxy has one copy.
+- There is no company sign-in: this account cannot register an application with Microsoft.
 
 ## 2. MLflow: which version may be used
 

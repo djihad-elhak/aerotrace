@@ -46,7 +46,31 @@ offline:
   database: ""    # address of PostgreSQL, for example 10.0.0.5/32. Its URL must use the address
   databasePort: 5432
 
+# On Azure (ops/azure/platform). No password and no Kubernetes secret: each program has an identity,
+# and reads its keys from the vault as files
+azure:
+  enabled: false
+  tenantId: ""
+  vault: ""               # name of the Key Vault
+  databaseHost: ""
+  endpoints: ""           # addresses of the private links, for example 10.40.16.0/27
+  labClientId: ""         # identity of the website
+  labObjectId: ""
+  labRole: ""             # its name, and its role in the database
+  migrateClientId: ""     # identity that may change the structure of the database
+  migrateRole: ""
+  modelKey: true          # false when the vault holds no llm-key
+  owner: ""               # e-mail address of the first account, made with the vault's owner-password
+
+# Caddy in front of the website: gets and renews the HTTPS certificate by itself
+proxy:
+  enabled: false
+  image: docker.io/library/caddy:2-alpine
+  dnsLabel: ""            # Azure gives the name LABEL.REGION.cloudapp.azure.com
+  tls: ""                 # for tests: "tls internal"
+
 ingress:
+  enabled: true
   className: ""
   tlsSecret: ""   # name of the certificate secret
 

@@ -12,6 +12,9 @@ spec:
   policyTypes: [Ingress]
   ingress:
     - ports: [{ port: http }]
+      {{- if .Values.proxy.enabled }}
+      from: [{ podSelector: { matchLabels: { app: proxy } } }]
+      {{- end }}
     - from: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: {{ .Values.monitoringNamespace }} } } }]
       ports: [{ port: metrics }]
 ---

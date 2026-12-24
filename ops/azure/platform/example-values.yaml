@@ -1,0 +1,18 @@
+# Not a real platform: for the tests on GitHub. platform.sh makes the real values
+host: lab.example.org
+ingress: { enabled: false }
+answers: { enabled: false }
+proxy: { enabled: true, dnsLabel: aerotrace-test, tls: "tls internal" }
+lab: { llmUrl: "https://api.groq.com/openai/v1", llmModel: some-model, llmEffort: none }
+azure:
+  enabled: true
+  tenantId: 00000000-0000-0000-0000-000000000003
+  vault: kv-test
+  databaseHost: pg-test.postgres.database.azure.com
+  endpoints: 10.40.16.0/27
+  labClientId: 00000000-0000-0000-0000-000000000001
+  labObjectId: 00000000-0000-0000-0000-000000000002
+  labRole: id-aerotrace-lab
+  migrateClientId: 00000000-0000-0000-0000-000000000004
+  migrateRole: id-aerotrace-migrate
+  owner: someone@example.org
