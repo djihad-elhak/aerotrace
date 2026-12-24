@@ -38,6 +38,27 @@ def numbers(text: str) -> set[str]:
     return {f.rstrip("0").rstrip(".") if "." in f else f for f in found}
 
 
+# A sentence does not end with one of these
+HANGING = re.compile(r"\b(?:is|are|be|was|were|the|a|an|of|to|than|at|and|or|must|shall|may|with|for|in|on|by|from|that|which|if|when)\s*$", re.I)  # fmt: skip
+
+
+def finish(claim: str, source: str) -> str:
+    """A model sometimes stops in the middle of a sentence that it is copying. When the claim is the
+    beginning of a sentence of its own source, the rest is taken from there, word for word."""
+    claim = claim.strip()
+    if re.search(r"[.!?][)\"”’']?$", claim) or len(claim) < 40:
+        return claim
+    # Compare without spaces: the same slip also loses some
+    places = [i for i, c in enumerate(source) if not c.isspace()]
+    begun = re.sub(r"\s", "", claim).lower()
+    at = "".join(source[i] for i in places).lower().find(begun)
+    if at < 0:
+        return claim
+    end = re.compile(r"[.;](?=\s|$)").search(source, places[at + len(begun) - 1])
+    text = " ".join(source[places[at] : end.start() if end else len(source)].split())
+    return text + "." if len(text) <= 600 else claim
+
+
 @dataclass(frozen=True)
 class Verdict:
     supported: bool
@@ -51,7 +72,11 @@ def check_claim(claim: str, source: str | None, min_support: float) -> Verdict:
     words = {w for w in tokenize(normalize(claim)) if not w.replace(".", "").isdigit()}
     if not words:
         return Verdict(False, "empty claim", 0.0)
-    if re.search(r"(?:[—:-]|\.\.\.|…)\s*$", claim) or re.match(r"S\d+\b", claim.strip()):
+    if (
+        re.search(r"(?:[—:-]|\.\.\.|…)\s*$", claim)
+        or re.match(r"S\d+\b", claim.strip())
+        or HANGING.search(claim)
+    ):
         return Verdict(False, "incomplete statement", 0.0)
     source_norm = normalize(source)
     support = len(words & set(tokenize(source_norm))) / len(words)

@@ -1,6 +1,6 @@
 import pytest
 
-from aerotrace.verify import check_claim, normalize, numbers
+from aerotrace.verify import check_claim, finish, normalize, numbers
 
 SOURCE = (
     "(b)(1) The structure must withstand an 8-pound bird at sea level. "
@@ -19,6 +19,7 @@ SOURCE = (
         ("", False, "empty"),
         ("The structure must withstand—", False, "incomplete"),
         ("S1 § 25.631 Bird strike", False, "incomplete"),
+        ("The structure must withstand an 8-pound bird at", False, "incomplete"),
     ],
 )
 def test_check_claim(claim, ok, reason):
@@ -41,3 +42,18 @@ def test_labels_and_citations_are_not_values():
 
 def test_normalize():
     assert normalize("Twenty-five  thousand 25,000") == normalize("twenty five thousand 25000")
+
+
+def test_a_copied_sentence_that_stops_is_finished_from_its_source():
+    """Seen on the live site: the model stopped at "V C", the first example that visitors click."""
+    source = ("(a) An intro. The structure must assure continued safe flight after impact with a bird when the velocity "
+              "(along the flight path) is equal to V C at sea level, selected under § 25.335(a). Compliance is shown by test.")  # fmt: skip
+    cut = "The structure must assure continued safe flight after impact with a bird when the velocity (along the flight path)is"
+    done = finish(cut, source)
+    assert done.startswith("The structure") and done.endswith("selected under § 25.335(a).")
+    assert check_claim(done, source, 0.6).supported
+    own_words = "A bird strike must not stop the airplane from landing safely when it is"
+    assert finish(own_words, source) == own_words  # nothing is added to the model's own words
+    assert not check_claim(own_words, source, 0.1).supported
+    whole = "The structure must assure continued safe flight after impact with a bird."
+    assert finish(whole, source) == whole

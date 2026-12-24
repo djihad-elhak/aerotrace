@@ -30,7 +30,7 @@ from .impact import fmt, parse_citation  # noqa: E402
 from .llm import Unavailable  # noqa: E402
 from .pipeline import Pipeline, parse_claims  # noqa: E402
 from .refs import find_refs  # noqa: E402
-from .verify import check_claim, numbers  # noqa: E402
+from .verify import check_claim, finish, numbers  # noqa: E402
 
 MAX_STEPS, MAX_WORDS, SEEN_WORDS, MAX_DIRECT = 6, 260, 70, 9
 TOOLS = {
@@ -322,6 +322,7 @@ class Agent:
         for source, text in parse_claims(raw)[:6]:
             n = int(source[1:]) - 1 if re.fullmatch(r"E\d+", source) else -1
             cite, e = ev[n] if 0 <= n < len(ev) else (None, None)
+            text = finish(text, e["text"]) if e else text
             v = check_claim(text, e and e["text"], self.p.settings.min_support)
             (kept if v.supported else removed).append(
                 {"text": text, "citation": cite, "reason": v.reason}

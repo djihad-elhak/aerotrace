@@ -14,7 +14,7 @@ from .library import PrivateIndex
 from .llm import LLM, Unavailable
 from .parsing import load_corpus
 from .retrieve import Hit, Retriever
-from .verify import check_claim
+from .verify import check_claim, finish
 
 SYSTEM = (
     "You answer questions about airworthiness regulations for engineers. "
@@ -168,11 +168,12 @@ class Pipeline:
             timings["generation_s"] = round(time.perf_counter() - t0, 3)
             seen: set[str] = set()
             for source, text in parse_claims(raw):
+                n = int(source[1:]) - 1 if re.fullmatch(r"S\d+", source) else -1
+                hit = hits[n] if 0 <= n < len(hits) else None
+                text = finish(text, hit.chunk.text) if hit else text
                 if text.lower() in seen:
                     continue
                 seen.add(text.lower())
-                n = int(source[1:]) - 1 if re.fullmatch(r"S\d+", source) else -1
-                hit = hits[n] if 0 <= n < len(hits) else None
                 claim = judge(self.retriever, question, text, hit, cfg)
                 (result.claims if claim.supported else result.rejected).append(claim)
                 if claim.supported:
