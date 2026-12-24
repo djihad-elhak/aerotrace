@@ -6,11 +6,15 @@ terraform {
     azurerm = { source = "hashicorp/azurerm", version = "~> 4.40" }
     random  = { source = "hashicorp/random", version = "~> 3.6" }
   }
+  # The state holds secrets, and a Cloud Shell forgets its files: it lives in a private storage
+  # account, made and named by site.sh
+  backend "azurerm" {}
 }
 
 provider "azurerm" {
   features {}
-  subscription_id = var.subscription_id
+  subscription_id                 = var.subscription_id
+  resource_provider_registrations = "none" # site.sh turns on the five that are needed
 }
 
 locals {
@@ -158,6 +162,9 @@ resource "azurerm_consumption_budget_resource_group" "main" {
   time_grain        = "Monthly"
   time_period {
     start_date = var.budget_start
+  }
+  lifecycle {
+    ignore_changes = [time_period] # a later month must not replace it
   }
   dynamic "notification" {
     for_each = [50, 90]

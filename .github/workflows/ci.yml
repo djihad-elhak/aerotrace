@@ -49,7 +49,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
-      - run: cd ops/azure && terraform fmt -check && terraform init -backend=false && terraform validate
+      - run: cd ops/azure && terraform fmt -check && terraform init -backend=false && terraform validate && terraform test && shellcheck *.sh
       - run: docker run --rm -v "$PWD/ops/monitoring:/m" -w /m --entrypoint sh prom/prometheus:v3.0.1 -c "promtool check rules alerts.yml && promtool test rules alerts_test.yml"
       - run: helm lint ops/k8s/aerotrace && helm template a ops/k8s/aerotrace > /dev/null && helm template a ops/k8s/aerotrace --set llm.enabled=true,offline.enabled=true,offline.database=10.0.0.5/32 | grep -q stay-inside
       - run: docker build -f lab/deploy/Dockerfile --target answers -t answers . && docker build -f lab/deploy/Dockerfile -t lab .

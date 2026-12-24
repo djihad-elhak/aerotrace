@@ -11,3 +11,7 @@ output "github_variables" {
     APP_URL               = "https://${local.host}"
   }
 }
+
+output "alert_email" {
+  value = var.alert_email
+}

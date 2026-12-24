@@ -2,7 +2,7 @@
 
 | Folder | What it does | Tested |
 | --- | --- | --- |
-| [`azure/`](azure) | Public demo on Azure Container Apps, with Terraform | Files validated against the azurerm 4.40 provider. **Not applied to a real account** |
+| [`azure/`](azure) | Public demo on Azure Container Apps, with Terraform | Plan tested with a simulated Azure (`terraform test`). **Not applied to a real account** |
 | [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) | Tests, image, update of Azure, check of the live site, return to the old image if it fails | Tests and image: run on GitHub. **The Azure part has not run yet** |
 | [`monitoring/`](monitoring) | Prometheus, 5 alerts, Grafana dashboard | Prometheus on live metrics: all 8 panels return data, 2 alerts have unit tests. **Grafana itself not started** |
 | [`eval/track.py`](../eval/track.py) | MLflow: records each evaluation, refuses a worse version | Run on the three real result files |
@@ -41,28 +41,22 @@ bash ops/azure/check.sh
 
 1. Put the project in a GitHub repository, branch `main`. The `ci` and `deploy` workflows run. `deploy` publishes the image and skips Azure for now.
 2. On GitHub, open the package `aerotrace` and make it public, so that Azure can download it.
-3. Install [Terraform](https://developer.hashicorp.com/terraform/install) and the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli), then:
+3. In [Azure Cloud Shell](https://shell.azure.com) (Bash), where nothing has to be installed:
 
 ```bash
-az login
-az provider register --namespace Microsoft.App --wait
-az provider register --namespace Microsoft.OperationalInsights --wait
-cd ops/azure
-cp terraform.tfvars.example terraform.tfvars    # fill it in
-terraform init
-read -rs TF_VAR_llm_key && export TF_VAR_llm_key     # optional: the key of the language model
-terraform plan      # read it: 9 resources to add
-terraform apply
+git clone https://github.com/djihad-elhak/aerotrace && bash aerotrace/ops/azure/site.sh
 ```
 
-4. Copy the four values of `github_variables` to GitHub: Settings > Secrets and variables > Actions > **Variables**.
+It turns on the services, finds a region that your account allows, keeps the Terraform state in a private storage account, asks for the key of the language model without showing it, lists what it will create, and waits for your `yes`. Run it again to update: give the key again, or the site loses its model.
+
+4. Copy the four lines at the end to GitHub: Settings > Secrets and variables > Actions > **Variables**.
 5. Run the `deploy` workflow once by hand. From now on, each change on `main` that passes the tests goes online.
 
-**Cost.** The site sleeps when nobody visits, and there is no database to pay for. Logs stop at 0.1 GB a day. You get an e-mail at 50% and 90% of the monthly budget. An e-mail does not stop spending: check the Cost page now and then. To remove everything: `terraform destroy`.
+**Cost.** The site sleeps when nobody visits, and there is no database to pay for. Logs stop at 0.1 GB a day. You get an e-mail at 50% and 90% of the monthly budget. An e-mail does not stop spending: check the Cost page now and then. To remove the site: `bash ops/azure/site.sh destroy`. The state stays in the group `rg-aerotrace-state`.
 
 **First visit after a pause is slow**, because the site has to wake up. Open the link yourself a minute before an interview.
 
-`terraform.tfstate` holds the secret key and the key of the language model. It is ignored by git. Do not share it.
+The Terraform state holds the secret key and the key of the language model. It is in a storage account with no public access. Do not share it.
 
 ## 2. MLflow: which version may be used
 

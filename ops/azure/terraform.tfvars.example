@@ -1,5 +1,8 @@
+# site.sh writes this file for you
 subscription_id   = "00000000-0000-0000-0000-000000000000"
+location          = "germanywestcentral"
 image             = "ghcr.io/djihad-elhak/aerotrace:latest"
 github_repository = "djihad-elhak/aerotrace"
+github_ids        = { owner = "165265630", repository = "1510346741" }
 alert_email       = "you@example.org"
-budget_start      = "2027-01-01T00:00:00Z"
+budget_start      = "2026-12-01T00:00:00Z"

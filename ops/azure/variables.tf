@@ -6,7 +6,7 @@ variable "subscription_id" {
 variable "location" {
   description = "Student subscriptions only allow some regions. If this one is refused, try another."
   type        = string
-  default     = "francecentral"
+  default     = "germanywestcentral"
 }
 
 variable "image" {
@@ -21,6 +21,12 @@ variable "github_repository" {
     condition     = can(regex("^[^/ ]+/[^/ ]+$", var.github_repository))
     error_message = "Write it as owner/name."
   }
+}
+
+variable "github_ids" {
+  description = "Permanent numbers of the owner and of the repository. Null for a repository from before 15 July 2026"
+  type        = object({ owner = string, repository = string })
+  default     = null
 }
 
 variable "alert_email" {
