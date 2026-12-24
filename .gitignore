@@ -19,3 +19,8 @@ terraform.tfvars
 mlflow.db
 mlruns/
 mlartifacts/
+paper/*.aux
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
