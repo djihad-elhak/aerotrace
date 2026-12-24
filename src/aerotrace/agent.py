@@ -58,7 +58,8 @@ WRITE = (
 WRITE_CHANGE = (
     " The complete list of affected paragraphs is already in the report. Do not list them again. "
     "For the ones that matter most, say what they require or except with regard to the changed "
-    "paragraph, so that the engineer knows what to check there."
+    "paragraph, in the words of the evidence. Do not add that something must be checked, "
+    "reviewed or updated after the change: the report says so already."
 )
 ACTION = {
     "type": "object",
@@ -239,7 +240,7 @@ class Agent:
         if a["tool"] not in TOOLS or (a["tool"] == "finish" and not s["steps"]):
             a |= {"tool": "search", "query": s["task"]}  # never report without having looked
         if a["tool"] != "finish" and (
-            self.repeated(s, a) or self.already_listed(s, a)
+            self.repeated(s, a) or self.pointless(s, a)
         ):  # stuck: report, or search once
             a |= {"tool": "search", "query": s["task"], "why": "The last idea was already tried."}
             if s["evidence"] or self.repeated(s, a):
@@ -256,17 +257,17 @@ class Agent:
     def repeated(self, s: State, a: dict) -> bool:
         return any(x["tool"] == a["tool"] and x["args"] == self.arguments(a) for x in s["steps"])
 
-    def already_listed(self, s: State, a: dict) -> bool:
-        """A comparison of a changed paragraph with one that cites it shows nothing: one refers to the other."""
-        if a["tool"] != "compare" or not s["impacts"]:
+    def pointless(self, s: State, a: dict) -> bool:
+        """Once the impact of a change is listed, comparing the changed paragraph with others adds
+        nothing: those that cite it only refer to it. Unless the person asked for that comparison."""
+        if a["tool"] != "compare":
             return False
         try:
             pair = {fmt(*parse_citation(a[k])) for k in ("citation", "other")}
         except ValueError:
             return False
-        if pair <= set(self.named(s["task"])):  # unless the person asked for exactly that
-            return False
-        return any(i["changed"] in pair and pair & {d["citation"] for d in i["direct"]} for i in s["impacts"])  # fmt: skip
+        changed = {i["changed"] for i in s["impacts"]}
+        return bool(pair & changed) and not pair <= set(self.named(s["task"]))
 
     def named(self, task: str) -> list[str]:
         """Citations written in the task, in any of the usual ways."""

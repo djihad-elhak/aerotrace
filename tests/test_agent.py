@@ -81,12 +81,14 @@ def test_the_list_of_affected_paragraphs_comes_from_the_graph(run, analyzer):
     assert not r["note"]
 
 
-def test_a_change_task_gets_every_text_at_once(run):
-    """Seen with a real model: it compared the changed paragraph with each one that cites it."""
+@pytest.mark.parametrize("other", ["25.1431(a)", "25.1309(c)"])
+def test_a_change_task_gets_every_text_at_once(run, other):
+    """Seen with real models: they compared the changed paragraph with each one that cites it, or
+    with its neighbours."""
     events, r, llm = run(
         "If 25.1309(b) changes, what else must I check?",
         do("impact", citation="25.1309(b)"),
-        do("compare", citation="25.1309(b)", other="25.1431(a)"),
+        do("compare", citation="25.1309(b)", other=other),
         claims(("E1", "Each catastrophic failure condition must be extremely improbable.")),
     )
     assert [s["tool"] for s in r["steps"]] == ["impact"] and not r["comparisons"]
