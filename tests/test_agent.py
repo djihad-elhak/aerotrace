@@ -81,6 +81,30 @@ def test_the_list_of_affected_paragraphs_comes_from_the_graph(run, analyzer):
     assert not r["note"]
 
 
+def test_a_change_task_gets_every_text_at_once(run):
+    """Seen with a real model: it compared the changed paragraph with each one that cites it."""
+    events, r, llm = run(
+        "If 25.1309(b) changes, what else must I check?",
+        do("impact", citation="25.1309(b)"),
+        do("compare", citation="25.1309(b)", other="25.1431(a)"),
+        claims(("E1", "Each catastrophic failure condition must be extremely improbable.")),
+    )
+    assert [s["tool"] for s in r["steps"]] == ["impact"] and not r["comparisons"]
+    assert "coffee makers" in llm.seen[-1][1]["content"]  # 25.1365(a), the seventh on the list
+    assert "already in the report" in llm.seen[-1][0]["content"]
+
+
+def test_a_comparison_that_was_asked_for_is_made(run):
+    _, r, _ = run(
+        "What changes for 25.1431(a) if 25.1309(b) changes? Compare them.",
+        do("impact", citation="25.1309(b)"),
+        do("compare", citation="25.1309(b)", other="25.1431(a)"),
+        do("finish"),
+        claims(),
+    )
+    assert len(r["comparisons"]) == 1
+
+
 def test_a_stuck_model_is_moved_on(run):
     _, r, _ = run("Bird strike on a transport airplane", do("read", citation="99.1"))
     assert [s["tool"] for s in r["steps"]] == ["read", "search"]

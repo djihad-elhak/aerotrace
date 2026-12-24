@@ -227,7 +227,18 @@ def load_documents(email: str) -> None:
 
 
 def load_demo() -> None:
-    """Fill an empty throwaway database: a guest who can only read, and the published results."""
+    """Fill an empty throwaway database: a guest who can only read, and the published results.
+
+    The hosted demo gets a new database each time it wakes. The same contents get the same ids,
+    so a link to a page of the demo, and a tab left open, still work afterwards.
+    """
+    from .models import repeatable_ids
+
+    with repeatable_ids("aerotrace public demo"):
+        _load_demo()
+
+
+def _load_demo() -> None:
     from .routers.auth import DEMO_GUEST
     from .security import new_token
     from .settings import get_settings

@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import datetime
+from itertools import count
 from typing import Any
 
 from sqlalchemy import (
@@ -25,8 +28,23 @@ ROLES = ("viewer", "researcher", "owner")
 VERDICTS = ("correct", "partial", "incorrect", "unsure")
 
 
+_repeatable: Iterator[str] | None = None
+
+
 def new_id() -> str:
-    return str(uuid.uuid4())
+    return next(_repeatable) if _repeatable else str(uuid.uuid4())
+
+
+@contextmanager
+def repeatable_ids(name: str) -> Iterator[None]:
+    """Ids that are the same on every run. For the public demo only: they can be guessed."""
+    global _repeatable
+    root = uuid.uuid5(uuid.NAMESPACE_DNS, name)
+    _repeatable = (str(uuid.uuid5(root, str(n))) for n in count())
+    try:
+        yield
+    finally:
+        _repeatable = None
 
 
 def pk() -> Mapped[str]:

@@ -32,11 +32,12 @@ from .pipeline import Pipeline, parse_claims  # noqa: E402
 from .refs import find_refs  # noqa: E402
 from .verify import check_claim, numbers  # noqa: E402
 
-MAX_STEPS, MAX_WORDS, SEEN_WORDS = 6, 260, 70
+MAX_STEPS, MAX_WORDS, SEEN_WORDS, MAX_DIRECT = 6, 260, 70, 9
 TOOLS = {
     "search": "find paragraphs about a subject. Fill in query. Name the type of aircraft in it",
     "read": "open one section or paragraph. Fill in citation, as section number and paragraph letters",
-    "impact": "list what depends on a paragraph, if it were changed. Fill in citation",
+    "impact": "list what depends on a paragraph, if it were changed, with the text. Fill in citation. "
+    "Usually enough for a question about a change",
     "compare": "show two paragraphs or sections side by side. Fill in citation and other",
     "finish": "stop looking. Use it as soon as the evidence is enough to do the task",
 }
@@ -53,6 +54,11 @@ WRITE = (
     "numbers and terms of the evidence. Each claim names the evidence it comes from and speaks "
     "about that one paragraph only. Write complete sentences. If the evidence does not help with "
     "the task, return no claims."
+)
+WRITE_CHANGE = (
+    " The complete list of affected paragraphs is already in the report. Do not list them again. "
+    "For the ones that matter most, say what they require or except with regard to the changed "
+    "paragraph, so that the engineer knows what to check there."
 )
 ACTION = {
     "type": "object",
@@ -187,15 +193,15 @@ class Agent:
         cite, title, text = self.text_of(citation)
         a = self.analyzer.analyze(cite, self.sheets, 5)
         ev = {cite: {"title": title, "text": cut(text, MAX_WORDS)}}
-        for d in a["direct"][
-            :3
-        ]:  # the text of the nearest ones, so that the report can explain why
+        # Their text comes along. Without it the model opened them one by one, to see why they cite it
+        for d in a["direct"][:MAX_DIRECT]:
             c, t, x = self.text_of(d["citation"])
-            ev[c] = {"title": t, "text": cut(x, 120)}
+            ev[c] = {"title": t, "text": cut(x, 90)}
         said = (f"If {cite} changes, {len(a['direct'])} paragraphs cite it directly: "
                 f"{', '.join(d['citation'] for d in a['direct'][:12]) or 'none'}. "
                 f"{len(a['transitive'])} more cite those. "
-                f"Demonstration test sheets touched: {', '.join(t['id'] for t in a['test_sheets']) or 'none'}.")  # fmt: skip
+                f"Demonstration test sheets touched: {', '.join(t['id'] for t in a['test_sheets']) or 'none'}.\n"
+                "What the first ones say:\n" + "\n".join(f"{c} {e['title']}: {cut(e['text'], 45)}" for c, e in list(ev.items())[1:]))  # fmt: skip
         return said, {"evidence": ev, "found": [cite], "impact": a}
 
     def compare(self, citation: str, other: str, **_) -> tuple[str, dict]:
@@ -232,7 +238,9 @@ class Agent:
             a = dict.fromkeys(ACTION["properties"], "") | {"tool": "finish"}
         if a["tool"] not in TOOLS or (a["tool"] == "finish" and not s["steps"]):
             a |= {"tool": "search", "query": s["task"]}  # never report without having looked
-        if a["tool"] != "finish" and self.repeated(s, a):  # stuck: report, or search once
+        if a["tool"] != "finish" and (
+            self.repeated(s, a) or self.already_listed(s, a)
+        ):  # stuck: report, or search once
             a |= {"tool": "search", "query": s["task"], "why": "The last idea was already tried."}
             if s["evidence"] or self.repeated(s, a):
                 a["tool"] = "finish"
@@ -247,6 +255,18 @@ class Agent:
 
     def repeated(self, s: State, a: dict) -> bool:
         return any(x["tool"] == a["tool"] and x["args"] == self.arguments(a) for x in s["steps"])
+
+    def already_listed(self, s: State, a: dict) -> bool:
+        """A comparison of a changed paragraph with one that cites it shows nothing: one refers to the other."""
+        if a["tool"] != "compare" or not s["impacts"]:
+            return False
+        try:
+            pair = {fmt(*parse_citation(a[k])) for k in ("citation", "other")}
+        except ValueError:
+            return False
+        if pair <= set(self.named(s["task"])):  # unless the person asked for exactly that
+            return False
+        return any(i["changed"] in pair and pair & {d["citation"] for d in i["direct"]} for i in s["impacts"])  # fmt: skip
 
     def named(self, task: str) -> list[str]:
         """Citations written in the task, in any of the usual ways."""
@@ -282,7 +302,7 @@ class Agent:
                 "note": "Nothing in the indexed regulations is relevant to this task.",
             }
         get_stream_writer()(("writing", {"again": s["tries"] > 0}))
-        ev = list(s["evidence"].items())[-10:]
+        ev = list(s["evidence"].items())[-12:]
         blocks = "\n\n".join(
             f"[E{i}] {c} {e['title']}\n{e['text']}" for i, (c, e) in enumerate(ev, 1)
         )
@@ -294,8 +314,8 @@ class Agent:
             else ""
         )
         raw = self.p.llm.complete(
-            [{"role": "system", "content": WRITE}, {"role": "user", "content": user + "\nReturn JSON. /no_think"}],
-            report_schema(len(ev)), 600,
+            [{"role": "system", "content": WRITE + (WRITE_CHANGE if s["impacts"] else "")}, {"role": "user", "content": user + "\nReturn JSON. /no_think"}],
+            report_schema(len(ev)), 900,
         )  # fmt: skip
         kept, removed = [], []
         for source, text in parse_claims(raw)[:6]:

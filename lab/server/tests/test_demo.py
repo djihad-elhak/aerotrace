@@ -1,3 +1,8 @@
+import os
+import sqlite3
+import subprocess
+import sys
+
 import pytest
 from fastapi.testclient import TestClient
 from prometheus_client import REGISTRY
@@ -64,3 +69,28 @@ def test_metrics_use_route_templates_not_ids(world):
     TestClient(app).get("/api/regulations/sections/25.1309")
     labels = {"method": "GET", "route": "/api/regulations/sections/{section_id}", "status": "401"}
     assert REGISTRY.get_sample_value("lab_http_requests_total", labels) >= 1
+
+
+def test_links_into_the_demo_survive_a_restart(demo, tmp_path):
+    """The hosted demo wakes with a new database. Its pages must keep their addresses."""
+    http, me = demo
+    ws = me["workspaces"][0]["id"]
+    here = {ws} | {e["id"] for e in http.get(f"/api/workspaces/{ws}/experiments").json()}
+    here |= {d["id"] for d in http.get(f"/api/workspaces/{ws}/documents").json()["documents"]}
+    file = tmp_path / "again.db"
+    env = os.environ | {"LAB_DEMO": "true", "LAB_DATABASE_URL": f"sqlite:///{file}"}
+    for cmd in ("migrate", "load-demo"):
+        subprocess.run([sys.executable, "-m", "aerotrace_lab.cli", cmd], env=env, check=True)
+    with sqlite3.connect(file) as again:
+        there = {
+            x
+            for t in ("workspaces", "experiments", "documents")
+            for (x,) in again.execute(f"select id from {t}")
+        }  # noqa: S608
+    assert here == there
+
+
+def test_ids_are_random_again_after_the_demo_is_loaded(demo):
+    from aerotrace_lab.models import new_id
+
+    assert new_id()[14] == "4"

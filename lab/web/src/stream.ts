@@ -1,4 +1,4 @@
-import { ApiError, csrfToken } from './api'
+import { ApiError, csrfToken, reopenDemo } from './api'
 
 export type Passage = { citation: string; title: string; part: number; score: number; text: string; words: number | null; meaning: number | null; fused: number | null; document: Place | null }
 export type Place = { id: string; page: number; passage: string }
@@ -27,9 +27,11 @@ export type About = { available: boolean; model: string | null; sent_to: string[
 /** One JSON object per line. Each is handed over the moment it arrives. */
 export async function stream(path: string, body: unknown, on: (event: string, data: never) => void, signal: AbortSignal): Promise<void> {
   const lost = 'The connection was lost before the answer was complete. Try again.'
+  const send = () => fetch('/api' + path, { method: 'POST', credentials: 'same-origin', signal, headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken() }, body: JSON.stringify(body) })
   let r: Response
   try {
-    r = await fetch('/api' + path, { method: 'POST', credentials: 'same-origin', signal, headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken() }, body: JSON.stringify(body) })
+    r = await send()
+    if (r.status === 401 && await reopenDemo()) r = await send()
   } catch (e) { if (signal.aborted) return; throw new ApiError('The server cannot be reached. Check your connection and try again.', 0) }
   if (!r.ok || !r.body) {
     const d = await r.json().catch(() => null)

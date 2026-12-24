@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { BookOpen, FileText, FlaskConical, KeyRound, LogOut, MessageSquareText, Monitor, Moon, Route as RouteIcon, ScrollText, Search, Settings, Sun, Users } from 'lucide-react'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, NavLink, Outlet, Route, Routes, useLocation, useNavigate, useParams } from 'react-router'
-import { api, ApiError, setCsrf, whenSignedOut } from './api'
+import { api, ApiError, setSession, whenReopened, whenSignedOut } from './api'
 import type { Me } from './api'
 import { Account } from './pages/account'
 import { AcceptInvite, SignIn } from './pages/auth'
@@ -26,11 +26,23 @@ const Compare = lazy(() => import('./pages/compare').then((m) => ({ default: m.C
 const Regulations = lazy(() => import('./pages/regulations').then((m) => ({ default: m.Regulations })))
 const Report = lazy(() => import('./pages/report').then((m) => ({ default: m.Report })))
 
+/** Who is here. A link into the public demo opens it, without a stop at the front page. */
+async function whoAmI(): Promise<Me> {
+  const m = await api<Me>('/auth/me').catch(async (e) => {
+    const inside = location.pathname.startsWith('/w/') && e instanceof ApiError && e.status === 401
+    if (inside && (await api<{ demo: boolean }>('/health')).demo) return api<Me>('/auth/demo', 'POST')
+    throw e
+  })
+  setSession(m)
+  return m
+}
+
 export function App() {
   const qc = useQueryClient(), { pathname } = useLocation()
-  const q = useQuery({ queryKey: ['me'], queryFn: () => api<Me>('/auth/me').then((m) => { setCsrf(m.csrf_token); return m }), staleTime: Infinity, retry: false })
+  const q = useQuery({ queryKey: ['me'], queryFn: whoAmI, staleTime: Infinity, retry: false })
   useEffect(() => whenSignedOut(() => { qc.clear(); qc.invalidateQueries({ queryKey: ['me'] }) }), [qc])
-  const signedIn = (m: Me) => { setCsrf(m.csrf_token); qc.setQueryData(['me'], m) }
+  useEffect(() => whenReopened((m) => qc.setQueryData(['me'], m)), [qc])
+  const signedIn = (m: Me) => { setSession(m); qc.setQueryData(['me'], m) }
 
   if (pathname === '/invite') return <AcceptInvite onDone={signedIn} />
   if (q.isPending) return null

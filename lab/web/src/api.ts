@@ -50,13 +50,24 @@ export class ApiError extends Error {
   constructor(message: string, readonly status: number) { super(message) }
 }
 
-let csrf = ''
-export const setCsrf = (t: string) => { csrf = t }
+let csrf = '', isDemo = false, reopening: Promise<Me | null> | null = null
+export const setSession = (m: Me) => { csrf = m.csrf_token; isDemo = m.demo }
 export const csrfToken = () => csrf
 let onSignedOut = () => {}
 export const whenSignedOut = (f: () => void) => { onSignedOut = f }
 
-export async function api<T>(path: string, method = 'GET', body?: unknown, extra: Record<string, string> = {}): Promise<T> {
+let onReopened: (m: Me) => void = () => {}
+export const whenReopened = (f: (m: Me) => void) => { onReopened = f }
+
+/** The public demo sleeps when nobody uses it and wakes with an empty list of visitors. Come back in silently, once for all waiting requests. */
+export function reopenDemo(): Promise<Me | null> {
+  if (!isDemo) return Promise.resolve(null)
+  return reopening ??= fetch('/api/auth/demo', { method: 'POST', credentials: 'same-origin' })
+    .then(async (r) => { if (!r.ok) return null; const m = await r.json() as Me; setSession(m); onReopened(m); return m })
+    .catch(() => null).finally(() => { reopening = null })
+}
+
+export async function api<T>(path: string, method = 'GET', body?: unknown, extra: Record<string, string> = {}, again = true): Promise<T> {
   const raw = body instanceof Blob
   let r: Response
   try {
@@ -69,7 +80,10 @@ export async function api<T>(path: string, method = 'GET', body?: unknown, extra
   if (r.status === 204) return undefined as T
   const data = await r.json().catch(() => null)
   if (!r.ok) {
-    if (r.status === 401 && !path.startsWith('/auth/')) onSignedOut()
+    if (r.status === 401 && !path.startsWith('/auth/')) {
+      if (again && await reopenDemo()) return api<T>(path, method, body, extra, false)
+      onSignedOut()
+    }
     throw new ApiError(typeof data?.detail === 'string' ? data.detail : 'The request failed. Try again.', r.status)
   }
   return data as T
