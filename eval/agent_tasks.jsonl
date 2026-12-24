@@ -1,0 +1,24 @@
+{"id": "T01", "kind": "impact", "task": "If § 25.1309(b) changes, which other requirements must be checked?", "needs": ["25.1309(b)", "25.901(c)", "25.933(a)(1)(ii)"]}
+{"id": "T02", "kind": "impact", "task": "Which requirements depend on 25.671(c)?", "needs": ["25.671(c)"]}
+{"id": "T03", "kind": "impact", "task": "What would be affected by a change to § 29.1309(b)?", "needs": ["29.1309(b)"]}
+{"id": "T04", "kind": "impact", "task": "We are revising our compliance with 25.333(b). List what cites it.", "needs": ["25.333(b)"]}
+{"id": "T05", "kind": "impact", "task": "What depends on § 23.2510?", "needs": ["23.2510"]}
+{"id": "T06", "kind": "impact", "task": "Which paragraphs would I have to review after an amendment of § 33.75(a)?", "needs": ["33.75(a)"]}
+{"id": "T07", "kind": "compare", "task": "Compare § 25.853 with § 29.853 on compartment interiors.", "needs": ["25.853", "29.853"]}
+{"id": "T08", "kind": "compare", "task": "What is the difference between 25.735(b)(1) and 29.735?", "needs": ["25.735(b)(1)", "29.735"]}
+{"id": "T09", "kind": "compare", "task": "Do §§ 25.1309 and 29.1309 use the same safety objectives? Show both.", "needs": ["25.1309", "29.1309"]}
+{"id": "T10", "kind": "compare", "task": "Compare the emergency landing conditions of 27.561 and 29.561.", "needs": ["27.561", "29.561"]}
+{"id": "T11", "kind": "compare", "task": "Put 25.1457 and 29.1457 side by side, on cockpit voice recorders.", "needs": ["25.1457", "29.1457"]}
+{"id": "T12", "kind": "compare", "task": "How do 27.571 and 29.571 differ on fatigue evaluation?", "needs": ["27.571", "29.571"]}
+{"id": "T13", "kind": "find", "task": "What bird strike must a transport airplane survive, and at what speed?", "needs": ["25.571|25.631|25.775"]}
+{"id": "T14", "kind": "find", "task": "How long must the emergency lights of a transport airplane keep working?", "needs": ["25.812"]}
+{"id": "T15", "kind": "find", "task": "What are the rules for the pilot compartment door on a transport airplane?", "needs": ["25.772"]}
+{"id": "T16", "kind": "find", "task": "How quickly must everyone be able to leave a transport airplane in an emergency evacuation demonstration?", "needs": ["25.803"]}
+{"id": "T17", "kind": "find", "task": "What must a transport airplane's fuel system withstand in a lightning strike?", "needs": ["25.954"]}
+{"id": "T18", "kind": "find", "task": "What are the requirements for lithium batteries installed in transport airplanes?", "needs": ["25.1353"]}
+{"id": "T19", "kind": "several", "task": "Compare bird strike requirements for transport airplanes and transport rotorcraft.", "needs": ["25.571|25.631|25.775", "29.631"]}
+{"id": "T20", "kind": "several", "task": "Compare the ditching rules for transport airplanes with those for transport category rotorcraft.", "needs": ["25.801", "29.801"]}
+{"id": "T21", "kind": "outside", "task": "What is the maximum takeoff weight of the Airbus A350-1000?", "needs": []}
+{"id": "T22", "kind": "outside", "task": "Write a cover letter for a job at an aircraft manufacturer.", "needs": []}
+{"id": "T23", "kind": "outside", "task": "What does EASA charge for a type certificate?", "needs": []}
+{"id": "T24", "kind": "outside", "task": "Who won the 2022 football World Cup?", "needs": []}

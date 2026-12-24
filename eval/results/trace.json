@@ -1,0 +1,35 @@
+{
+ "requirements_published": 152,
+ "requirements_read": 151,
+ "links_stated": 144,
+ "links_read": 145,
+ "links_right": 144,
+ "extra": [
+  [
+   "SRS 61",
+   "FR 41"
+  ]
+ ],
+ "defined_twice": [
+  [
+   "NFR 20",
+   "warc_tools_nfr",
+   6
+  ],
+  [
+   "FR 2",
+   "warc_tools_srs",
+   6
+  ],
+  [
+   "FR 35",
+   "warc_tools_srs",
+   14
+  ],
+  [
+   "SRS 7",
+   "warc_tools_srs",
+   20
+  ]
+ ]
+}

@@ -1,0 +1,45 @@
+{{- if .Values.llm.enabled }}
+apiVersion: v1
+kind: Service
+metadata: { name: {{ .Release.Name }}-llm, labels: { app: llm } }
+spec:
+  selector: { app: llm }
+  ports: [{ name: http, port: 8000, targetPort: http }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: {{ .Release.Name }}-llm, labels: { app: llm } }
+spec:
+  selector: { matchLabels: { app: llm } }
+  template:
+    metadata: { labels: { app: llm } }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {{- include "pod" . | nindent 8 }}
+      {{- include "closed" . | nindent 6 }}
+      containers:
+        - name: llm
+          image: {{ .Values.llm.image }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          args: [--model, /model.gguf, --alias, {{ .Values.llm.name | quote }}, --host, 0.0.0.0, --port, "8000",
+                 --ctx-size, {{ .Values.llm.context | quote }}, --parallel, "1", --jinja]
+          ports: [{ name: http, containerPort: 8000 }]
+          startupProbe: { httpGet: { path: /health, port: http }, periodSeconds: 5, failureThreshold: 60 }
+          readinessProbe: { httpGet: { path: /health, port: http }, periodSeconds: 10, timeoutSeconds: 5 }
+          livenessProbe: { tcpSocket: { port: http }, periodSeconds: 15 }
+          resources: {{- toYaml .Values.llm.resources | nindent 12 }}
+          securityContext: {{- include "container" . | nindent 12 }}
+          volumeMounts: [{ name: tmp, mountPath: /tmp }]
+      volumes: [{ name: tmp, emptyDir: {} }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: {{ .Release.Name }}-llm }
+spec:
+  podSelector: { matchLabels: { app: llm } }
+  policyTypes: [Ingress, Egress]   # no egress rule: the model can answer, never call
+  ingress:
+    - from:
+        - podSelector: { matchExpressions: [{ key: app, operator: In, values: [lab, answers, offline-check] }] }
+      ports: [{ port: http }]
+{{- end }}

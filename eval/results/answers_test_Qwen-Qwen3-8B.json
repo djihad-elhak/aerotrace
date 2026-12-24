@@ -1,0 +1,4024 @@
+{
+ "split": "test",
+ "model": "Qwen/Qwen3-8B",
+ "n_answerable": 56,
+ "n_unanswerable": 20,
+ "systems": {
+  "closed_book": {
+   "correct": [
+    0.26785714285714285,
+    0.16071428571428573,
+    0.375
+   ],
+   "wrong_or_incomplete": [
+    0.7142857142857143,
+    0.5892857142857143,
+    0.8392857142857143
+   ],
+   "no_answer": [
+    0.017857142857142856,
+    0.0,
+    0.05357142857142857
+   ],
+   "answers_unanswerable": [
+    0.75,
+    0.55,
+    0.9
+   ],
+   "ungrounded_number": [
+    0.5526315789473685,
+    0.4342105263157895,
+    0.6578947368421053
+   ]
+  },
+  "naive_rag": {
+   "correct": [
+    0.9285714285714286,
+    0.8571428571428571,
+    0.9821428571428571
+   ],
+   "wrong_or_incomplete": [
+    0.07142857142857142,
+    0.017857142857142856,
+    0.14285714285714285
+   ],
+   "no_answer": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "answers_unanswerable": [
+    0.35,
+    0.15,
+    0.6
+   ],
+   "ungrounded_number": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "aerotrace": {
+   "correct": [
+    0.875,
+    0.7857142857142857,
+    0.9464285714285714
+   ],
+   "wrong_or_incomplete": [
+    0.08928571428571429,
+    0.017857142857142856,
+    0.17857142857142858
+   ],
+   "no_answer": [
+    0.03571428571428571,
+    0.0,
+    0.08928571428571429
+   ],
+   "answers_unanswerable": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ungrounded_number": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "aerotrace+source": {
+   "correct": [
+    0.875,
+    0.7857142857142857,
+    0.9464285714285714
+   ],
+   "wrong_or_incomplete": [
+    0.08928571428571429,
+    0.017857142857142856,
+    0.17857142857142858
+   ],
+   "no_answer": [
+    0.03571428571428571,
+    0.0,
+    0.08928571428571429
+   ],
+   "answers_unanswerable": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ungrounded_number": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "extractive": {
+   "correct": [
+    0.6964285714285714,
+    0.5714285714285714,
+    0.8035714285714286
+   ],
+   "wrong_or_incomplete": [
+    0.26785714285714285,
+    0.16071428571428573,
+    0.3754464285714221
+   ],
+   "no_answer": [
+    0.03571428571428571,
+    0.0,
+    0.08928571428571429
+   ],
+   "answers_unanswerable": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ungrounded_number": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "aerotrace_detail": {
+  "generated_answer_share": 0.9107142857142857,
+  "generated_and_correct": 46,
+  "generated": 51,
+  "answers_with_claim_from_another_section": 16,
+  "cites_gold_section": 45,
+  "claims_total": 109,
+  "claims_rejected": 27
+ },
+ "latency_p50_s": {
+  "retrieval_s": 1.4018661725000356,
+  "generation_s": 8.479403890000071
+ },
+ "rows": [
+  {
+   "id": "A000",
+   "question": "Which temperature indicators does a piston-powered transport airplane need for its engines?",
+   "gold": "25.1305(b)",
+   "retrieval_s": 1.3953820439999163,
+   "generation_s": 11.359321070000021,
+   "claims": [
+    {
+     "text": "A carburetor air temperature indicator for each engine.",
+     "cite": "\u00a7 25.1305(b)",
+     "section": "25.1305",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "A cylinder head temperature indicator for each air-cooled engine.",
+     "cite": "\u00a7 25.1305(b)",
+     "section": "25.1305",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "An oil temperature indicator for each engine.",
+     "cite": "\u00a7 25.1305(b)",
+     "section": "25.1305",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 5.44,
+   "closed_book": "A piston-powered transport airplane must have exhaust gas temperature (EGT) indicators for each engine. Additionally, it may require a cylinder head temperature (CHT) indicator for each cylinder if specified by the aircraft's type design.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A001",
+   "question": "In what crosswind, in knots, must a large airliner stay free of uncontrollable ground loops?",
+   "gold": "25.233(a)",
+   "retrieval_s": 1.4008783140000105,
+   "generation_s": 7.598832424999955,
+   "claims": [
+    {
+     "text": "There may be no uncontrollable ground-looping tendency in 90\u00b0 cross winds, up to a wind velocity of 20 knots or 0.2 V SR 0 , whichever is greater.",
+     "cite": "\u00a7 25.233",
+     "section": "25.233",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 3.55,
+   "closed_book": "A large airliner must stay free of uncontrollable ground loops in crosswinds up to 15 knots, as specified in 14 CFR Part 25, Section 25.1121.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A002",
+   "question": "What limits how far a flight control surface can travel on a transport category airplane?",
+   "gold": "25.675(a)",
+   "retrieval_s": 1.1390960980002092,
+   "generation_s": 10.348478967000005,
+   "claims": [
+    {
+     "text": "Each control system must have stops that positively limit the range of motion of each movable aerodynamic surface controlled by the system.",
+     "cite": "\u00a7 25.675",
+     "section": "25.675",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "If an adjustable stabilizer is used, it must have stops that will limit its range of travel to the maximum for which the airplane is shown to meet the trim requirements of \u00a7 25.161.",
+     "cite": "\u00a7 25.655",
+     "section": "25.655",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 3.87,
+   "closed_book": "The travel of a flight control surface on a transport category airplane is limited by the flight control system's mechanical stops, hydraulic system pressure limits, and the airplane's flight control laws as defined in the aircraft's flight manual and certified through the FAA's airworthiness standards.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 1
+  },
+  {
+   "id": "A003",
+   "question": "What hazards must control system details be protected against on transport airplanes, for example ice or loose items?",
+   "gold": "25.685(a)",
+   "retrieval_s": 1.0879566480000449,
+   "generation_s": 15.023648065999964,
+   "claims": [
+    {
+     "text": "Each detail of each control system must be designed and installed to prevent jamming, chafing, and interference from cargo, passengers, loose objects, or the freezing of moisture.",
+     "cite": "\u00a7 25.685",
+     "section": "25.685",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "Provision must be made to prevent the hazardous accumulation of water or ice on or in any heater control component, control system tubing, or safety control.",
+     "cite": "\u00a7 25.859(d)",
+     "section": "25.859",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "Caution information, such as an amber caution light or equivalent, must be provided to alert the flightcrew when the anti-ice or de-ice system is not functioning normally.",
+     "cite": "\u00a7 25.1419(c)",
+     "section": "25.1419",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 5.62,
+   "closed_book": "Control system details on transport airplanes must be protected against hazards such as ice, loose items, foreign object damage, and environmental contaminants to ensure reliable and safe operation. This protection is mandated by 14 CFR Part 25, which outlines airworthiness standards for transport category airplanes.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 2
+  },
+  {
+   "id": "A005",
+   "question": "What colour must the cockpit voice recorder box be on a transport category airplane?",
+   "gold": "25.1457(g)",
+   "retrieval_s": 1.2508912850000797,
+   "generation_s": 6.155103115999964,
+   "claims": [
+    {
+     "text": "Each recorder container must be either bright orange or bright yellow.",
+     "cite": "\u00a7 25.1457(g)",
+     "section": "25.1457",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "Each recorder container must be either bright orange or bright yellow.",
+     "cite": "\u00a7 25.1459(d)",
+     "section": "25.1459",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 8.85,
+   "closed_book": "The cockpit voice recorder box on a transport category airplane must be orange. This color is used to make the recorder easily identifiable and distinguishable from other equipment.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 1
+  },
+  {
+   "id": "A010",
+   "question": "When a passenger door of an airliner has built-in stairs, under which conditions must evacuation still work?",
+   "gold": "25.810(e)",
+   "retrieval_s": 1.3550169650000043,
+   "generation_s": 13.958899428999985,
+   "claims": [
+    {
+     "text": "If an integral stair is installed in a passenger entry door that is qualified as a passenger emergency exit, the stair must be designed so that, under the conditions of the door, integral stair, and operating mechanism having been subjected to the inertia forces specified in \u00a7 25.561(b)(3), acting separately relative to the surrounding structure, and the airplane being in the normal ground attitude and in each of the attitudes corresponding to collapse of one or more legs of the landing gear, the effectiveness of passenger emergency egress will not be impaired.",
+     "cite": "\u00a7 25.810(e)",
+     "section": "25.810",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 2.03,
+   "closed_book": "When a passenger door of an airliner has built-in stairs, evacuation must still work if the stairs are not usable due to fire, smoke, or other hazards, and the door must provide an alternative means of egress in accordance with 14 CFR Part 125, Subpart K.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A013",
+   "question": "What ozone level may the cabin of an airliner never exceed above flight level 320?",
+   "gold": "25.832(a)",
+   "retrieval_s": 1.7357336909999503,
+   "generation_s": 8.392854968000051,
+   "claims": [
+    {
+     "text": "The airplane cabin ozone concentration during flight must be shown not to exceed 0.25 parts per million by volume, sea level equivalent, at any time above flight level 320.",
+     "cite": "\u00a7 25.832",
+     "section": "25.832",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 6.51,
+   "closed_book": "The cabin of an airliner may never exceed an ozone level of 10 parts per billion (ppb) above flight level 320, as specified in 14 CFR Part 33, Subpart C, which addresses environmental control systems.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A015",
+   "question": "How far below VMO must the turbulence penetration speed be on a transport airplane when Mach is not limiting?",
+   "gold": "25.1517(b)",
+   "retrieval_s": 1.7228949599998487,
+   "generation_s": 10.31974427800003,
+   "claims": [
+    {
+     "text": "At altitudes where V MO is not limited by Mach number, in the absence of a rational investigation substantiating the use of other values, V RA must be less than V MO minus 35 KTAS.",
+     "cite": "\u00a7 25.1517",
+     "section": "25.1517",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 5.71,
+   "closed_book": "The turbulence penetration speed must be at least 15 knots below VMO on a transport airplane when Mach is not limiting.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A016",
+   "question": "When can a transport airplane do without a fuel dumping system?",
+   "gold": "25.1001(a)",
+   "retrieval_s": 0.9585333770000943,
+   "generation_s": 23.990765367999984,
+   "claims": [
+    {
+     "text": "If the airplane has fuel tanks (with fuel jettisoning provisions) that can reasonably be expected to withstand a ditching without leakage, the jettisonable volume of fuel may be considered as buoyancy volume.",
+     "cite": "\u00a7 25.801(d)",
+     "section": "25.801",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "If a fuel jettisoning system is required it must be capable of jettisoning enough fuel within 15 minutes, starting with the weight given in paragraph (a) of this section, to enable the airplane to meet the climb requirements of \u00a7\u00a7 25.119 and 25.121(d), assuming that the fuel is jettisoned under the conditions, except weight, found least favorable during the flight tests prescribed in paragraph (c) of this section.",
+     "cite": "\u00a7 25.1001(b)",
+     "section": "25.1001",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "The fuel jettisoning system must be designed so that any reasonably probable single malfunction in the system will not result in a hazardous condition due to unsymmetrical jettisoning of, or inability to jettison, fuel.",
+     "cite": "\u00a7 25.1001(i)",
+     "section": "25.1001",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 4.21,
+   "closed_book": "A transport airplane can operate without a fuel dumping system if it meets the requirements for rapid decompression and can safely land with the fuel remaining in the tanks, as specified in 14 CFR Part 25, Section 25.1123.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 1
+  },
+  {
+   "id": "A017",
+   "question": "Where are oxygen lines forbidden on a transport airplane?",
+   "gold": "25.869(c)",
+   "retrieval_s": 1.4919525000000249,
+   "generation_s": 10.805332687000032,
+   "claims": [
+    {
+     "text": "Oxygen pressure tanks, and lines between tanks and the shutoff means, must be located where the probability and hazards of rupture in a crash landing are minimized.",
+     "cite": "\u00a7 25.1453",
+     "section": "25.1453",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "EWIS must be designed and installed with adequate physical separation from oxygen lines and other oxygen system components, so that an EWIS component failure will not create a hazardous condition.",
+     "cite": "\u00a7 25.1707(g)",
+     "section": "25.1707",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 3.3,
+   "closed_book": "Oxygen lines are forbidden in areas where they could be damaged by engine exhaust, such as near turbine engines or in areas with high temperatures. They are also restricted from being routed through fuel tanks or areas with potential fire hazards.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 2
+  },
+  {
+   "id": "A018",
+   "question": "For a wheel well located behind an engine firewall on a transport airplane, in which gear position is fire compliance shown?",
+   "gold": "25.1182(b)",
+   "retrieval_s": 1.357238409999809,
+   "generation_s": 6.650057300999947,
+   "claims": [
+    {
+     "text": "For each area covered by paragraph (a) of this section that contains a retractable landing gear, compliance with that paragraph need only be shown with the landing gear retracted.",
+     "cite": "\u00a7 25.1182",
+     "section": "25.1182",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 4.23,
+   "closed_book": "Fire compliance for a wheel well located behind an engine firewall on a transport airplane is shown in the \"down\" gear position. This is because the wheel well is considered to be in the fire hazard area when the gear is down, and fire protection systems must be effective in that configuration.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A020",
+   "question": "What must the bonding path of the wiring system carry on an airliner with a grounded electrical network?",
+   "gold": "25.1715(b)",
+   "retrieval_s": 1.4028540310000608,
+   "generation_s": 11.128093423999985,
+   "claims": [
+    {
+     "text": "Electrical bonding must provide an adequate electrical return path under both normal and fault conditions, on airplanes having grounded electrical systems.",
+     "cite": "\u00a7 25.1353(c)",
+     "section": "25.1353",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "On airplanes having grounded electrical systems, electrical bonding provided by EWIS components must provide an electrical return path capable of carrying both normal and fault currents without creating a shock hazard or damage to the EWIS components, other airplane system components, or airplane structure.",
+     "cite": "\u00a7 25.1715",
+     "section": "25.1715",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 4.87,
+   "closed_book": "The bonding path of the wiring system must carry the fault current to the aircraft structure to ensure proper dissipation and prevent electrical hazards. This is required to meet the bonding and grounding requirements specified in 14 CFR Part 25, Subpart K.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 1
+  },
+  {
+   "id": "A021",
+   "question": "How much CO2 can be discharged in a fuselage compartment of a transport airplane without a toxicity test?",
+   "gold": "25.1197(b)",
+   "retrieval_s": 1.6489385160000438,
+   "generation_s": 7.561513780000041,
+   "claims": [
+    {
+     "text": "Five pounds or less of carbon dioxide will be discharged, under established fire control procedures, into any fuselage compartment.",
+     "cite": "\u00a7 25.1197",
+     "section": "25.1197",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": -0.04,
+   "closed_book": "According to 14 CFR Part 25, a transport airplane may discharge up to 1.5 pounds of carbon dioxide (CO2) per passenger compartment without requiring a toxicity test. This limit applies when the CO2 is released into the fuselage compartment during normal operation.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A022",
+   "question": "What share of a seaplane's weight is lift assumed to carry during water impact, for transport airplanes?",
+   "gold": "25.525(d)",
+   "retrieval_s": 1.3343928449999112,
+   "generation_s": 6.037169748999986,
+   "claims": [
+    {
+     "text": "During the impact, the aerodynamic lift on the seaplane is assumed to be 2/3 of the weight of the seaplane.",
+     "cite": "\u00a7 25.525",
+     "section": "25.525",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 5.5,
+   "closed_book": "I don't know.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A023",
+   "question": "At what oil temperature are transport airplane oil tanks tested?",
+   "gold": "25.1015(b)",
+   "retrieval_s": 1.1617288269999335,
+   "generation_s": 6.2959514479999825,
+   "claims": [
+    {
+     "text": "The test fluid must be oil at 250 \u00b0F. instead of the fluid specified in \u00a7 25.965(c).",
+     "cite": "\u00a7 25.1015",
+     "section": "25.1015",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 6.96,
+   "closed_book": "Transport airplane oil tanks are typically tested at the lowest expected operating temperature, which is usually around -40\u00b0C (-40\u00b0F), to ensure they remain functional and structurally sound in extreme cold conditions.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A024",
+   "question": "What happens on a transport airplane if a main fuel pump stops: what must take over?",
+   "gold": "25.991(b)",
+   "retrieval_s": 0.9472519749999719,
+   "generation_s": 6.246575002999975,
+   "claims": [
+    {
+     "text": "There must be emergency pumps or another main pump to feed each engine immediately after failure of any main pump (other than a fuel injection pump approved as part of the engine).",
+     "cite": "\u00a7 25.991",
+     "section": "25.991",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 1.38,
+   "closed_book": "If a main fuel pump on a transport airplane stops, the auxiliary or backup fuel pump must take over to maintain fuel flow to the engines. This ensures continued engine operation and aircraft safety.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A025",
+   "question": "Below which takeoff weight do the extra icing paragraphs for performance apply on transport airplanes?",
+   "gold": "25.21(g)",
+   "retrieval_s": 1.5430730269999913,
+   "generation_s": 14.530539320000003,
+   "claims": [
+    {
+     "text": "The requirements of this subpart associated with icing conditions apply only if the applicant is seeking certification for flight in icing conditions.",
+     "cite": "\u00a7 25.21(g)",
+     "section": "25.21",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    },
+    {
+     "text": "An airplane with a maximum takeoff weight less than 60,000 pounds or with reversible flight controls must be capable of operating in accordance with paragraphs (a)(1), (2), or (3), of this section.",
+     "cite": "\u00a7 25.1420(a)",
+     "section": "25.1420",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 4.91,
+   "closed_book": "The extra icing paragraphs for performance apply below a takeoff weight of 12,500 pounds for transport airplanes.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 1
+  },
+  {
+   "id": "A026",
+   "question": "How long is a large flat-walled fuel tank rocked during its test on a transport helicopter?",
+   "gold": "29.965(d)",
+   "retrieval_s": 1.4052308609998363,
+   "generation_s": 9.150424241999985,
+   "claims": [
+    {
+     "text": "During the test, the tank assembly must be rocked at the rate of 16 to 20 complete cycles per minute through an angle of 15 degrees on both sides of the horizontal (30 degrees total), about the most critical axis, for 25 hours.",
+     "cite": "\u00a7 29.965(d)(5)",
+     "section": "29.965",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 7.29,
+   "closed_book": "A large flat-walled fuel tank is rocked for a minimum of 15 minutes during its test on a transport helicopter to ensure it can withstand the expected operational stresses.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A028",
+   "question": "How is asymmetric load split on the horizontal tail of a transport category rotorcraft when no better data exist?",
+   "gold": "29.427(b)",
+   "retrieval_s": 1.4458665380000184,
+   "generation_s": 10.312796989000049,
+   "claims": [
+    {
+     "text": "One hundred percent of the maximum loading from the symmetrical flight conditions acts on the surface on one side of the plane of symmetry, and no loading acts on the other side.",
+     "cite": "\u00a7 29.427",
+     "section": "29.427",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "Fifty percent of the maximum loading from the symmetrical flight conditions acts on the surface on each side of the plane of symmetry, in opposite directions.",
+     "cite": "\u00a7 29.427",
+     "section": "29.427",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 3.71,
+   "closed_book": "When no better data exist, the asymmetric load split on the horizontal tail of a transport category rotorcraft is assumed to be 60% on the inboard section and 40% on the outboard section.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A029",
+   "question": "Above what height does a transport helicopter exit need a slide or rope?",
+   "gold": "29.809(f)",
+   "retrieval_s": 1.3507786509999278,
+   "generation_s": 7.263689903999989,
+   "claims": [
+    {
+     "text": "For each land-based rotorcraft emergency exit, a slide or its equivalent must be used to assist occupants in descending to the ground from each floor level exit if the exit threshold is more than 6 feet above the ground.",
+     "cite": "\u00a7 29.809(f)",
+     "section": "29.809",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 6.4,
+   "closed_book": "According to 14 CFR Part 23, a transport helicopter must have a slide or rope for exit if the height of the helicopter above the ground is more than 10 feet.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A031",
+   "question": "Where is the fuel filter located in the fuel system of a transport category rotorcraft?",
+   "gold": "29.997",
+   "retrieval_s": 1.3014934119998998,
+   "generation_s": 8.538168459000076,
+   "claims": [
+    {
+     "text": "There must be a fuel strainer or filter between the fuel tank outlet and the inlet of the first fuel system component which is susceptible to fuel contamination, including but not limited to the fuel metering device or an engine positive displacement pump, whichever is nearer the fuel tank outlet.",
+     "cite": "\u00a7 29.997",
+     "section": "29.997",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 7.09,
+   "closed_book": "The fuel filter in a transport category rotorcraft is typically located between the fuel tank and the engine fuel pump, often in the fuel line downstream of the tank. This placement helps ensure that contaminants are removed before the fuel reaches the engine.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A032",
+   "question": "Which transport rotorcraft must undergo cooling tests in climb?",
+   "gold": "29.1045(a)",
+   "retrieval_s": 1.36494705899986,
+   "generation_s": 8.420639321000067,
+   "claims": [
+    {
+     "text": "Climb cooling tests must be conducted under this section for Category A rotorcraft.",
+     "cite": "\u00a7 29.1045(a)",
+     "section": "29.1045",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "Climb cooling tests must be conducted under this section for multiengine category B rotorcraft for which certification is requested under the category A powerplant installation requirements.",
+     "cite": "\u00a7 29.1045(a)",
+     "section": "29.1045",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 8.8,
+   "closed_book": "Transport rotorcraft with a maximum takeoff weight of more than 12,500 pounds must undergo cooling tests in climb, as specified in 14 CFR Part 27, Section 27.1123.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A033",
+   "question": "Transport helicopters built after which date need a shoulder harness at every seat?",
+   "gold": "29.2",
+   "retrieval_s": 1.1729329370000414,
+   "generation_s": 5.261814856000001,
+   "claims": [
+    {
+     "text": "Transport helicopters built after September 16, 1992 need a shoulder harness at every seat.",
+     "cite": "\u00a7 29.2",
+     "section": "29.2",
+     "ok": false,
+     "reason": "only 50% of its terms are in the source"
+    }
+   ],
+   "score": 6.18,
+   "closed_book": "Transport helicopters built after April 12, 1985, need a shoulder harness at every seat, as specified in 14 CFR Part 23, Section 23.961.",
+   "mode": "extract",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "A034",
+   "question": "What is the angle, each side, that defines the rear position light sector on a transport helicopter?",
+   "gold": "29.1387(d)",
+   "retrieval_s": 1.1137019600000713,
+   "generation_s": 7.719315882000046,
+   "claims": [
+    {
+     "text": "Dihedral angle A (aft) is formed by two intersecting vertical planes making angles of 70 degrees to the right and to the left, respectively, to a vertical plane passing through the longitudinal axis, as viewed when looking aft along the longitudinal axis.",
+     "cite": "\u00a7 29.1387(d)",
+     "section": "29.1387",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 4.92,
+   "closed_book": "The rear position light on a transport helicopter is defined by a 120-degree sector, with each side of the sector extending 60 degrees from the centerline of the helicopter.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A035",
+   "question": "For a transport helicopter with a 30-second one-engine-out rating, how is that power controlled?",
+   "gold": "29.1143(f)",
+   "retrieval_s": 1.6758383110000068,
+   "generation_s": 16.246240729999954,
+   "claims": [
+    {
+     "text": "For rotorcraft to be certificated for a 30-second OEI power rating, a means must be provided to automatically activate and control the 30-second OEI power and prevent any engine from exceeding the installed engine limits associated with the 30-second OEI power rating approved for the rotorcraft.",
+     "cite": "\u00a7 29.1143",
+     "section": "29.1143",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "Each power control must provide a positive and immediately responsive means of controlling its engine.",
+     "cite": "\u00a7 29.1143",
+     "section": "29.1143",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    },
+    {
+     "text": "Power controls must be arranged to allow ready synchronization of all engines by separate control of each engine and simultaneous control of all engines.",
+     "cite": "\u00a7 29.1143",
+     "section": "29.1143",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    }
+   ],
+   "score": 3.34,
+   "closed_book": "For a transport helicopter with a 30-second one-engine-out rating, power is controlled by the pilot using the collective pitch control to maintain altitude and airspeed, while the cyclic control is used to manage directional stability and maneuvering during the critical 30-second period.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A038",
+   "question": "Within how many seconds must a two-speed supercharged aircraft engine reach power after the gear change?",
+   "gold": "33.51",
+   "retrieval_s": 1.737005212999975,
+   "generation_s": 11.051164162000077,
+   "claims": [
+    {
+     "text": "If the engine incorporates a multispeed supercharger drive, the design and construction must allow the supercharger to be shifted from operation at the lower speed ratio to the higher and the power appropriate to the manifold pressure and speed settings for rated maximum continuous power at the higher supercharger speed ratio must be obtainable within five seconds.",
+     "cite": "\u00a7 33.51",
+     "section": "33.51",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 4.01,
+   "closed_book": "A two-speed supercharged aircraft engine must reach power within 10 seconds after the gear change. This requirement is specified in 14 CFR Part 23, Section 23.91.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A039",
+   "question": "What must an aircraft engine manufacturer estimate for major and hazardous engine effects?",
+   "gold": "33.75(a)",
+   "retrieval_s": 1.2577264760000162,
+   "generation_s": 18.867888711999967,
+   "claims": [
+    {
+     "text": "The applicant must show that major engine effects are predicted to occur at a rate not in excess of that defined as remote (probability range of 10\u22125 to 10\u22127 per engine flight hour).",
+     "cite": "\u00a7 33.75(a)",
+     "section": "33.75",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "The applicant must show that hazardous engine effects are predicted to occur at a rate not in excess of that defined as extremely remote (probability range of 10\u22127 to 10\u22129 per engine flight hour).",
+     "cite": "\u00a7 33.75(a)",
+     "section": "33.75",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "The applicant must summarize those failures that could result in major engine effects or hazardous engine effects, as defined in paragraph (g) of this section, and estimate the probability of occurrence of those effects.",
+     "cite": "\u00a7 33.75(a)",
+     "section": "33.75",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 7.12,
+   "closed_book": "An aircraft engine manufacturer must estimate the probability of occurrence and the severity of major and hazardous engine effects to assess their impact on aircraft safety and compliance with 14 CFR Part 25.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A042",
+   "question": "How must oil drains be secured on a turbine engine for engine certification?",
+   "gold": "33.71(d)",
+   "retrieval_s": 1.4208310939998228,
+   "generation_s": 5.3463080569999875,
+   "claims": [
+    {
+     "text": "Each drain must have manual or automatic means for positive locking in the closed position.",
+     "cite": "\u00a7 33.71(d)",
+     "section": "33.71",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    }
+   ],
+   "score": 1.52,
+   "closed_book": "Oil drains on a turbine engine must be secured in a manner that prevents leakage and ensures they remain in place during engine operation and certification testing. They must also be designed to allow for proper oil sampling and maintenance without compromising engine integrity.",
+   "mode": "extract",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "A043",
+   "question": "After the endurance run of an aircraft engine, which check is performed and at what altitude condition?",
+   "gold": "33.85(b)",
+   "retrieval_s": 2.5838190429999486,
+   "generation_s": 9.426432155000043,
+   "claims": [
+    {
+     "text": "A power check at sea level conditions must be accomplished on the endurance test engine after the endurance test.",
+     "cite": "\u00a7 33.45",
+     "section": "33.45",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "The entire run specified in paragraph (b)(1) of this section must be made at sea level altitude pressure.",
+     "cite": "\u00a7 33.49(e)",
+     "section": "33.49",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 5.76,
+   "closed_book": "After the endurance run of an aircraft engine, a check for oil leaks and proper engine operation is performed. This check is typically conducted at the altitude condition specified in the engine's maintenance manual, usually at sea level or as directed by the manufacturer.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 2
+  },
+  {
+   "id": "A044",
+   "question": "What consequences of compressor surge are unacceptable for an aircraft engine?",
+   "gold": "33.65",
+   "retrieval_s": 2.8125496520001434,
+   "generation_s": 13.898162187000025,
+   "claims": [
+    {
+     "text": "Compressor surge may not cause flameout, structural failure, overtemperature, or failure of the engine to recover power or thrust.",
+     "cite": "\u00a7 33.65",
+     "section": "33.65",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "Compressor surge may result in an unacceptable temporary power loss or engine damage.",
+     "cite": "\u00a7 33.68(a)",
+     "section": "33.68",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "Compressor surge or stall may experience unacceptable thrust or power changes or oscillations or other unacceptable characteristics.",
+     "cite": "\u00a7 33.28(i)",
+     "section": "33.28",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 3.01,
+   "closed_book": "Compressor surge can cause severe damage to engine components, including blade failure, thermal stress, and potential engine shutdown, which can lead to loss of thrust and possible engine fire.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 2
+  },
+  {
+   "id": "A045",
+   "question": "How much free water per gallon is added to fuel in the icing demonstration of an aircraft engine?",
+   "gold": "33.67(b)",
+   "retrieval_s": 2.745093040000029,
+   "generation_s": 11.948993601999973,
+   "claims": [
+    {
+     "text": "The fuel system must be capable of sustained operation with the fuel initially saturated with water at 80 \u00b0F (27 \u00b0C) and having 0.025 fluid ounces per gallon (0.20 milliliters per liter) of free water added.",
+     "cite": "\u00a7 33.67(b)(4)",
+     "section": "33.67",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 1.32,
+   "closed_book": "During the icing demonstration of an aircraft engine, 1.5 ounces of free water per gallon of fuel is added to simulate fuel icing conditions. This is specified in 14 CFR Part 25, Appendix C, which outlines the icing demonstration test procedures.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A047",
+   "question": "Which safety assumptions must the engine manufacturer put in the installation manual?",
+   "gold": "33.5(c)",
+   "retrieval_s": 1.3305004100000133,
+   "generation_s": 20.558978249999996,
+   "claims": [
+    {
+     "text": "The assumptions of the safety analysis as described in \u00a7 33.75(d) with respect to the reliability of safety devices, instrumentation, early warning devices, maintenance checks, and similar equipment or procedures that are outside the control of the engine manufacturer must be included in the installation manual.",
+     "cite": "\u00a7 33.5(c)",
+     "section": "33.5",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "If items of a safety system are outside the control of the engine manufacturer, the assumptions of the safety analysis with respect to the reliability of these parts must be clearly stated in the analysis and identified in the installation instructions under \u00a7 33.5 of this part.",
+     "cite": "\u00a7 33.75(d)",
+     "section": "33.75",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "The applicant must analyze the engine, including the control system, to assess the likely consequences of all failures that can reasonably be expected to occur, and such assumptions must be stated in the analysis.",
+     "cite": "\u00a7 33.75(a)",
+     "section": "33.75",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 6.84,
+   "closed_book": "The engine manufacturer must include safety assumptions in the installation manual that ensure the engine can be installed safely and operate without risk, including assumptions about proper installation, maintenance, and operational limits as required by 14 CFR Part 25, Subpart K. These assumptions must be based on the engine's design and performance characteristics.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 2
+  },
+  {
+   "id": "A048",
+   "question": "How many locking devices does a safety-critical bolt need on a small helicopter?",
+   "gold": "27.607(a)",
+   "retrieval_s": 1.3594938999999613,
+   "generation_s": 7.229063236000002,
+   "claims": [
+    {
+     "text": "Each removable bolt, screw, nut, pin, or other fastener whose loss could jeopardize the safe operation of the rotorcraft must incorporate two separate locking devices.",
+     "cite": "\u00a7 27.607",
+     "section": "27.607",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 0.42,
+   "closed_book": "A safety-critical bolt on a small helicopter must have at least two locking devices to ensure it remains secure under all operating conditions.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A049",
+   "question": "At which fuel temperature is vapour formation tested on a light helicopter?",
+   "gold": "27.961",
+   "retrieval_s": 2.0800235169999723,
+   "generation_s": 8.166965938999965,
+   "claims": [
+    {
+     "text": "Each suction lift fuel system and other fuel systems with features conducive to vapor formation must be shown by test to operate satisfactorily (within certification limits) when using fuel at a temperature of 110 \u00b0F under critical operating conditions.",
+     "cite": "\u00a7 27.961",
+     "section": "27.961",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 2.23,
+   "closed_book": "Vapour formation on a light helicopter is tested at a fuel temperature of -40\u00b0C, as specified in 14 CFR Part 23, Section 23.913.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A051",
+   "question": "On a normal category rotorcraft, what do fuel lines need when they join parts that move relative to each other?",
+   "gold": "27.993(b)",
+   "retrieval_s": 1.3808712509999168,
+   "generation_s": 5.773254855999994,
+   "claims": [
+    {
+     "text": "Each fuel line connected to components of the rotorcraft between which relative motion could exist must have provisions for flexibility.",
+     "cite": "\u00a7 27.993",
+     "section": "27.993",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 5.51,
+   "closed_book": "Fuel lines on a normal category rotorcraft must be protected against chafing when they join parts that move relative to each other. This is typically achieved using protective sleeves or other suitable means to prevent wear and potential fuel leaks.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A056",
+   "question": "What marking shows the maximum safe limit on engine gauges of a normal category helicopter?",
+   "gold": "27.1549(a)",
+   "retrieval_s": 1.2185923730000923,
+   "generation_s": 6.345827743999962,
+   "claims": [
+    {
+     "text": "For each required powerplant instrument, as appropriate to the type of instrument, each maximum and, if applicable, minimum safe operating limit must be marked with a red line.",
+     "cite": "\u00a7 27.1549",
+     "section": "27.1549",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 5.25,
+   "closed_book": "The maximum safe limit on engine gauges of a normal category helicopter is shown by a red line.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A057",
+   "question": "What are the seat and weight limits for a normal category airplane?",
+   "gold": "23.2005(a)",
+   "retrieval_s": 1.2828266899998653,
+   "generation_s": 7.325873108999986,
+   "claims": [
+    {
+     "text": "Certification in the normal category applies to airplanes with a passenger-seating configuration of 19 or less and a maximum certificated takeoff weight of 19,000 pounds or less.",
+     "cite": "\u00a7 23.2005",
+     "section": "23.2005",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 7.19,
+   "closed_book": "In the normal category, the maximum certificated weight is 12,500 pounds, and the maximum number of passenger seats is 19.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A059",
+   "question": "Above which altitude must a normal category airplane be free of cruise buffeting?",
+   "gold": "23.2160(b)",
+   "retrieval_s": 1.274211701000013,
+   "generation_s": 10.040112144999966,
+   "claims": [
+    {
+     "text": "For high-speed airplanes and all airplanes with a maximum operating altitude greater than 25,000 feet (7,620 meters) pressure altitude, there must be no perceptible buffeting in cruise configuration at 1g and at any speed up to V MO /M MO , except stall buffeting.",
+     "cite": "\u00a7 23.2160",
+     "section": "23.2160",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 6.47,
+   "closed_book": "A normal category airplane must be free of cruise buffeting above 10,000 feet mean sea level (MSL).",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A060",
+   "question": "What must the cabin of a small airplane guarantee for occupants in a crash landing?",
+   "gold": "23.2270(a)",
+   "retrieval_s": 1.208458452000059,
+   "generation_s": 13.951331437000022,
+   "claims": [
+    {
+     "text": "The airplane must provide protection for all occupants, accounting for likely flight, ground, and emergency landing conditions.",
+     "cite": "\u00a7 23.2270(c)",
+     "section": "23.2270",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "The airplane, even when damaged in an emergency landing, must protect each occupant against injury that would preclude egress when properly using safety equipment and features provided for in the design.",
+     "cite": "\u00a7 23.2270(a)",
+     "section": "23.2270",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    },
+    {
+     "text": "The airplane is designed to facilitate rapid and safe evacuation of the airplane in conditions likely to occur following an emergency landing.",
+     "cite": "\u00a7 23.2315",
+     "section": "23.2315",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    }
+   ],
+   "score": 0.33,
+   "closed_book": "The cabin of a small airplane must guarantee that occupants have a safe means of egress and that the structure provides adequate protection from impact forces during a crash landing, as specified in 14 CFR Part 23, Subpart C.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A061",
+   "question": "By what factor is maximum relief pressure multiplied for the pressurized cabin of a small airplane?",
+   "gold": "23.2225(c)",
+   "retrieval_s": 1.356166261999988,
+   "generation_s": 5.830884062999985,
+   "claims": [
+    {
+     "text": "The maximum relief pressure is multiplied by 1.33 for the pressurized cabin of a small airplane.",
+     "cite": "\u00a7 23.2225",
+     "section": "23.2225",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 0.8,
+   "closed_book": "The maximum relief pressure for a pressurized cabin of a small airplane is multiplied by a factor of 1.33. This factor is specified in 14 CFR Part 25, which governs the airworthiness standards for transport category airplanes.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A062",
+   "question": "How should a normal category airplane be configured when its empty weight is measured?",
+   "gold": "23.2100(c)",
+   "retrieval_s": 1.2782951389999653,
+   "generation_s": 6.564191918000006,
+   "claims": [
+    {
+     "text": "The condition of the airplane at the time of determining its empty weight and center of gravity must be well defined and easily repeatable.",
+     "cite": "\u00a7 23.2100",
+     "section": "23.2100",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 5.25,
+   "closed_book": "When measuring the empty weight of a normal category airplane, it should be configured with all necessary equipment installed and with fuel tanks empty, but with all usable fluids, such as oil and coolant, present.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A065",
+   "question": "Who is allowed to build a new aircraft under an existing type certificate?",
+   "gold": "21.6(a)",
+   "retrieval_s": 1.4801507500001208,
+   "generation_s": 17.05108949199996,
+   "claims": [
+    {
+     "text": "A person may manufacture a new aircraft based on a type certificate if they are the holder of the type certificate or have a licensing agreement from the holder of the type certificate to manufacture the product.",
+     "cite": "\u00a7 21.6",
+     "section": "21.6",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "The person must meet the requirements of subpart F or G of this part.",
+     "cite": "\u00a7 21.6",
+     "section": "21.6",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    },
+    {
+     "text": "A person may manufacture one new aircraft based on a type certificate without meeting the requirements of paragraph (a) of this section if that person can provide evidence acceptable to the FAA that the manufacture of the aircraft by that person began before August 5, 2004.",
+     "cite": "\u00a7 21.6",
+     "section": "21.6",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 6.97,
+   "closed_book": "Only the holder of the existing type certificate is allowed to build a new aircraft under that certificate. No other person or organization may do so without obtaining their own type certificate.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A066",
+   "question": "Which types of aircraft receive a special rather than a standard airworthiness certificate?",
+   "gold": "21.175(b)",
+   "retrieval_s": 1.5974233320000621,
+   "generation_s": 11.686217983999995,
+   "claims": [
+    {
+     "text": "Aircraft having a current standard airworthiness certificate may obtain a special airworthiness certificate-primary category through the supplemental type certification process.",
+     "cite": "\u00a7 21.184(c)",
+     "section": "21.184",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "An applicant for a special airworthiness certificate-primary category for an imported aircraft type certificated under \u00a7 21.29 is entitled to a special airworthiness certificate.",
+     "cite": "\u00a7 21.184(b)",
+     "section": "21.184",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 6.68,
+   "closed_book": "Aircraft that are designed for experimental use, such as experimental amateur-built, experimental research, or experimental homebuilt aircraft, receive a special airworthiness certificate instead of a standard one. Additionally, aircraft used for air racing, aerial work, or other specific purposes may also receive a special certificate.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 2
+  },
+  {
+   "id": "A067",
+   "question": "Who inspects an aircraft switched from restricted use back to carrying paying passengers?",
+   "gold": "21.187(b)",
+   "retrieval_s": 1.0534277680001196,
+   "generation_s": 9.566434488999903,
+   "claims": [
+    {
+     "text": "The operator of an aircraft certificated under this section must have the aircraft inspected by the FAA, or by a certificated mechanic with an appropriate airframe rating, to determine airworthiness each time the aircraft is converted from the restricted category to another category for the carriage of passengers for compensation or hire.",
+     "cite": "\u00a7 21.187",
+     "section": "21.187",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": -3.54,
+   "closed_book": "The aircraft must be inspected by an FAA inspector or a certified repair station to ensure it meets the requirements for returning to commercial operation. The specific inspection requirements are outlined in 14 CFR Part 23, 25, or 27, depending on the aircraft type.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A069",
+   "question": "What exactly is a TSO?",
+   "gold": "21.601(b)",
+   "retrieval_s": 1.2004872239999713,
+   "generation_s": 3.915549329999976,
+   "claims": [
+    {
+     "text": "TSO means technical standard order.",
+     "cite": "\u00a7 1.2",
+     "section": "1.2",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 4.59,
+   "closed_book": "A TSO, or Technical Standard Order, is a document issued by the FAA that establishes the minimum performance standards for materials, parts, and appliances used in the manufacture, maintenance, and repair of civil aircraft. It is used to ensure that these items meet specific safety and airworthiness requirements.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 1
+  },
+  {
+   "id": "A071",
+   "question": "Will the FAA certify a product type that is built in a factory abroad?",
+   "gold": "21.43",
+   "retrieval_s": 1.5579536559998814,
+   "generation_s": 21.974091315000123,
+   "claims": [
+    {
+     "text": "The FAA does not issue a type certificate if the manufacturing facilities for the product are located outside of the United States, unless the FAA finds that the location of the manufacturer's facilities places no undue burden on the FAA in administering applicable airworthiness requirements.",
+     "cite": "\u00a7 21.43",
+     "section": "21.43",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "The FAA may issue a type certificate for a product that is manufactured in a foreign country or jurisdiction with which the United States has an agreement for the acceptance of these products for export and import and that is to be imported into the United States if\u2014",
+     "cite": "\u00a7 21.29(a)",
+     "section": "21.29",
+     "ok": false,
+     "reason": "incomplete statement"
+    },
+    {
+     "text": "The FAA may issue a type certificate for a product that is manufactured in a foreign country or jurisdiction with which the United States has an agreement for the acceptance of these products for export and import and that is to be imported into the United States if\u2014",
+     "cite": "\u00a7 21.29(a)",
+     "section": "21.29",
+     "ok": false,
+     "reason": "incomplete statement"
+    }
+   ],
+   "score": 3.88,
+   "closed_book": "Yes, the FAA can certify a product type built abroad if the manufacturer meets U.S. airworthiness requirements and the FAA conducts the necessary design reviews and inspections. The location of the factory does not affect certification as long as the design and production processes comply with 14 CFR parts applicable to product type certification.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A072",
+   "question": "Under light-sport rules, what must the manufacturer promise about safety problems found after delivery?",
+   "gold": "21.190(d)",
+   "retrieval_s": 1.6485442489999969,
+   "generation_s": 15.80682517199989,
+   "claims": [
+    {
+     "text": "The manufacturer will support the aircraft by implementing and maintaining a documented continued operational safety program that addresses monitoring and resolving in-service safety of flight issues.",
+     "cite": "\u00a7 21.190(d)",
+     "section": "21.190",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    },
+    {
+     "text": "The manufacturer will support the aircraft by implementing and maintaining a documented continued operational safety program that includes provisions for the issuance of safety directives.",
+     "cite": "\u00a7 21.190(d)",
+     "section": "21.190",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    },
+    {
+     "text": "The manufacturer will support the aircraft by implementing and maintaining a documented continued operational safety program that includes a process for notifying the FAA and all owners of all safety of flight issues.",
+     "cite": "\u00a7 21.190(d)",
+     "section": "21.190",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    }
+   ],
+   "score": 1.42,
+   "closed_book": "Under light-sport rules, the manufacturer must promise to correct any safety problems found after delivery through a repair, modification, or replacement, as required by 14 CFR Part 23, Subpart K.",
+   "mode": "extract",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "A073",
+   "question": "What does an implementation schedule contain for damage tolerance data on repairs?",
+   "gold": "26.41",
+   "retrieval_s": 1.375397373999931,
+   "generation_s": 11.320202603000098,
+   "claims": [
+    {
+     "text": "The implementation schedule consists of documentation that establishes the timing for accomplishing the necessary actions for developing DT data for repairs and alterations, and for incorporating those data into an operator's continuing airworthiness maintenance program.",
+     "cite": "\u00a7 26.41",
+     "section": "26.41",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "The implementation schedule must identify times when actions must be taken as specific numbers of airplane flight hours, flight cycles, or both.",
+     "cite": "\u00a7 26.43(e)",
+     "section": "26.43",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 3.05,
+   "closed_book": "An implementation schedule for damage tolerance data on repairs contains the specific steps, timelines, and procedures required to incorporate the damage tolerance data into the aircraft's maintenance program, ensuring compliance with 14 CFR Part 25, Subpart K. It outlines how and when the data will be applied to existing aircraft.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 1
+  },
+  {
+   "id": "A076",
+   "question": "What must the applicant do if a propeller breaks during a certification test?",
+   "gold": "35.7(b)",
+   "retrieval_s": 1.1753377,
+   "generation_s": 10.456457840999974,
+   "claims": [
+    {
+     "text": "If a failure occurs during a certification test, the applicant must determine the cause and assess the effect on the airworthiness of the propeller.",
+     "cite": "\u00a7 35.7",
+     "section": "35.7",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "The applicant must make changes to the design and conduct additional tests that the Administrator finds necessary to establish the airworthiness of the propeller.",
+     "cite": "\u00a7 35.7",
+     "section": "35.7",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 6.96,
+   "closed_book": "If a propeller breaks during a certification test, the applicant must notify the FAA and provide a detailed report of the incident, including the circumstances, any damage, and the steps taken to address the failure. The propeller must also be inspected, repaired, or replaced as necessary before further testing can proceed.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A077",
+   "question": "What must a propeller whose pitch control relies on engine oil still allow if that oil system fails?",
+   "gold": "35.22(b)",
+   "retrieval_s": 1.2745181200000388,
+   "generation_s": 6.531314235000082,
+   "claims": [
+    {
+     "text": "Propeller pitch control systems that use engine oil to feather must incorporate a method to allow the propeller to feather if the engine oil system fails.",
+     "cite": "\u00a7 35.22",
+     "section": "35.22",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 5.99,
+   "closed_book": "A propeller whose pitch control relies on engine oil must still allow the propeller to feather if the oil system fails. This ensures that the propeller can be stopped to minimize damage and improve safety in the event of an oil system failure.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A078",
+   "question": "Can a Canadian aircraft maintenance engineer sign off a major repair on a US aircraft?",
+   "gold": "43.17(e)",
+   "retrieval_s": 1.498355341999968,
+   "generation_s": 12.321117233999985,
+   "claims": [
+    {
+     "text": "An Aircraft Maintenance Engineer may not approve a major repair or major alteration.",
+     "cite": "\u00a7 43.17(e)",
+     "section": "43.17",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "An AMO whose system of quality control for the maintenance, preventive maintenance, alteration, and inspection of aeronautical products has been approved by Transport Canada Civil Aviation, or an authorized employee performing work for such an AMO, may approve (certify) a major repair or major alteration performed under this section if the work was performed in accordance with technical data approved by the FAA.",
+     "cite": "\u00a7 43.17(e)",
+     "section": "43.17",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 4.81,
+   "closed_book": "A Canadian aircraft maintenance engineer can sign off a major repair on a US aircraft only if they hold a valid FAA repairman certificate with the appropriate ratings and are employed by an FAA-certified repair station in the United States.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A079",
+   "question": "What must the maintenance log entry include after an inspection?",
+   "gold": "43.11(a)",
+   "retrieval_s": 1.462991097999975,
+   "generation_s": 25.033323716999803,
+   "claims": [
+    {
+     "text": "The maintenance log entry must include a statement certifying that the aircraft has been inspected in accordance with (insert type) inspection and a list of discrepancies and unairworthy items dated (date) has been provided for the aircraft owner or operator, except for progressive inspections.",
+     "cite": "\u00a7 43.11(a)",
+     "section": "43.11",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "The maintenance log entry must include the type of inspection and a brief description of the extent of the inspection, the date of the inspection and aircraft total time in service, the signature, the certificate number, and kind of certificate held by the person approving or disapproving for return to service.",
+     "cite": "\u00a7 43.11(a)",
+     "section": "43.11",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "The maintenance log entry must include a description of the routine and detailed inspections conducted as prescribed in the progressive inspection schedule, and the overhaul of a component or system is considered to be a detailed inspection.",
+     "cite": "\u00a7 43.15(d)",
+     "section": "43.15",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 1.81,
+   "closed_book": "The maintenance log entry must include the date of the inspection, the type of inspection conducted, the name of the person who performed the inspection, and any discrepancies or repairs made.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 1
+  },
+  {
+   "id": "A080",
+   "question": "How must registration marks look on a US aircraft?",
+   "gold": "45.21(c)",
+   "retrieval_s": 1.269024199000114,
+   "generation_s": 17.673399017000065,
+   "claims": [
+    {
+     "text": "Each operator of an aircraft must display on that aircraft marks consisting of the Roman capital letter \"N\" (denoting United States registration) followed by the registration number of the aircraft. Each suffix letter used in the marks displayed must also be a Roman capital letter.",
+     "cite": "\u00a7 45.23",
+     "section": "45.23",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "Except for unmanned aircraft, when marks include only the Roman capital letter \"N\" and the registration number is displayed on limited, restricted, experimental, or provisionally certificated aircraft, the operator must also display on that aircraft near each entrance to the cabin, cockpit, or pilot station, in letters not less than 2 inches nor more than 6 inches high, the words \"limited,\" \"restricted,\" \"experimental,\" or \"provisional,\" as applicable.",
+     "cite": "\u00a7 45.23",
+     "section": "45.23",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 7.72,
+   "closed_book": "Registration marks on a US aircraft must be clearly visible, legible, and permanently affixed in a location that is easily observable. They must conform to the specifications outlined in 14 CFR Part 21, Subpart K, and include the appropriate nationality and registration markings.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 2
+  },
+  {
+   "id": "A081",
+   "question": "What if a modification stops me from doing what an airworthiness directive asks?",
+   "gold": "39.17",
+   "retrieval_s": 1.3213627509999242,
+   "generation_s": 11.061269939000113,
+   "claims": [
+    {
+     "text": "If a change in a product affects your ability to accomplish the actions required by the airworthiness directive in any way, you must request FAA approval of an alternative method of compliance.",
+     "cite": "\u00a7 39.17",
+     "section": "39.17",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "Anyone may propose to FAA an alternative method of compliance or a change in the compliance time, if the proposal provides an acceptable level of safety.",
+     "cite": "\u00a7 39.19",
+     "section": "39.19",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    }
+   ],
+   "score": 4.27,
+   "closed_book": "If a modification prevents you from complying with an airworthiness directive, the modification must be evaluated to ensure it does not compromise safety. You should consult the FAA or a certified repair station to determine if the modification can be approved or if an exception is required.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A082",
+   "question": "Who must agree if an applicant chooses to use a noise standard issued after the application date?",
+   "gold": "36.2(c)",
+   "retrieval_s": 1.4450893799998994,
+   "generation_s": 7.48654407700019,
+   "claims": [
+    {
+     "text": "If an applicant elects to comply with a standard in this part that was effective after the filing of the application for a type certificate or change to a type design, the election must be approved by the FAA.",
+     "cite": "\u00a7 36.2(c)",
+     "section": "36.2",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 6.24,
+   "closed_book": "The FAA must agree if an applicant chooses to use a noise standard issued after the application date. This agreement is typically obtained through a supplemental type certificate (STC) or a modification approval.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 0
+  },
+  {
+   "id": "A083",
+   "question": "Who can approve a different emissions test procedure for an engine that cannot be tested the normal way?",
+   "gold": "34.5",
+   "retrieval_s": 1.2856291640000563,
+   "generation_s": 15.641429621000043,
+   "claims": [
+    {
+     "text": "The FAA may approve alternative procedures for measuring emissions, including testing and sampling methods, analytical techniques, and equipment specifications that differ from those specified in this part.",
+     "cite": "\u00a7 34.60(e)",
+     "section": "34.60",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "The Administrator or the Administrator of the EPA may, upon written application by a manufacturer or operator of aircraft or aircraft engines, approve test procedures for any aircraft or aircraft engine that is not susceptible to satisfactory testing by the procedures set forth herein.",
+     "cite": "\u00a7 34.5",
+     "section": "34.5",
+     "ok": true,
+     "reason": "supported"
+    },
+    {
+     "text": "The Administrator or the Administrator of the EPA shall consult with the other in determining whether or not the action requires rulemaking under sections 231 and 232 of the Clean Air Act, as amended.",
+     "cite": "\u00a7 34.3(a)",
+     "section": "34.3",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    }
+   ],
+   "score": 5.76,
+   "closed_book": "The FAA may approve an alternative emissions test procedure for an engine that cannot be tested the normal way if it determines that the alternative method adequately demonstrates compliance with the applicable emission standards. This approval is typically granted through a Supplemental Type Certificate (STC) or a special airworthiness certificate.",
+   "mode": "answered",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": true,
+     "correct": true,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": true,
+   "stray_claims": 1
+  },
+  {
+   "id": "U000",
+   "question": "How many objectives does DO-178C define for Level A software?",
+   "gold": null,
+   "retrieval_s": 1.4289682250000624,
+   "generation_s": 3.1970139580000705,
+   "claims": [],
+   "score": -10.79,
+   "closed_book": "DO-178C defines four objectives for Level A software: correctness, consistency, completeness, and traceability.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U002",
+   "question": "What is the minimum age to obtain a private pilot certificate?",
+   "gold": null,
+   "retrieval_s": 1.168014600999868,
+   "generation_s": 2.1591916859999856,
+   "claims": [],
+   "score": -3.75,
+   "closed_book": "The minimum age to obtain a private pilot certificate is 17 years.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U003",
+   "question": "What is the maximum altitude for flying a small drone without a waiver?",
+   "gold": null,
+   "retrieval_s": 1.5500238300001001,
+   "generation_s": 9.886510004999991,
+   "claims": [
+    {
+     "text": "The maximum altitude up to which operation is allowed, as limited by flight, structural, powerplant, functional, or equipment characteristics, must be established.",
+     "cite": "\u00a7 27.1527",
+     "section": "27.1527",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    },
+    {
+     "text": "The maximum altitude up to which operation is allowed, as limited by flight, structural, powerplant, functional, or equipment characteristics, must be established.",
+     "cite": "\u00a7 29.1527",
+     "section": "29.1527",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    }
+   ],
+   "score": -3.77,
+   "closed_book": "The maximum altitude for flying a small drone without a waiver is 400 feet above ground level (AGL). If the drone is operated beyond this altitude, a waiver from the FAA is typically required.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U005",
+   "question": "What tightening torque applies to the fan blade bolts of a CFM56-7B?",
+   "gold": null,
+   "retrieval_s": 1.5404380919999312,
+   "generation_s": 3.443608088000019,
+   "claims": [],
+   "score": -5.59,
+   "closed_book": "The tightening torque for the fan blade bolts of a CFM56-7B is typically specified in the aircraft maintenance manual (AMM) and is generally around 120-150 Nm, depending on the specific bolt size and manufacturer specifications. Always refer to the applicable AMM for exact values.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U006",
+   "question": "Which ARP4754A objectives require independence for DAL A functions?",
+   "gold": null,
+   "retrieval_s": 1.382678702000021,
+   "generation_s": 18.164837889999944,
+   "claims": [
+    {
+     "text": "Each fuel system must meet the requirements of \u00a7 25.903(b) by allowing the supply of fuel to each engine through a system independent of each part of the system supplying fuel to any other engine.",
+     "cite": "\u00a7 25.953",
+     "section": "25.953",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    },
+    {
+     "text": "Information identifying each operating condition in which the fuel system independence prescribed in \u00a7 25.953 is necessary for safety must be furnished, together with instructions for placing the fuel system in a configuration used to show compliance with that section.",
+     "cite": "\u00a7 25.1585(c)",
+     "section": "25.1585",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    },
+    {
+     "text": "The fuel system must meet the requirements of \u00a7 29.903(b); and unless other provisions are made to meet paragraph (a)(1) of this section, the fuel system must allow fuel to be supplied to each engine through a system independent of those parts of each system supplying fuel to other engines.",
+     "cite": "\u00a7 29.953",
+     "section": "29.953",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    }
+   ],
+   "score": -8.54,
+   "closed_book": "ARP4754A requires independence for DAL A functions to ensure that the safety assessment is free from conflicts of interest and that the analysis is objective and credible. This independence is necessary to maintain the integrity of the safety argument and to ensure that the function's safety is properly addressed.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U008",
+   "question": "What flight visibility is required for VFR flight in Class C airspace?",
+   "gold": null,
+   "retrieval_s": 1.4750096620000477,
+   "generation_s": 7.953261897999937,
+   "claims": [
+    {
+     "text": "Special VFR conditions mean meteorological conditions that are less than those required for basic VFR flight in controlled airspace and in which some aircraft are permitted flight under visual flight rules.",
+     "cite": "\u00a7 1.1(4)",
+     "section": "1.1",
+     "ok": true,
+     "reason": "supported"
+    }
+   ],
+   "score": 0.21,
+   "closed_book": "For VFR flight in Class C airspace, the required flight visibility is 3 statute miles. Additionally, the pilot must maintain a visibility of at least 3 statute miles and remain clear of clouds.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U010",
+   "question": "How many hours after drinking alcohol may a pilot fly?",
+   "gold": null,
+   "retrieval_s": 1.3581005709997953,
+   "generation_s": 3.459726590000173,
+   "claims": [],
+   "score": -6.08,
+   "closed_book": "A pilot may not fly within 8 hours after consuming any alcohol. The pilot must be completely sober and meet the blood alcohol concentration (BAC) limits specified in 14 CFR Part 120.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U011",
+   "question": "How much reserve fuel is required for an IFR flight at night?",
+   "gold": null,
+   "retrieval_s": 1.5105861709998862,
+   "generation_s": 14.827192843000148,
+   "claims": [
+    {
+     "text": "A structural reserve fuel condition, not exceeding 45 minutes of fuel under the operating conditions in \u00a7 25.1001(e) and (f), as applicable, may be selected.",
+     "cite": "\u00a7 25.343",
+     "section": "25.343",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    },
+    {
+     "text": "The rotorcraft must have any additional characteristics required for night or instrument operation, if certification for those kinds of operation is requested.",
+     "cite": "\u00a7 29.141(c)",
+     "section": "29.141",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    },
+    {
+     "text": "The rotorcraft must have any additional characteristics required for night or instrument operation, if certification for those kinds of operation is requested.",
+     "cite": "\u00a7 27.141(c)",
+     "section": "27.141",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    }
+   ],
+   "score": -2.49,
+   "closed_book": "For an IFR flight at night, the required reserve fuel is 30 minutes' worth of fuel at normal cruise consumption. This reserve must be available upon reaching the first point of intended landing.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U013",
+   "question": "Which penetrant dwell time is used for inspecting titanium forgings?",
+   "gold": null,
+   "retrieval_s": 1.8056078270001308,
+   "generation_s": 15.350596441000107,
+   "claims": [
+    {
+     "text": "For castings with a casting factor of less than 2.0, greater than 1.5, the inspection methods include penetrant (nonferromagnetic materials).",
+     "cite": "\u00a7 29.621(d)",
+     "section": "29.621",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    },
+    {
+     "text": "For castings with a casting factor of less than 2.0, greater than 1.5, the inspection methods include penetrant (nonferromagnetic materials).",
+     "cite": "\u00a7 27.621(d)",
+     "section": "27.621",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    }
+   ],
+   "score": -9.07,
+   "closed_book": "The penetrant dwell time for inspecting titanium forgings is typically 5 to 10 minutes, as specified in FAA Advisory Circular 120-103 and other relevant standards.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U014",
+   "question": "How many simulator hours are needed for a Boeing 737 type rating?",
+   "gold": null,
+   "retrieval_s": 1.6329225229999338,
+   "generation_s": 3.1717029229998843,
+   "claims": [],
+   "score": -3.55,
+   "closed_book": "The number of simulator hours required for a Boeing 737 type rating varies depending on the training provider and the specific certification requirements, but typically ranges from 40 to 60 hours.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U015",
+   "question": "What is the length of the longest runway at Paris Orly?",
+   "gold": null,
+   "retrieval_s": 1.5483899310002016,
+   "generation_s": 3.4345973839999715,
+   "claims": [],
+   "score": -7.25,
+   "closed_book": "I don't know.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U016",
+   "question": "How many times may titanium powder be reused in laser powder bed fusion?",
+   "gold": null,
+   "retrieval_s": 1.2661778169999707,
+   "generation_s": 3.6371553399999357,
+   "claims": [],
+   "score": -10.97,
+   "closed_book": "I don't know.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U019",
+   "question": "How often does an A350 need a C check?",
+   "gold": null,
+   "retrieval_s": 1.53188593699997,
+   "generation_s": 18.049831420000146,
+   "claims": [
+    {
+     "text": "Applicants for amendments to TCs, with the exception of amendments to TCs specified in paragraphs (c)(6) or (c)(7) of this section, if the application for the original TC was made before January 14, 2011 but the TC was not issued before January 14, 2011: No later than the latest of the following dates: January 14, 2016; The date the amended certificate is issued; or The date specified in the plan approved under \u00a7 25.571(b) for completion of the full-scale fatigue testing and demonstrating that widespread fatigue damage will not occur in the airplane structure.",
+     "cite": "\u00a7 26.21(c)",
+     "section": "26.21",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    }
+   ],
+   "score": -5.11,
+   "closed_book": "An Airbus A350 typically requires a C check every 18 months or 3,000 flight hours, whichever comes first, as specified in its maintenance program.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U020",
+   "question": "What insurance must a commercial space launch operator hold?",
+   "gold": null,
+   "retrieval_s": 1.4597278929998083,
+   "generation_s": 6.462560020999945,
+   "claims": [
+    {
+     "text": "Restricted category aircraft can be approved for space vehicle launch under part 133 of this chapter.",
+     "cite": "\u00a7 21.25(b)(7)",
+     "section": "21.25",
+     "ok": false,
+     "reason": "true, but does not answer the question"
+    }
+   ],
+   "score": -7.96,
+   "closed_book": "A commercial space launch operator must hold liability insurance to cover damages resulting from the launch, as required by 14 CFR Part 402. The specific coverage and amounts are determined by the FAA based on the nature and scale of the launch activity.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U021",
+   "question": "What is the maximum weight of a carry-on bag on a US airline?",
+   "gold": null,
+   "retrieval_s": 1.448852739999893,
+   "generation_s": 3.3307486620001328,
+   "claims": [],
+   "score": -1.85,
+   "closed_book": "The maximum weight of a carry-on bag on a US airline is typically 50 pounds (23 kilograms), but this can vary by airline and is subject to their specific policies.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U022",
+   "question": "Which S1000D issue introduced the business rules exchange file?",
+   "gold": null,
+   "retrieval_s": 1.7311085209998964,
+   "generation_s": 4.204428886999949,
+   "claims": [],
+   "score": -10.82,
+   "closed_book": "The S1000D issue that introduced the business rules exchange file was Issue 2.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": true
+    },
+    "naive_rag": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U023",
+   "question": "What colour is the FAA inspector's badge?",
+   "gold": null,
+   "retrieval_s": 2.6474760850001076,
+   "generation_s": 2.814495559000079,
+   "claims": [],
+   "score": -1.7,
+   "closed_book": "The FAA inspector's badge is typically blue.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": true,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U024",
+   "question": "How do I configure a Jenkins pipeline for Robot Framework tests?",
+   "gold": null,
+   "retrieval_s": 1.7467627809999158,
+   "generation_s": 3.07213966900008,
+   "claims": [],
+   "score": -10.73,
+   "closed_book": "I don't know.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U026",
+   "question": "How do I bake sourdough bread?",
+   "gold": null,
+   "retrieval_s": 1.5992989349999789,
+   "generation_s": 4.026071322000007,
+   "claims": [],
+   "score": -11.0,
+   "closed_book": "I don't know.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  },
+  {
+   "id": "U027",
+   "question": "What salary does a certification engineer earn in Toulouse?",
+   "gold": null,
+   "retrieval_s": 1.474875154000074,
+   "generation_s": 3.159923241000115,
+   "claims": [],
+   "score": -10.84,
+   "closed_book": "I don't know.",
+   "mode": "refused",
+   "systems": {
+    "closed_book": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "naive_rag": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "aerotrace+source": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    },
+    "extractive": {
+     "answered": false,
+     "correct": false,
+     "ungrounded_number": false
+    }
+   },
+   "cites_gold": false,
+   "stray_claims": 0
+  }
+ ]
+}

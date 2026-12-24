@@ -1,0 +1,56 @@
+# Only Caddy is reachable from outside. The database sits on a network without internet access.
+name: aerotrace-lab
+services:
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      LAB_DOMAIN: ${LAB_DOMAIN:?set LAB_DOMAIN in deploy/.env}
+      LAB_TLS: ""   # empty: a public certificate, requested over the internet
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    networks: [edge]
+    depends_on: [app]
+  app:
+    build: { context: ../.., dockerfile: lab/deploy/Dockerfile }
+    restart: unless-stopped
+    environment:
+      LAB_ENV: production
+      LAB_PUBLIC_URL: https://${LAB_DOMAIN}
+      LAB_DATABASE_URL: postgresql+psycopg://lab:${LAB_DB_PASSWORD:?set LAB_DB_PASSWORD in deploy/.env}@db:5432/lab
+      LAB_TRUST_PROXY: "true"
+      LAB_SECRET_KEY: ${LAB_SECRET_KEY:?set LAB_SECRET_KEY in deploy/.env}
+      AEROTRACE_LLM_URL: ${AEROTRACE_LLM_URL:-}
+      AEROTRACE_LLM_MODEL: ${AEROTRACE_LLM_MODEL:-}
+      AEROTRACE_LLM_KEY: ${AEROTRACE_LLM_KEY:-}
+      AEROTRACE_LLM_EFFORT: ${AEROTRACE_LLM_EFFORT:-}
+      LAB_PRIVATE_TO_OUTSIDE_MODEL: ${LAB_PRIVATE_TO_OUTSIDE_MODEL:-false}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [edge, data]
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_DB: lab
+      POSTGRES_PASSWORD: ${LAB_DB_PASSWORD}
+    volumes: [db_data:/var/lib/postgresql/data]
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab"]
+      interval: 5s
+      retries: 20
+networks:
+  edge:
+  data:
+    internal: true
+volumes:
+  caddy_data:
+  db_data:

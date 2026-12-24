@@ -1,0 +1,91 @@
+# The database is updated once, before the new version starts
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-migrate
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 3
+  template:
+    metadata: { labels: { app: lab-migrate } }
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext: {{- include "pod" . | nindent 8 }}
+      {{- include "closed" . | nindent 6 }}
+      containers:
+        - name: migrate
+          image: {{ .Values.lab.image }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          command: [aerotrace-lab, migrate]
+          env: {{- include "lab.env" . | nindent 12 }}
+          securityContext: {{- include "container" . | nindent 12 }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: {{ .Release.Name }}-lab, labels: { app: lab } }
+spec:
+  replicas: {{ .Values.lab.replicas }}
+  selector: { matchLabels: { app: lab } }
+  strategy: { rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  template:
+    metadata: { labels: { app: lab } }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {{- include "pod" . | nindent 8 }}
+      {{- include "closed" . | nindent 6 }}
+      containers:
+        - name: lab
+          image: {{ .Values.lab.image }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          command: [aerotrace-lab, serve, --host, 0.0.0.0]
+          env:
+            {{- include "lab.env" . | nindent 12 }}
+            {{- include "llm.env" (dict "root" . "url" .Values.lab.llmUrl "model" .Values.lab.llmModel) | nindent 12 }}
+            {{- if and .Values.lab.llmUrl (not .Values.llm.enabled) }}
+            - { name: AEROTRACE_LLM_EFFORT, value: {{ $.Values.lab.llmEffort | quote }} }
+            - name: AEROTRACE_LLM_KEY
+              valueFrom: { secretKeyRef: { name: {{ $.Values.secretName }}, key: llm-key, optional: true } }
+            {{- end }}
+          ports: [{ name: http, containerPort: 8080 }, { name: metrics, containerPort: 9100 }]
+          startupProbe:
+            httpGet: &health { path: /api/health, port: http, httpHeaders: [{ name: Host, value: {{ .Values.host }} }] }
+            periodSeconds: 3
+            failureThreshold: 40
+          readinessProbe: { httpGet: *health, periodSeconds: 5 }
+          # Alive does not depend on the database: restarting the website would not repair it
+          livenessProbe: { tcpSocket: { port: http }, periodSeconds: 15 }
+          # Keep answering while the cluster stops sending new requests to this copy
+          lifecycle: { preStop: { sleep: { seconds: 10 } } }
+          resources: {{- toYaml .Values.lab.resources | nindent 12 }}
+          securityContext: {{- include "container" . | nindent 12 }}
+          volumeMounts: [{ name: tmp, mountPath: /tmp }]
+      volumes: [{ name: tmp, emptyDir: {} }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: {{ .Release.Name }}-lab, labels: { app: lab } }
+spec:
+  selector: { app: lab }
+  ports: [{ name: http, port: 80, targetPort: http }, { name: metrics, port: 9100, targetPort: metrics }]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: {{ .Release.Name }}-lab }
+spec: { maxUnavailable: 1, selector: { matchLabels: { app: lab } } }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: { name: {{ .Release.Name }}-lab }
+spec:
+  {{- with .Values.ingress.className }}
+  ingressClassName: {{ . }}
+  {{- end }}
+  {{- with .Values.ingress.tlsSecret }}
+  tls: [{ hosts: [{{ $.Values.host }}], secretName: {{ . }} }]
+  {{- end }}
+  rules:
+    - host: {{ .Values.host }}
+      http: { paths: [{ path: /, pathType: Prefix, backend: { service: { name: {{ .Release.Name }}-lab, port: { name: http } } } }] }

@@ -1,0 +1,5 @@
+subscription_id   = "00000000-0000-0000-0000-000000000000"
+image             = "ghcr.io/djihad-elhak/aerotrace:latest"
+github_repository = "djihad-elhak/aerotrace"
+alert_email       = "you@example.org"
+budget_start      = "2027-01-01T00:00:00Z"

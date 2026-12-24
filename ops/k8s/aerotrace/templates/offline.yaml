@@ -1,0 +1,49 @@
+{{- if .Values.offline.enabled }}
+{{- if not .Values.offline.database }}{{ fail "offline.database is needed: the address of PostgreSQL, for example 10.0.0.5/32" }}{{ end }}
+# Nothing may leave unless a rule below says so. Name servers are closed too, because a question to
+# a name server can carry data out. So the pods get addresses, not names
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: {{ .Release.Name }}-stay-inside }
+spec: { podSelector: {}, policyTypes: [Egress] }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: {{ .Release.Name }}-to-database }
+spec:
+  podSelector: { matchExpressions: [{ key: app, operator: In, values: [lab, lab-migrate] }] }
+  policyTypes: [Egress]
+  egress:
+    - to: [{ ipBlock: { cidr: {{ .Values.offline.database }} } }]
+      ports: [{ port: {{ .Values.offline.databasePort }} }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: {{ .Release.Name }}-to-model }
+spec:
+  podSelector: { matchExpressions: [{ key: app, operator: In, values: [lab, answers, offline-check] }] }
+  policyTypes: [Egress]
+  egress:
+    - to: [{ podSelector: { matchLabels: { app: llm } } }]
+      ports: [{ port: http }]
+---
+# helm test RELEASE: a pod with the limits of the website tries to get out
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ .Release.Name }}-offline-check
+  labels: { app: offline-check }
+  annotations: { helm.sh/hook: test, helm.sh/hook-delete-policy: before-hook-creation }
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  securityContext: {{- include "pod" . | nindent 4 }}
+  {{- include "closed" . | nindent 2 }}
+  containers:
+    - name: check
+      image: {{ .Values.lab.image }}
+      imagePullPolicy: {{ .Values.imagePullPolicy }}
+      command: [aerotrace-lab, check-offline]
+      env: {{- include "llm.env" (dict "root" . "url" .Values.lab.llmUrl "model" .Values.lab.llmModel) | nindent 8 }}
+      securityContext: {{- include "container" . | nindent 8 }}
+{{- end }}

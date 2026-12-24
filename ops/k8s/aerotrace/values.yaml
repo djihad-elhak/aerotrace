@@ -1,0 +1,54 @@
+# Address of the website. The application refuses requests for any other name.
+host: aerotrace.example.org
+
+# A secret that you create, with two keys: database-url and secret-key.
+# A third one, llm-key, is optional (see ops/README.md)
+secretName: aerotrace
+
+lab:
+  image: ghcr.io/djihad-elhak/aerotrace:latest
+  replicas: 2
+  llmUrl: ""      # an OpenAI-compatible server for Ask and Agent. Empty: search only
+  llmModel: ""
+  llmEffort: ""   # for reasoning models: none, low, medium or high
+  resources:      # the search models are loaded in each copy
+    requests: { cpu: 250m, memory: 800Mi }
+    limits: { memory: 1536Mi }
+
+answers:
+  enabled: true
+  image: ghcr.io/djihad-elhak/aerotrace-answers:latest
+  llmUrl: ""      # an OpenAI-compatible server, for example http://vllm:8000/v1
+  llmModel: ""
+  minReplicas: 1
+  maxReplicas: 4
+  targetCpu: 70   # percent of the request; above it, Kubernetes adds a copy
+  resources:
+    requests: { cpu: 500m, memory: 1Gi }
+    limits: { memory: 2Gi }
+
+imagePullPolicy: IfNotPresent
+
+# A language model inside the cluster (llama.cpp server). Its image holds the model file, so
+# nothing is downloaded. With a GPU, use your own vLLM instead and set lab.llmUrl
+llm:
+  enabled: false
+  image: ghcr.io/djihad-elhak/aerotrace-llm:latest
+  name: Qwen3-0.6B-Q4_K_M   # shown on the website
+  context: 8192
+  resources:
+    requests: { cpu: "1", memory: 1Gi }
+    limits: { memory: 2Gi }
+
+# Nothing in this namespace can open a connection to the outside, name servers included
+offline:
+  enabled: false
+  database: ""    # address of PostgreSQL, for example 10.0.0.5/32. Its URL must use the address
+  databasePort: 5432
+
+ingress:
+  className: ""
+  tlsSecret: ""   # name of the certificate secret
+
+# Namespace allowed to read the metrics
+monitoringNamespace: monitoring

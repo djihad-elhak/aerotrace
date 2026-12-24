@@ -1,0 +1,13 @@
+services:
+  aerotrace:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - ./models:/app/models:ro
+      - cache:/app/.cache
+    # To use a GPU server (vLLM, Ollama...) instead of the small in-process model:
+    # environment:
+    #   AEROTRACE_LLM_URL: http://vllm:8000/v1
+    #   AEROTRACE_LLM_MODEL: Qwen/Qwen3-8B
+volumes:
+  cache:

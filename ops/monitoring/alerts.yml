@@ -1,0 +1,29 @@
+groups:
+  - name: aerotrace
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 2m
+        labels: { severity: page }
+        annotations: { summary: "{{ $labels.job }} does not answer" }
+      - alert: ManyServerErrors
+        expr: sum(rate(lab_http_requests_total{status=~"5.."}[5m])) / sum(rate(lab_http_requests_total[5m])) > 0.02
+        for: 5m
+        labels: { severity: page }
+        annotations: { summary: "More than 2% of requests fail" }
+      - alert: SlowAnswers
+        expr: histogram_quantile(0.95, sum by (le) (rate(aerotrace_step_seconds_bucket{step="generation"}[15m]))) > 60
+        for: 10m
+        labels: { severity: warn }
+        annotations: { summary: "1 answer in 20 takes more than a minute" }
+      - alert: QuestionsHaveChanged
+        # NaN until 50 questions were asked: a comparison with NaN is never true
+        expr: aerotrace_relevance_psi > 0.25
+        for: 30m
+        labels: { severity: warn }
+        annotations: { summary: "People ask about something else than the test questions did", action: "Read the last questions in the audit log, then extend the test set" }
+      - alert: ChecksRemoveMostClaims
+        expr: sum(increase(aerotrace_claims_rejected_total[1h])) / (sum(increase(aerotrace_claims_rejected_total[1h])) + sum(increase(aerotrace_claims_kept_total[1h]))) > 0.6 and sum(increase(aerotrace_answers_total[1h])) > 20
+        for: 15m
+        labels: { severity: warn }
+        annotations: { summary: "The checks remove more than 60% of what the model writes" }

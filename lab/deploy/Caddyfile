@@ -1,0 +1,8 @@
+{$LAB_DOMAIN} {
+	{$LAB_TLS}
+	encode zstd gzip
+	request_body {
+		max_size 21MB
+	}
+	reverse_proxy app:8080
+}

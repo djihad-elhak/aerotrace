@@ -1,0 +1,60 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev,mcp,mlops,agent]"
+      - run: ruff check . && ruff format --check .
+      - run: pytest -m "not models"
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: models-${{ hashFiles('scripts/fetch_models.py') }}
+      - run: python scripts/fetch_models.py
+      - run: pytest -m models
+      - run: python eval/gate.py   # the search must not get worse
+  lab:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_PASSWORD: ci, POSTGRES_DB: labtest }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: lab/web/package-lock.json }
+      - run: pip install -e . -e "lab/server[dev]" pip-audit
+      - run: cd lab/web && npm ci && npm audit && npm run build
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: models-${{ hashFiles('scripts/fetch_models.py') }}
+      - run: python scripts/fetch_models.py
+      - run: cd lab/server && ruff check . && ruff format --check . && pytest -q tests
+      - run: cd lab/server && pytest -q tests
+        env: { LAB_TEST_DATABASE_URL: "postgresql+psycopg://postgres:ci@127.0.0.1:5432/labtest" }
+      - run: pip-audit --skip-editable
+  ops:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: cd ops/azure && terraform fmt -check && terraform init -backend=false && terraform validate
+      - run: docker run --rm -v "$PWD/ops/monitoring:/m" -w /m --entrypoint sh prom/prometheus:v3.0.1 -c "promtool check rules alerts.yml && promtool test rules alerts_test.yml"
+      - run: helm lint ops/k8s/aerotrace && helm template a ops/k8s/aerotrace > /dev/null && helm template a ops/k8s/aerotrace --set llm.enabled=true,offline.enabled=true,offline.database=10.0.0.5/32 | grep -q stay-inside
+      - run: docker build -f lab/deploy/Dockerfile --target answers -t answers . && docker build -f lab/deploy/Dockerfile -t lab .
+      - name: The demo starts in a locked container
+        run: |
+          docker run -d --name demo --read-only --tmpfs /tmp --cap-drop ALL -p 8080:8080 -e LAB_ENV=production -e LAB_DEMO=true -e LAB_PUBLIC_URL=https://demo.example.org -e LAB_SECRET_KEY="$(openssl rand -hex 24)" -e LAB_DATABASE_URL=sqlite:////tmp/lab.db lab
+          for i in $(seq 40); do curl -fs -H "Host: demo.example.org" http://127.0.0.1:8080/api/health && break; sleep 2; done
+          curl -fsS -X POST -H "Host: demo.example.org" -H "Origin: https://demo.example.org" http://127.0.0.1:8080/api/auth/demo -o /dev/null

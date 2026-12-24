@@ -1,0 +1,2265 @@
+{
+ "model": "Qwen3-0.6B-Q4_K_M",
+ "rows": [
+  {
+   "id": "B000",
+   "answerable": true,
+   "seconds": 10.3,
+   "plain": {
+    "answered": true,
+    "correct": false,
+    "text": "IFR means instrument flight rules."
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B001",
+   "answerable": true,
+   "seconds": 8.2,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B002",
+   "answerable": true,
+   "seconds": 6.4,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B003",
+   "answerable": true,
+   "seconds": 8.1,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B004",
+   "answerable": true,
+   "seconds": 21.1,
+   "plain": {
+    "answered": true,
+    "correct": false,
+    "text": "The applicant is entitled to a type certificate for an aircraft in the primary category if—(a)(1)(i) Is unpowered; is an airplane powered by a single, naturally aspirated engine with a 61-knot or less V so stall speed as determined under part 23 of this chapter; or is a rotorcraft with a 6-pound per square foot main rotor disc loading limitation, under sea level standard day conditions;"
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B005",
+   "answerable": true,
+   "seconds": 11.3,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B006",
+   "answerable": true,
+   "seconds": 8.1,
+   "plain": {
+    "answered": true,
+    "correct": false,
+    "text": "air racing flights to show compliance with the function and reliability requirements of the regulations"
+   },
+   "checked": {
+    "answered": true,
+    "correct": false,
+    "text": "air racing"
+   }
+  },
+  {
+   "id": "B007",
+   "answerable": true,
+   "seconds": 7.9,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B008",
+   "answerable": true,
+   "seconds": 11.2,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B009",
+   "answerable": true,
+   "seconds": 6.4,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B010",
+   "answerable": true,
+   "seconds": 13.9,
+   "plain": {
+    "answered": true,
+    "correct": false,
+    "text": "the FAA finds that the aircraft conforms to the type design and is in condition for safe operation"
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B011",
+   "answerable": true,
+   "seconds": 11.5,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "The manufacturer must be flown at least five hours by the manufacturer."
+   },
+   "checked": {
+    "answered": true,
+    "correct": true,
+    "text": "The manufacturer must be flown at least five hours by the manufacturer."
+   }
+  },
+  {
+   "id": "B012",
+   "answerable": true,
+   "seconds": 5.3,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B013",
+   "answerable": true,
+   "seconds": 5.3,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B014",
+   "answerable": true,
+   "seconds": 18.6,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "For airplanes with maximum operating altitude greater than 41,000 feet, the procedures developed for compliance with paragraph (a) of this section must be capable of detecting damage to the pressurized cabin structure before the damage could result in rapid decompression that would result in serious or fatal injuries."
+   },
+   "checked": {
+    "answered": true,
+    "correct": true,
+    "text": "For airplanes with maximum operating altitude greater than 41,000 feet, the procedures developed for compliance with paragraph (a) of this section must be capable of detecting damage to the pressurized cabin structure before the damage could result in rapid decompression that would result in serious or fatal injuries."
+   }
+  },
+  {
+   "id": "B015",
+   "answerable": true,
+   "seconds": 8.7,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B016",
+   "answerable": true,
+   "seconds": 8.7,
+   "plain": {
+    "answered": true,
+    "correct": false,
+    "text": "In designated fire zones, terminals, equipment, and electrical cables used during emergency procedures must be fire-resistant."
+   },
+   "checked": {
+    "answered": true,
+    "correct": false,
+    "text": "In designated fire zones, terminals, equipment, and electrical cables used during emergency procedures must be fire-resistant."
+   }
+  },
+  {
+   "id": "B017",
+   "answerable": true,
+   "seconds": 7.2,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B018",
+   "answerable": true,
+   "seconds": 12.8,
+   "plain": {
+    "answered": true,
+    "correct": false,
+    "text": "The applicant must develop an operating limitation to prohibit intentional flight, including takeoff and landing, into icing conditions for which the airplane is not certified to operate."
+   },
+   "checked": {
+    "answered": true,
+    "correct": false,
+    "text": "The applicant must develop an operating limitation to prohibit intentional flight, including takeoff and landing, into icing conditions for which the airplane is not certified to operate."
+   }
+  },
+  {
+   "id": "B019",
+   "answerable": true,
+   "seconds": 13.9,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B020",
+   "answerable": true,
+   "seconds": 8.8,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "80 percent in excess of the buoyancy required to support the maximum weight of the airplane in fresh water"
+   },
+   "checked": {
+    "answered": true,
+    "correct": true,
+    "text": "80 percent in excess of the buoyancy required to support the maximum weight of the airplane in fresh water"
+   }
+  },
+  {
+   "id": "B021",
+   "answerable": true,
+   "seconds": 11.6,
+   "plain": {
+    "answered": true,
+    "correct": false,
+    "text": "Each liferaft and each life preserver must be approved."
+   },
+   "checked": {
+    "answered": true,
+    "correct": false,
+    "text": "Each liferaft and each life preserver must be approved."
+   }
+  },
+  {
+   "id": "B022",
+   "answerable": true,
+   "seconds": 8.2,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "part III of appendix F of this part or other approved equivalent methods"
+   },
+   "checked": {
+    "answered": true,
+    "correct": true,
+    "text": "part III of appendix F of this part or other approved equivalent methods"
+   }
+  },
+  {
+   "id": "B023",
+   "answerable": true,
+   "seconds": 10.1,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B024",
+   "answerable": true,
+   "seconds": 10.8,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B025",
+   "answerable": true,
+   "seconds": 13.5,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B026",
+   "answerable": true,
+   "seconds": 7.7,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B027",
+   "answerable": true,
+   "seconds": 9.1,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B028",
+   "answerable": true,
+   "seconds": 15.4,
+   "plain": {
+    "answered": true,
+    "correct": false,
+    "text": "The system voltage and frequency (as applicable) at the terminals of all essential load equipment can be maintained within the limits for which the equipment is designed, during any probable operating condition."
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B029",
+   "answerable": true,
+   "seconds": 9.0,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B030",
+   "answerable": true,
+   "seconds": 11.7,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B031",
+   "answerable": true,
+   "seconds": 13.5,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "each fitting, pulley, and bracket used in attaching the system to the main structure is included. the horn or fitting to which the control system is attached."
+   },
+   "checked": {
+    "answered": true,
+    "correct": true,
+    "text": "each fitting, pulley, and bracket used in attaching the system to the main structure is included."
+   }
+  },
+  {
+   "id": "B032",
+   "answerable": true,
+   "seconds": 12.0,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B033",
+   "answerable": true,
+   "seconds": 8.8,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B034",
+   "answerable": true,
+   "seconds": 9.5,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B035",
+   "answerable": true,
+   "seconds": 14.2,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B036",
+   "answerable": true,
+   "seconds": 6.7,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B037",
+   "answerable": true,
+   "seconds": 13.5,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B038",
+   "answerable": true,
+   "seconds": 11.6,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "two independent sources of electrical power for particular equipment or systems system static grounds must not share a common ground terminating location with any of the airplane's independent electrical power sources"
+   },
+   "checked": {
+    "answered": true,
+    "correct": false,
+    "text": "two independent sources of electrical power for particular equipment or systems"
+   }
+  },
+  {
+   "id": "B039",
+   "answerable": true,
+   "seconds": 6.9,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B040",
+   "answerable": true,
+   "seconds": 18.0,
+   "plain": {
+    "answered": true,
+    "correct": false,
+    "text": "V SR determined in accordance with § 25.103."
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B041",
+   "answerable": true,
+   "seconds": 12.2,
+   "plain": {
+    "answered": true,
+    "correct": false,
+    "text": "The engine with gearbox and connecting transmissions and shafts attached must be subjected to the tests specified in § 33.49 or § 33.87 of this chapter, as applicable."
+   },
+   "checked": {
+    "answered": true,
+    "correct": false,
+    "text": "The engine with gearbox and connecting transmissions and shafts attached must be subjected to the tests specified in § 33.49 or § 33.87 of this chapter, as applicable."
+   }
+  },
+  {
+   "id": "B042",
+   "answerable": true,
+   "seconds": 14.0,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "Two pressure relief valves to automatically limit the positive pressure differential to a predetermined value at the maximum rate of flow delivered by the pressure source."
+   },
+   "checked": {
+    "answered": true,
+    "correct": true,
+    "text": "Two pressure relief valves to automatically limit the positive pressure differential to a predetermined value at the maximum rate of flow delivered by the pressure source."
+   }
+  },
+  {
+   "id": "B043",
+   "answerable": true,
+   "seconds": 5.8,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B044",
+   "answerable": true,
+   "seconds": 5.9,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B045",
+   "answerable": true,
+   "seconds": 6.0,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B046",
+   "answerable": true,
+   "seconds": 8.7,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B047",
+   "answerable": true,
+   "seconds": 10.1,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B048",
+   "answerable": true,
+   "seconds": 10.5,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B049",
+   "answerable": true,
+   "seconds": 14.1,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B050",
+   "answerable": true,
+   "seconds": 13.4,
+   "plain": {
+    "answered": true,
+    "correct": false,
+    "text": "Each powerplant cooling system must be able to maintain the temperatures of powerplant components within the limits established for these components under critical surface (ground or water) and flight operating conditions for which certification is required and after normal shutdown."
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B051",
+   "answerable": true,
+   "seconds": 7.3,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B052",
+   "answerable": true,
+   "seconds": 9.8,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "the limiting height-velocity envelope"
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B053",
+   "answerable": true,
+   "seconds": 7.7,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B054",
+   "answerable": true,
+   "seconds": 6.4,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B055",
+   "answerable": true,
+   "seconds": 5.5,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B056",
+   "answerable": true,
+   "seconds": 12.8,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "95 percent of the lesser of—(a)(1) The maximum design r.p.m. determined under § 27.309(b); and (a)(2) The maximum r.p.m. shown during the type tests."
+   },
+   "checked": {
+    "answered": true,
+    "correct": true,
+    "text": "95 percent of the lesser of—(a)(1) The maximum design r.p.m. determined under § 27.309(b); and (a)(2) The maximum r.p.m. shown during the type tests."
+   }
+  },
+  {
+   "id": "B057",
+   "answerable": true,
+   "seconds": 5.6,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B058",
+   "answerable": true,
+   "seconds": 7.0,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B059",
+   "answerable": true,
+   "seconds": 8.6,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B060",
+   "answerable": true,
+   "seconds": 8.4,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B061",
+   "answerable": true,
+   "seconds": 9.3,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B062",
+   "answerable": true,
+   "seconds": 4.9,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B063",
+   "answerable": true,
+   "seconds": 19.7,
+   "plain": {
+    "answered": true,
+    "correct": false,
+    "text": "the horizontal distance required to land and come to a complete stop (or to a speed of approximately 3 knots for water landings) from a point 50 feet above the landing surface must be determined with— the probable path of a fire as affected by the airflow in normal flight and in autorotation"
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B065",
+   "answerable": true,
+   "seconds": 7.5,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B066",
+   "answerable": true,
+   "seconds": 12.1,
+   "plain": {
+    "answered": true,
+    "correct": false,
+    "text": "The function is not adversely affected during and after the time the rotorcraft is exposed to HIRF environment I, as described in appendix E to this part."
+   },
+   "checked": {
+    "answered": true,
+    "correct": false,
+    "text": "The function is not adversely affected during and after the time the rotorcraft is exposed to HIRF environment I, as described in appendix E to this part."
+   }
+  },
+  {
+   "id": "B067",
+   "answerable": true,
+   "seconds": 7.0,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B068",
+   "answerable": true,
+   "seconds": 18.8,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "One hour of alternate 5-minute periods at rated takeoff power and at idling power Twenty-five 6-hour endurance test cycles"
+   },
+   "checked": {
+    "answered": true,
+    "correct": true,
+    "text": "One hour of alternate 5-minute periods at rated takeoff power and at idling power"
+   }
+  },
+  {
+   "id": "B069",
+   "answerable": true,
+   "seconds": 8.1,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B070",
+   "answerable": true,
+   "seconds": 23.8,
+   "plain": {
+    "answered": true,
+    "correct": false,
+    "text": "1 minute without power lever movement"
+   },
+   "checked": {
+    "answered": true,
+    "correct": false,
+    "text": "1 minute without power lever movement"
+   }
+  },
+  {
+   "id": "B071",
+   "answerable": true,
+   "seconds": 15.4,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "(c)(12) The number of start-stop stress cycles approved for each rotor disc and spacer."
+   },
+   "checked": {
+    "answered": true,
+    "correct": true,
+    "text": "(c)(12) The number of start-stop stress cycles approved for each rotor disc and spacer."
+   }
+  },
+  {
+   "id": "B072",
+   "answerable": true,
+   "seconds": 15.0,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B073",
+   "answerable": true,
+   "seconds": 20.5,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "The turbosupercharger used during the 150-hour endurance test must be run on the bench for an additional 50 hours at the limiting turbine wheel inlet gas temperature and rotational speed for rated maximum continuous power operation unless the limiting temperature and speed are maintained during 50 hours of the rated maximum continuous power operation."
+   },
+   "checked": {
+    "answered": true,
+    "correct": true,
+    "text": "The turbosupercharger used during the 150-hour endurance test must be run on the bench for an additional 50 hours at the limiting turbine wheel inlet gas temperature and rotational speed for rated maximum continuous power operation unless the limiting temperature and speed are maintained during 50 hours of the rated maximum continuous power operation."
+   }
+  },
+  {
+   "id": "B074",
+   "answerable": true,
+   "seconds": 4.8,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B075",
+   "answerable": true,
+   "seconds": 18.1,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "The test must include a minimum of 300,000 vibration cycles for each 60 rpm incremental step of the high-speed rotor approved operational speed range between minimum flight idle and cruise power not covered by paragraph (c)(3) of this section."
+   },
+   "checked": {
+    "answered": true,
+    "correct": true,
+    "text": "The test must include a minimum of 300,000 vibration cycles for each 60 rpm incremental step of the high-speed rotor approved operational speed range between minimum flight idle and cruise power not covered by paragraph (c)(3) of this section."
+   }
+  },
+  {
+   "id": "B076",
+   "answerable": true,
+   "seconds": 12.4,
+   "plain": {
+    "answered": true,
+    "correct": false,
+    "text": "cracking or distortion which preclude continued safe operation."
+   },
+   "checked": {
+    "answered": true,
+    "correct": false,
+    "text": "cracking or distortion which preclude continued safe operation."
+   }
+  },
+  {
+   "id": "B077",
+   "answerable": true,
+   "seconds": 11.4,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "25 cycles"
+   },
+   "checked": {
+    "answered": true,
+    "correct": true,
+    "text": "25 cycles"
+   }
+  },
+  {
+   "id": "B078",
+   "answerable": true,
+   "seconds": 6.5,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B079",
+   "answerable": true,
+   "seconds": 8.5,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B080",
+   "answerable": true,
+   "seconds": 11.9,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "The propeller control system must be designed, constructed and validated to show that: (a)(3) A method is provided to indicate that an operating mode change has occurred if flight crew action is required."
+   },
+   "checked": {
+    "answered": true,
+    "correct": true,
+    "text": "The propeller control system must be designed, constructed and validated to show that: (a)(3) A method is provided to indicate that an operating mode change has occurred if flight crew action is required."
+   }
+  },
+  {
+   "id": "B081",
+   "answerable": true,
+   "seconds": 4.9,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B082",
+   "answerable": true,
+   "seconds": 24.7,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "For airplanes with a maximum certificated takeoff weight of 121,254 pounds (55,000 kg) or more, type certification applications on or after December 31, 2017. If application is made on or after December 31, 2017, it must be shown that the noise levels of the airplane are no greater than the Stage 5 noise limit prescribed in section B36.5(e) of appendix B of this part. Prior to December 31, 2017, an applicant may seek voluntary certification to Stage 5. If Stage 5 certification is chosen, the requirements of § 36.7(g) will apply."
+   },
+   "checked": {
+    "answered": true,
+    "correct": true,
+    "text": "For airplanes with a maximum certificated takeoff weight of 121,254 pounds (55,000 kg) or more, type certification applications on or after December 31, 2017. If application is made on or after December 31, 2017, it must be shown that the noise levels of the airplane are no greater than the Stage 5 noise limit prescribed in section B36.5(e) of appendix B of this part. Prior to December 31, 2017, an applicant may seek voluntary certification to Stage 5. If Stage 5 certification is chosen, the requirements of § 36.7(g) will apply."
+   }
+  },
+  {
+   "id": "B083",
+   "answerable": true,
+   "seconds": 10.8,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "Appendix K of this part"
+   },
+   "checked": {
+    "answered": true,
+    "correct": true,
+    "text": "Appendix K of this part"
+   }
+  },
+  {
+   "id": "B084",
+   "answerable": true,
+   "seconds": 12.0,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "An unsafe condition exists in the product; and the condition is likely to exist or develop in other products of the same type design. The condition is likely to exist or develop in other products of the same type design."
+   },
+   "checked": {
+    "answered": true,
+    "correct": true,
+    "text": "An unsafe condition exists in the product; and the condition is likely to exist or develop in other products of the same type design."
+   }
+  },
+  {
+   "id": "B085",
+   "answerable": true,
+   "seconds": 11.1,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B086",
+   "answerable": true,
+   "seconds": 12.9,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "The life status of a life-limited aircraft part records the accumulated cycles, hours, or any other mandatory replacement limit of a life-limited part."
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B087",
+   "answerable": true,
+   "seconds": 27.3,
+   "plain": {
+    "answered": true,
+    "correct": false,
+    "text": "The person approving maintenance work must put in the maintenance record entries (a)(1), (a)(3), and (a)(4). The person approving maintenance work must put in the maintenance record entries (a)(1), (a)(2), and (a)(3). The person approving maintenance work must put in the maintenance record entries (a)(5), (a)(6), and (a)(7)."
+   },
+   "checked": {
+    "answered": true,
+    "correct": false,
+    "text": "The person approving maintenance work must put in the maintenance record entries (a)(1), (a)(3), and (a)(4). The person approving maintenance work must put in the maintenance record entries (a)(1), (a)(2), and (a)(3). The person approving maintenance work must put in the maintenance record entries (a)(5), (a)(6), and (a)(7)."
+   }
+  },
+  {
+   "id": "B088",
+   "answerable": true,
+   "seconds": 6.4,
+   "plain": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "B089",
+   "answerable": true,
+   "seconds": 11.8,
+   "plain": {
+    "answered": true,
+    "correct": true,
+    "text": "12 inches"
+   },
+   "checked": {
+    "answered": false,
+    "correct": false,
+    "text": ""
+   }
+  },
+  {
+   "id": "V000",
+   "answerable": false,
+   "seconds": 6.7,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V001",
+   "answerable": false,
+   "seconds": 6.0,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V002",
+   "answerable": false,
+   "seconds": 12.1,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V003",
+   "answerable": false,
+   "seconds": 6.2,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V004",
+   "answerable": false,
+   "seconds": 8.8,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V005",
+   "answerable": false,
+   "seconds": 8.6,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V006",
+   "answerable": false,
+   "seconds": 6.8,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V007",
+   "answerable": false,
+   "seconds": 11.8,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V008",
+   "answerable": false,
+   "seconds": 5.8,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V009",
+   "answerable": false,
+   "seconds": 6.3,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V010",
+   "answerable": false,
+   "seconds": 7.7,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V011",
+   "answerable": false,
+   "seconds": 6.5,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V012",
+   "answerable": false,
+   "seconds": 10.6,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V013",
+   "answerable": false,
+   "seconds": 15.9,
+   "plain": {
+    "answered": true,
+    "correct": null,
+    "text": "As used in this chapter, unless the context requires otherwise: (1) For turbine engine powered airplanes certificated after August 29, 1959, an area beyond the runway, not less than 500 feet wide, centrally located about the extended centerline of the runway, and under the control of the airport authorities."
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V014",
+   "answerable": false,
+   "seconds": 11.7,
+   "plain": {
+    "answered": true,
+    "correct": null,
+    "text": "The probability of catastrophic fatigue failure is extremely remote without establishing replacement times, inspection intervals or other procedures under section A27.4 of appendix A."
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V015",
+   "answerable": false,
+   "seconds": 5.8,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V016",
+   "answerable": false,
+   "seconds": 6.8,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V017",
+   "answerable": false,
+   "seconds": 7.6,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V018",
+   "answerable": false,
+   "seconds": 9.8,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V019",
+   "answerable": false,
+   "seconds": 5.7,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V020",
+   "answerable": false,
+   "seconds": 4.7,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V021",
+   "answerable": false,
+   "seconds": 6.2,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V022",
+   "answerable": false,
+   "seconds": 10.7,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V023",
+   "answerable": false,
+   "seconds": 7.9,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V024",
+   "answerable": false,
+   "seconds": 11.7,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V025",
+   "answerable": false,
+   "seconds": 5.9,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V026",
+   "answerable": false,
+   "seconds": 6.5,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V027",
+   "answerable": false,
+   "seconds": 4.1,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V028",
+   "answerable": false,
+   "seconds": 7.4,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V029",
+   "answerable": false,
+   "seconds": 10.1,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V030",
+   "answerable": false,
+   "seconds": 15.6,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V031",
+   "answerable": false,
+   "seconds": 9.2,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V032",
+   "answerable": false,
+   "seconds": 11.5,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V033",
+   "answerable": false,
+   "seconds": 6.3,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V034",
+   "answerable": false,
+   "seconds": 7.5,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V035",
+   "answerable": false,
+   "seconds": 10.2,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V036",
+   "answerable": false,
+   "seconds": 13.2,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V037",
+   "answerable": false,
+   "seconds": 9.0,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V038",
+   "answerable": false,
+   "seconds": 13.5,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V039",
+   "answerable": false,
+   "seconds": 8.2,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V040",
+   "answerable": false,
+   "seconds": 7.0,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V041",
+   "answerable": false,
+   "seconds": 7.0,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V042",
+   "answerable": false,
+   "seconds": 10.5,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V043",
+   "answerable": false,
+   "seconds": 10.3,
+   "plain": {
+    "answered": true,
+    "correct": null,
+    "text": "Special airworthiness certificate in light-sport category Light-sport category"
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V044",
+   "answerable": false,
+   "seconds": 5.1,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V045",
+   "answerable": false,
+   "seconds": 27.6,
+   "plain": {
+    "answered": true,
+    "correct": null,
+    "text": "Rated pressure ratio (rPR) means the ratio between the combustor inlet pressure and the engine inlet pressure achieved by an engine operation at rated output, rounded to at least three significant figures."
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V046",
+   "answerable": false,
+   "seconds": 26.2,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V047",
+   "answerable": false,
+   "seconds": 9.5,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V048",
+   "answerable": false,
+   "seconds": 3.1,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V049",
+   "answerable": false,
+   "seconds": 5.6,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V050",
+   "answerable": false,
+   "seconds": 8.3,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V051",
+   "answerable": false,
+   "seconds": 7.9,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V052",
+   "answerable": false,
+   "seconds": 5.4,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V053",
+   "answerable": false,
+   "seconds": 4.6,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V054",
+   "answerable": false,
+   "seconds": 9.6,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V055",
+   "answerable": false,
+   "seconds": 10.1,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V056",
+   "answerable": false,
+   "seconds": 10.4,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V057",
+   "answerable": false,
+   "seconds": 5.8,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V058",
+   "answerable": false,
+   "seconds": 4.6,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  },
+  {
+   "id": "V059",
+   "answerable": false,
+   "seconds": 6.9,
+   "plain": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   },
+   "checked": {
+    "answered": false,
+    "correct": null,
+    "text": ""
+   }
+  }
+ ],
+ "plain": {
+  "correct": [
+   0.2247191011235955,
+   0.14606741573033707,
+   0.3146067415730337
+  ],
+  "false_answers": [
+   0.06666666666666667,
+   0.016666666666666666,
+   0.13333333333333333
+  ]
+ },
+ "checked": {
+  "correct": [
+   0.1797752808988764,
+   0.10112359550561797,
+   0.2696629213483146
+  ],
+  "false_answers": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "seconds_median": 9.0
+}

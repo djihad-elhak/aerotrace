@@ -1,0 +1,31 @@
+# The same site on one machine with no way out, and its own language model:
+#   docker compose -f docker-compose.yml -f offline.yml up -d --build
+#   docker compose -f docker-compose.yml -f offline.yml exec app aerotrace-lab check-offline
+# Needs Docker Compose 2.24 or later. The images can be built elsewhere, saved and carried over.
+services:
+  proxy:   # the only one with a public side: it lets people in
+    environment:
+      LAB_TLS: tls internal   # its own certificate: browsers must be told to trust it
+    networks: !override [edge, inside]
+  app:
+    environment:
+      LAB_OFFLINE: "true"
+      LAB_PRIVATE_TO_OUTSIDE_MODEL: "false"
+      AEROTRACE_LLM_URL: http://llm:8000/v1
+      AEROTRACE_LLM_MODEL: Qwen3-0.6B-Q4_K_M
+      AEROTRACE_LLM_KEY: none
+      AEROTRACE_LLM_EFFORT: ""
+    networks: !override [inside, data]
+    depends_on:
+      llm: { condition: service_started }
+  llm:
+    build: { context: ../.., dockerfile: lab/deploy/Dockerfile, target: llm }
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [inside]
+networks:
+  inside:
+    internal: true

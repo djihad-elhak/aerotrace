@@ -1,0 +1,53 @@
+{{- if .Values.answers.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: {{ .Release.Name }}-answers, labels: { app: answers } }
+spec:
+  selector: { matchLabels: { app: answers } }
+  strategy: { rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  template:
+    metadata: { labels: { app: answers } }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {{- include "pod" . | nindent 8 }}
+      {{- include "closed" . | nindent 6 }}
+      containers:
+        - name: answers
+          image: {{ .Values.answers.image }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          env:
+            - { name: AEROTRACE_METRICS_PORT, value: "9101" }
+            {{- include "llm.env" (dict "root" . "url" .Values.answers.llmUrl "model" .Values.answers.llmModel) | nindent 12 }}
+          ports: [{ name: http, containerPort: 8000 }, { name: metrics, containerPort: 9101 }]
+          startupProbe: { httpGet: { path: /health, port: http }, periodSeconds: 3, failureThreshold: 60 }
+          readinessProbe: { httpGet: { path: /health, port: http }, periodSeconds: 5, timeoutSeconds: 5 }
+          livenessProbe: { tcpSocket: { port: http }, periodSeconds: 15 }
+          # Keep answering while the cluster stops sending new requests to this copy
+          lifecycle: { preStop: { sleep: { seconds: 10 } } }
+          resources: {{- toYaml .Values.answers.resources | nindent 12 }}
+          securityContext: {{- include "container" . | nindent 12 }}
+          volumeMounts: [{ name: tmp, mountPath: /tmp }, { name: audit, mountPath: /data }]
+      volumes:
+        - { name: tmp, emptyDir: {} }
+        # Lost with the pod. Use a volume, or ship it to a log store, if the trace must be kept
+        - { name: audit, emptyDir: {} }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: {{ .Release.Name }}-answers, labels: { app: answers } }
+spec:
+  selector: { app: answers }
+  ports: [{ name: http, port: 80, targetPort: http }, { name: metrics, port: 9101, targetPort: metrics }]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: {{ .Release.Name }}-answers }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: {{ .Release.Name }}-answers }
+  minReplicas: {{ .Values.answers.minReplicas }}
+  maxReplicas: {{ .Values.answers.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: {{ .Values.answers.targetCpu }} } }
+  behavior: { scaleDown: { stabilizationWindowSeconds: 300 } }
+{{- end }}

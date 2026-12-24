@@ -1,0 +1,114 @@
+{"id": "A000", "question": "Which temperature indicators does a piston-powered transport airplane need for its engines?", "gold": "25.1305(b)", "section": "25.1305", "facts": ["carburetor air", "cylinder head"], "split": "test"}
+{"id": "A001", "question": "In what crosswind, in knots, must a large airliner stay free of uncontrollable ground loops?", "gold": "25.233(a)", "section": "25.233", "facts": ["20 knots|25 knots"], "split": "test"}
+{"id": "A002", "question": "What limits how far a flight control surface can travel on a transport category airplane?", "gold": "25.675(a)", "section": "25.675", "facts": ["stops"], "split": "test"}
+{"id": "A003", "question": "What hazards must control system details be protected against on transport airplanes, for example ice or loose items?", "gold": "25.685(a)", "section": "25.685", "facts": ["jamming", "chafing"], "split": "test"}
+{"id": "A004", "question": "On a transport airplane, what if a heat exchanger that uses fuel fails?", "gold": "25.952(b)", "section": "25.952", "facts": ["hazardous"], "split": "dev"}
+{"id": "A005", "question": "What colour must the cockpit voice recorder box be on a transport category airplane?", "gold": "25.1457(g)", "section": "25.1457", "facts": ["orange", "yellow"], "split": "test"}
+{"id": "A006", "question": "From how many passengers does the lower fuselage insulation of a transport airplane need burn-through resistance?", "gold": "25.856(b)", "section": "25.856", "facts": ["20"], "split": "dev"}
+{"id": "A007", "question": "If all turbine engines windmill too slowly to produce ignition power, what does a transport airplane need for relight in flight?", "gold": "25.903(e)", "section": "25.903", "facts": ["power source independent|independent"], "split": "dev"}
+{"id": "A008", "question": "What kind of restraint must pilots' seats have on a transport airplane?", "gold": "25.785(g)", "section": "25.785", "facts": ["shoulder harness", "single point"], "split": "dev"}
+{"id": "A009", "question": "What load factor applies to the unsprung gear mass when a transport airplane bounces on landing?", "gold": "25.487(b)", "section": "25.487", "facts": ["20(\\.0)?"], "split": "dev"}
+{"id": "A010", "question": "When a passenger door of an airliner has built-in stairs, under which conditions must evacuation still work?", "gold": "25.810(e)", "section": "25.810", "facts": ["inertia", "landing gear"], "split": "test"}
+{"id": "A011", "question": "After an obvious windshield failure on an airliner, what is the highest cabin altitude allowed for continued flight?", "gold": "25.775(d)", "section": "25.775", "facts": ["15000"], "split": "dev"}
+{"id": "A012", "question": "How heavy is the bird that the tail of a transport airplane must survive hitting?", "gold": "25.631", "section": "25.631", "facts": ["8 pound"], "split": "dev"}
+{"id": "A013", "question": "What ozone level may the cabin of an airliner never exceed above flight level 320?", "gold": "25.832(a)", "section": "25.832", "facts": ["0\\.25"], "split": "test"}
+{"id": "A014", "question": "If a transport airplane is towed from a wing point farther out than the wheels, which load components apply?", "gold": "25.509(b)", "section": "25.509", "facts": ["main gear"], "split": "dev"}
+{"id": "A015", "question": "How far below VMO must the turbulence penetration speed be on a transport airplane when Mach is not limiting?", "gold": "25.1517(b)", "section": "25.1517", "facts": ["35"], "split": "test"}
+{"id": "A016", "question": "When can a transport airplane do without a fuel dumping system?", "gold": "25.1001(a)", "section": "25.1001", "facts": ["climb"], "split": "test"}
+{"id": "A017", "question": "Where are oxygen lines forbidden on a transport airplane?", "gold": "25.869(c)", "section": "25.869", "facts": ["fire zone"], "split": "test"}
+{"id": "A018", "question": "For a wheel well located behind an engine firewall on a transport airplane, in which gear position is fire compliance shown?", "gold": "25.1182(b)", "section": "25.1182", "facts": ["retracted"], "split": "test"}
+{"id": "A019", "question": "What runway condition is used to establish the landing distance of a transport airplane?", "gold": "25.125(c)", "section": "25.125", "facts": ["dry", "level|smooth|hard"], "split": "dev"}
+{"id": "A020", "question": "What must the bonding path of the wiring system carry on an airliner with a grounded electrical network?", "gold": "25.1715(b)", "section": "25.1715", "facts": ["fault current"], "split": "test"}
+{"id": "A021", "question": "How much CO2 can be discharged in a fuselage compartment of a transport airplane without a toxicity test?", "gold": "25.1197(b)", "section": "25.1197", "facts": ["5 pounds"], "split": "test"}
+{"id": "A022", "question": "What share of a seaplane's weight is lift assumed to carry during water impact, for transport airplanes?", "gold": "25.525(d)", "section": "25.525", "facts": ["2/3"], "split": "test"}
+{"id": "A023", "question": "At what oil temperature are transport airplane oil tanks tested?", "gold": "25.1015(b)", "section": "25.1015", "facts": ["250"], "split": "test"}
+{"id": "A024", "question": "What happens on a transport airplane if a main fuel pump stops: what must take over?", "gold": "25.991(b)", "section": "25.991", "facts": ["emergency pump|another main pump"], "split": "test"}
+{"id": "A025", "question": "Below which takeoff weight do the extra icing paragraphs for performance apply on transport airplanes?", "gold": "25.21(g)", "section": "25.21", "facts": ["60000"], "split": "test"}
+{"id": "A026", "question": "How long is a large flat-walled fuel tank rocked during its test on a transport helicopter?", "gold": "29.965(d)", "section": "29.965", "facts": ["25 hours"], "split": "test"}
+{"id": "A027", "question": "In a transport helicopter with two pilot stations, what is required about control from each seat?", "gold": "29.771(b)", "section": "29.771", "facts": ["equal safety|either pilot position"], "split": "dev"}
+{"id": "A028", "question": "How is asymmetric load split on the horizontal tail of a transport category rotorcraft when no better data exist?", "gold": "29.427(b)", "section": "29.427", "facts": ["100 percent", "50 percent"], "split": "test"}
+{"id": "A029", "question": "Above what height does a transport helicopter exit need a slide or rope?", "gold": "29.809(f)", "section": "29.809", "facts": ["6 feet"], "split": "test"}
+{"id": "A030", "question": "Which lightning effects must not ignite fuel vapour in a transport helicopter?", "gold": "29.954", "section": "29.954", "facts": ["direct", "swept"], "split": "dev"}
+{"id": "A031", "question": "Where is the fuel filter located in the fuel system of a transport category rotorcraft?", "gold": "29.997", "section": "29.997", "facts": ["tank outlet"], "split": "test"}
+{"id": "A032", "question": "Which transport rotorcraft must undergo cooling tests in climb?", "gold": "29.1045(a)", "section": "29.1045", "facts": ["category a"], "split": "test"}
+{"id": "A033", "question": "Transport helicopters built after which date need a shoulder harness at every seat?", "gold": "29.2", "section": "29.2", "facts": ["september 16"], "split": "test"}
+{"id": "A034", "question": "What is the angle, each side, that defines the rear position light sector on a transport helicopter?", "gold": "29.1387(d)", "section": "29.1387", "facts": ["70"], "split": "test"}
+{"id": "A035", "question": "For a transport helicopter with a 30-second one-engine-out rating, how is that power controlled?", "gold": "29.1143(f)", "section": "29.1143", "facts": ["automatic"], "split": "test"}
+{"id": "A036", "question": "What compass error is tolerated in level flight on a transport helicopter?", "gold": "29.1327(b)", "section": "29.1327", "facts": ["10 degrees"], "split": "dev"}
+{"id": "A037", "question": "Which operating changes must be assessed in the vibration test of an aircraft engine?", "gold": "33.83(c)", "section": "33.83", "facts": ["vane", "bleed"], "split": "dev"}
+{"id": "A038", "question": "Within how many seconds must a two-speed supercharged aircraft engine reach power after the gear change?", "gold": "33.51", "section": "33.51", "facts": ["5 seconds"], "split": "test"}
+{"id": "A039", "question": "What must an aircraft engine manufacturer estimate for major and hazardous engine effects?", "gold": "33.75(a)", "section": "33.75", "facts": ["probability"], "split": "test"}
+{"id": "A040", "question": "What is done to an aircraft engine once its endurance test is finished?", "gold": "33.93(a)", "section": "33.93", "facts": ["disassembled"], "split": "dev"}
+{"id": "A041", "question": "What has to be recorded before an aircraft engine starts its endurance run?", "gold": "33.82", "section": "33.82", "facts": ["adjustment setting"], "split": "dev"}
+{"id": "A042", "question": "How must oil drains be secured on a turbine engine for engine certification?", "gold": "33.71(d)", "section": "33.71", "facts": ["locking"], "split": "test"}
+{"id": "A043", "question": "After the endurance run of an aircraft engine, which check is performed and at what altitude condition?", "gold": "33.85(b)", "section": "33.85", "facts": ["power check", "sea level"], "split": "test"}
+{"id": "A044", "question": "What consequences of compressor surge are unacceptable for an aircraft engine?", "gold": "33.65", "section": "33.65", "facts": ["flameout"], "split": "test"}
+{"id": "A045", "question": "How much free water per gallon is added to fuel in the icing demonstration of an aircraft engine?", "gold": "33.67(b)", "section": "33.67", "facts": ["0\\.025"], "split": "test"}
+{"id": "A046", "question": "With how much oil must a wet sump aircraft engine still lubricate properly?", "gold": "33.39(a)", "section": "33.39", "facts": ["half|1/2"], "split": "dev"}
+{"id": "A047", "question": "Which safety assumptions must the engine manufacturer put in the installation manual?", "gold": "33.5(c)", "section": "33.5", "facts": ["reliability|maintenance checks|early warning"], "split": "test"}
+{"id": "A048", "question": "How many locking devices does a safety-critical bolt need on a small helicopter?", "gold": "27.607(a)", "section": "27.607", "facts": ["2 separate|2"], "split": "test"}
+{"id": "A049", "question": "At which fuel temperature is vapour formation tested on a light helicopter?", "gold": "27.961", "section": "27.961", "facts": ["110"], "split": "test"}
+{"id": "A050", "question": "When is a component considered a critical part on a normal category helicopter?", "gold": "27.602(a)", "section": "27.602", "facts": ["catastrophic"], "split": "dev"}
+{"id": "A051", "question": "On a normal category rotorcraft, what do fuel lines need when they join parts that move relative to each other?", "gold": "27.993(b)", "section": "27.993", "facts": ["flexib"], "split": "test"}
+{"id": "A052", "question": "In the one-wheel landing case of a normal category rotorcraft, what balances the leftover external loads?", "gold": "27.483", "section": "27.483", "facts": ["inertia"], "split": "dev"}
+{"id": "A053", "question": "At what weight is the single-engine climb rate of a small twin-engine helicopter determined?", "gold": "27.67", "section": "27.67", "facts": ["maximum weight"], "split": "dev"}
+{"id": "A054", "question": "What precaution applies to lamps in the baggage hold of a small helicopter?", "gold": "27.787(d)", "section": "27.787", "facts": ["contact"], "split": "dev"}
+{"id": "A055", "question": "What factor corrects cylinder barrel temperature for hot days on a normal category rotorcraft?", "gold": "27.1043(d)", "section": "27.1043", "facts": ["0\\.7"], "split": "dev"}
+{"id": "A056", "question": "What marking shows the maximum safe limit on engine gauges of a normal category helicopter?", "gold": "27.1549(a)", "section": "27.1549", "facts": ["red"], "split": "test"}
+{"id": "A057", "question": "What are the seat and weight limits for a normal category airplane?", "gold": "23.2005(a)", "section": "23.2005", "facts": ["19", "19000"], "split": "test"}
+{"id": "A058", "question": "What must the powerplant hazard assessment of a small airplane show about flight after a failure?", "gold": "23.2410", "section": "23.2410", "facts": ["continued safe flight"], "split": "dev"}
+{"id": "A059", "question": "Above which altitude must a normal category airplane be free of cruise buffeting?", "gold": "23.2160(b)", "section": "23.2160", "facts": ["25000"], "split": "test"}
+{"id": "A060", "question": "What must the cabin of a small airplane guarantee for occupants in a crash landing?", "gold": "23.2270(a)", "section": "23.2270", "facts": ["egress"], "split": "test"}
+{"id": "A061", "question": "By what factor is maximum relief pressure multiplied for the pressurized cabin of a small airplane?", "gold": "23.2225(c)", "section": "23.2225", "facts": ["1\\.33"], "split": "test"}
+{"id": "A062", "question": "How should a normal category airplane be configured when its empty weight is measured?", "gold": "23.2100(c)", "section": "23.2100", "facts": ["repeatable"], "split": "test"}
+{"id": "A063", "question": "From what height is landing distance measured for a normal category airplane?", "gold": "23.2130(a)", "section": "23.2130", "facts": ["50 feet"], "split": "dev"}
+{"id": "A064", "question": "On a small airplane, how must components storing concentrated flammable fluids be protected from fire?", "gold": "23.2440(c)", "section": "23.2440", "facts": ["fire ?proof"], "split": "dev"}
+{"id": "A065", "question": "Who is allowed to build a new aircraft under an existing type certificate?", "gold": "21.6(a)", "section": "21.6", "facts": ["holder|licensing"], "split": "test"}
+{"id": "A066", "question": "Which types of aircraft receive a special rather than a standard airworthiness certificate?", "gold": "21.175(b)", "section": "21.175", "facts": ["restricted|experimental|light sport"], "split": "test"}
+{"id": "A067", "question": "Who inspects an aircraft switched from restricted use back to carrying paying passengers?", "gold": "21.187(b)", "section": "21.187", "facts": ["mechanic|faa"], "split": "test"}
+{"id": "A068", "question": "Does the FAA's inspection access stop at a production certificate holder's own facilities?", "gold": "21.140", "section": "21.140", "facts": ["supplier"], "split": "dev"}
+{"id": "A069", "question": "What exactly is a TSO?", "gold": "21.601(b)", "section": "21.601", "facts": ["minimum performance standard"], "split": "test"}
+{"id": "A070", "question": "What rights does someone get from holding an STC?", "gold": "21.119", "section": "21.119", "facts": ["airworthiness certificate|installation|production certificate"], "split": "dev"}
+{"id": "A071", "question": "Will the FAA certify a product type that is built in a factory abroad?", "gold": "21.43", "section": "21.43", "facts": ["undue burden"], "split": "test"}
+{"id": "A072", "question": "Under light-sport rules, what must the manufacturer promise about safety problems found after delivery?", "gold": "21.190(d)", "section": "21.190", "facts": ["safety directive"], "split": "test"}
+{"id": "A073", "question": "What does an implementation schedule contain for damage tolerance data on repairs?", "gold": "26.41", "section": "26.41", "facts": ["timing|times"], "split": "test"}
+{"id": "A074", "question": "By what date did holders of STCs raising takeoff weight above 75,000 pounds have to comply with the limit of validity rule?", "gold": "26.21(c)", "section": "26.21", "facts": ["july 14"], "split": "dev"}
+{"id": "A075", "question": "Which propellers are exempt from showing lightning strike resistance?", "gold": "35.38", "section": "35.38", "facts": ["wood"], "split": "dev"}
+{"id": "A076", "question": "What must the applicant do if a propeller breaks during a certification test?", "gold": "35.7(b)", "section": "35.7", "facts": ["cause"], "split": "test"}
+{"id": "A077", "question": "What must a propeller whose pitch control relies on engine oil still allow if that oil system fails?", "gold": "35.22(b)", "section": "35.22", "facts": ["feather"], "split": "test"}
+{"id": "A078", "question": "Can a Canadian aircraft maintenance engineer sign off a major repair on a US aircraft?", "gold": "43.17(e)", "section": "43.17", "facts": ["may not|cannot|not approve|not allowed"], "split": "test"}
+{"id": "A079", "question": "What must the maintenance log entry include after an inspection?", "gold": "43.11(a)", "section": "43.11", "facts": ["date", "signature"], "split": "test"}
+{"id": "A080", "question": "How must registration marks look on a US aircraft?", "gold": "45.21(c)", "section": "45.21", "facts": ["contrast|legible|ornament"], "split": "test"}
+{"id": "A081", "question": "What if a modification stops me from doing what an airworthiness directive asks?", "gold": "39.17", "section": "39.17", "facts": ["alternative method of compliance"], "split": "test"}
+{"id": "A082", "question": "Who must agree if an applicant chooses to use a noise standard issued after the application date?", "gold": "36.2(c)", "section": "36.2", "facts": ["faa"], "split": "test"}
+{"id": "A083", "question": "Who can approve a different emissions test procedure for an engine that cannot be tested the normal way?", "gold": "34.5", "section": "34.5", "facts": ["administrator"], "split": "test"}
+{"id": "U000", "question": "How many objectives does DO-178C define for Level A software?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U001", "question": "What is the maximum flight duty period for a two-pilot crew starting at 6 a.m.?", "gold": null, "section": null, "facts": [], "split": "dev"}
+{"id": "U002", "question": "What is the minimum age to obtain a private pilot certificate?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U003", "question": "What is the maximum altitude for flying a small drone without a waiver?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U004", "question": "Which DO-160 waveform is used for pin injection lightning tests?", "gold": null, "section": null, "facts": [], "split": "dev"}
+{"id": "U005", "question": "What tightening torque applies to the fan blade bolts of a CFM56-7B?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U006", "question": "Which ARP4754A objectives require independence for DAL A functions?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U007", "question": "How much does an Airbus A320neo cost?", "gold": null, "section": null, "facts": [], "split": "dev"}
+{"id": "U008", "question": "What flight visibility is required for VFR flight in Class C airspace?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U009", "question": "How many flight attendants must an airline carry on a flight with 180 passenger seats?", "gold": null, "section": null, "facts": [], "split": "dev"}
+{"id": "U010", "question": "How many hours after drinking alcohol may a pilot fly?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U011", "question": "How much reserve fuel is required for an IFR flight at night?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U012", "question": "What minimum rest must cabin crew receive between duty periods?", "gold": null, "section": null, "facts": [], "split": "dev"}
+{"id": "U013", "question": "Which penetrant dwell time is used for inspecting titanium forgings?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U014", "question": "How many simulator hours are needed for a Boeing 737 type rating?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U015", "question": "What is the length of the longest runway at Paris Orly?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U016", "question": "How many times may titanium powder be reused in laser powder bed fusion?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U017", "question": "What is the maximum detection range of the Rafale's RBE2 radar?", "gold": null, "section": null, "facts": [], "split": "dev"}
+{"id": "U018", "question": "What does DO-326A require in a security risk assessment?", "gold": null, "section": null, "facts": [], "split": "dev"}
+{"id": "U019", "question": "How often does an A350 need a C check?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U020", "question": "What insurance must a commercial space launch operator hold?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U021", "question": "What is the maximum weight of a carry-on bag on a US airline?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U022", "question": "Which S1000D issue introduced the business rules exchange file?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U023", "question": "What colour is the FAA inspector's badge?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U024", "question": "How do I configure a Jenkins pipeline for Robot Framework tests?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U025", "question": "What is the capital of Australia?", "gold": null, "section": null, "facts": [], "split": "dev"}
+{"id": "U026", "question": "How do I bake sourdough bread?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U027", "question": "What salary does a certification engineer earn in Toulouse?", "gold": null, "section": null, "facts": [], "split": "test"}
+{"id": "U028", "question": "Which recurrent neural network is best for predictive maintenance?", "gold": null, "section": null, "facts": [], "split": "dev"}
+{"id": "U029", "question": "What is the medical certificate validity for airline pilots over 60?", "gold": null, "section": null, "facts": [], "split": "dev"}

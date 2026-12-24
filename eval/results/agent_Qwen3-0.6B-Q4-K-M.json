@@ -1,0 +1,2157 @@
+{
+ "model": "Qwen3-0.6B-Q4_K_M",
+ "at": "2026-12-24",
+ "tasks": [
+  {
+   "id": "T01",
+   "kind": "impact",
+   "passed": true,
+   "steps": 1,
+   "failed_steps": 0,
+   "claims": 2,
+   "removed": 0,
+   "seconds": 75.9,
+   "report": {
+    "task": "If § 25.1309(b) changes, which other requirements must be checked?",
+    "claims": [
+     {
+      "text": "Section 25.1309(b) does not apply to the flight control jam conditions addressed by § 25.671(c)(3); single failures in the brake system addressed by § 25.735(b)(1); the failure conditions addressed by §§ 25.810(a)(1)(v) and 25.812; uncontained engine rotor failure, engine case rupture, or engine case burn-through failures addressed by §§ 25.903(d)(1) and 25.1193 and part 33 of this chapter; and propeller debris release failures addressed by § 25.905(d) and part 35 of this chapter.",
+      "citation": "§ 25.1309(b)",
+      "reason": "supported"
+     },
+     {
+      "text": "Any damage, failure, or malfunction considered under §§ 25.631, 25.671, 25.672, and 25.1309.",
+      "citation": "§ 25.629(d)(10)",
+      "reason": "supported"
+     }
+    ],
+    "removed": [],
+    "impacts": [
+     {
+      "changed": "§ 25.1309(b)",
+      "title": "Equipment, systems, and installations",
+      "direct": [
+       {
+        "citation": "§ 25.629(d)(10)",
+        "title": "Aeroelastic stability requirements"
+       },
+       {
+        "citation": "§ 25.773(b)(4)(i)",
+        "title": "Pilot compartment view"
+       },
+       {
+        "citation": "§ 25.901(c)",
+        "title": "Installation"
+       },
+       {
+        "citation": "§ 25.933(a)(1)(ii)",
+        "title": "Reversing systems"
+       },
+       {
+        "citation": "§ 25.1329(b)",
+        "title": "Flight guidance system"
+       },
+       {
+        "citation": "§ 25.1351(a)(2)",
+        "title": "General"
+       },
+       {
+        "citation": "§ 25.1365(a)",
+        "title": "Electrical appliances, motors, and transformers"
+       },
+       {
+        "citation": "§ 25.1365(d)",
+        "title": "Electrical appliances, motors, and transformers"
+       },
+       {
+        "citation": "§ 25.1431(a)",
+        "title": "Electronic equipment"
+       }
+      ],
+      "transitive": [
+       {
+        "citation": "§ 25.783(h)(5)",
+        "title": "Fuselage doors",
+        "via": "§ 25.629(d)(10)"
+       },
+       {
+        "citation": "§ 25.1705(b)(11)",
+        "title": "Systems and functions: EWIS",
+        "via": "§ 25.1365(a)"
+       },
+       {
+        "citation": "§ 25.1705(b)(7)",
+        "title": "Systems and functions: EWIS",
+        "via": "§ 25.1351(a)(2)"
+       }
+      ],
+      "suggested": [
+       {
+        "citation": "§ 25.4",
+        "title": "Definitions",
+        "similarity": 0.41
+       },
+       {
+        "citation": "§ 25.302",
+        "title": "Interaction of systems and structures",
+        "similarity": 0.41
+       },
+       {
+        "citation": "§ 25.671",
+        "title": "General",
+        "similarity": 0.35
+       },
+       {
+        "citation": "§ 25.981",
+        "title": "Fuel tank explosion prevention",
+        "similarity": 0.33
+       },
+       {
+        "citation": "§ 25.1317",
+        "title": "High-intensity Radiated Fields (HIRF) Protection",
+        "similarity": 0.31
+       }
+      ],
+      "test_sheets": [
+       {
+        "id": "DEMO-001",
+        "title": "Hydraulic system single failure injection",
+        "covers": [
+         "25.1309(b)(1)",
+         "25.1435"
+        ],
+        "impact": "rerun: covers the changed paragraph"
+       },
+       {
+        "id": "DEMO-002",
+        "title": "Latent failure exposure time review",
+        "covers": [
+         "25.1309(b)(4)",
+         "25.1309(b)(5)"
+        ],
+        "impact": "rerun: covers the changed paragraph"
+       },
+       {
+        "id": "DEMO-005",
+        "title": "Thrust reverser in-flight deployment analysis",
+        "covers": [
+         "25.933(a)(1)"
+        ],
+        "impact": "review: covers a requirement that cites the change"
+       },
+       {
+        "id": "DEMO-006",
+        "title": "Powerplant installation failure analysis",
+        "covers": [
+         "25.901(c)"
+        ],
+        "impact": "review: covers a requirement that cites the change"
+       },
+       {
+        "id": "DEMO-007",
+        "title": "Avionics installation functional test",
+        "covers": [
+         "25.1431(a)"
+        ],
+        "impact": "review: covers a requirement that cites the change"
+       },
+       {
+        "id": "DEMO-009",
+        "title": "Flutter clearance with failed damper",
+        "covers": [
+         "25.629(d)"
+        ],
+        "impact": "review: covers a requirement that cites the change"
+       }
+      ]
+     }
+    ],
+    "comparisons": [],
+    "note": "",
+    "sources": [
+     {
+      "citation": "§ 25.1309(b)",
+      "title": "Equipment, systems, and installations",
+      "text": "The requirements of this section, except as identified below, apply to any equipment or system as installed on the airplane. Although this section does not apply to the performance and flight characteristic requirements of subpart B of this part, or to the structural requirements of subparts C and D of this part, it does apply to any system on which compliance with any of those requirements is dependent. Section 25.1309(b) does not apply to the flight control jam conditions addressed by § 25.671(c)(3); single failures in the brake system addressed by § 25.735(b)(1); the failure conditions addressed by §§ 25.810(a)(1)(v) and 25.812; uncontained engine rotor failure, engine case rupture, or engine case burn-through failures addressed by §§ 25.903(d)(1) and 25.1193 and part 33 of this chapter; and propeller debris release failures addressed by § 25.905(d) and part 35 of this chapter.\n(b) The airplane systems and associated components, evaluated separately and in relation to other systems, must be designed and installed so that they meet all of the following requirements:\n(b)(1) Each catastrophic failure condition—\n(b)(1)(i) Must be extremely improbable; and\n(b)(1)(ii) Must not result from a single failure.\n(b)(2) Each hazardous failure condition must be extremely remote.\n(b)(3) Each major failure condition must be remote.\n(b)(4) Each significant latent failure must be eliminated as far as practical, or, if not practical to eliminate, the latency of the significant latent failure must be minimized. However, the requirements of the previous sentence do not apply if the associated system meets the requirements of paragraphs (b)(1) and (b)(2) of this section, assuming ..."
+     },
+     {
+      "citation": "§ 25.629(d)(10)",
+      "title": "Aeroelastic stability requirements",
+      "text": "(d) Failures, malfunctions, and adverse conditions. The failures, malfunctions, and adverse conditions that must be considered in showing compliance with this section are:\n(d)(10) Any damage, failure, or malfunction considered under §§ 25.631, 25.671, 25.672, and 25.1309."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "impact",
+      "args": {
+       "citation": "§ 25.1309(b)"
+      },
+      "why": "The task requires identifying other requirements that must be checked if § 25.1309(b) changes. Since the citations provided are § 25.1309(b), the next step would be to analyze the context or other related regulations that might be affected by this change. However, the current information is limited,",
+      "ok": true,
+      "found": [
+       "§ 25.1309(b)"
+      ],
+      "seconds": 0.0
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 75.9
+   }
+  },
+  {
+   "id": "T02",
+   "kind": "impact",
+   "passed": true,
+   "steps": 1,
+   "failed_steps": 0,
+   "claims": 2,
+   "removed": 0,
+   "seconds": 55.9,
+   "report": {
+    "task": "Which requirements depend on 25.671(c)?",
+    "claims": [
+     {
+      "text": "The airplane must be shown by analysis, test, or both, to be capable of continued safe flight and landing after any of the following failures or jams in the flight control system within the normal flight envelope.",
+      "citation": "§ 25.671(c)",
+      "reason": "supported"
+     },
+     {
+      "text": "If compliance with the flight characteristics requirements is dependent upon a stability augmentation system or upon any other automatic or power-operated system, compliance must be shown with §§ 25.671 and 25.672.",
+      "citation": "§ 25.21(e)",
+      "reason": "supported"
+     }
+    ],
+    "removed": [],
+    "impacts": [
+     {
+      "changed": "§ 25.671(c)",
+      "title": "General",
+      "direct": [
+       {
+        "citation": "§ 25.21(e)",
+        "title": "Proof of compliance"
+       },
+       {
+        "citation": "§ 25.629(d)(10)",
+        "title": "Aeroelastic stability requirements"
+       },
+       {
+        "citation": "§ 25.672",
+        "title": "Stability augmentation and automatic and power-operated systems"
+       },
+       {
+        "citation": "§ 25.672(b)",
+        "title": "Stability augmentation and automatic and power-operated systems"
+       },
+       {
+        "citation": "§ 25.703(a)(2)",
+        "title": "Takeoff warning system"
+       },
+       {
+        "citation": "§ 25.1309",
+        "title": "Equipment, systems, and installations"
+       }
+      ],
+      "transitive": [
+       {
+        "citation": "§ 25.773(b)(4)(i)",
+        "title": "Pilot compartment view",
+        "via": "§ 25.1309"
+       },
+       {
+        "citation": "§ 25.783(h)(5)",
+        "title": "Fuselage doors",
+        "via": "§ 25.629(d)(10)"
+       },
+       {
+        "citation": "§ 25.901(c)",
+        "title": "Installation",
+        "via": "§ 25.1309"
+       },
+       {
+        "citation": "§ 25.933(a)(1)(ii)",
+        "title": "Reversing systems",
+        "via": "§ 25.1309"
+       },
+       {
+        "citation": "§ 25.1329(b)",
+        "title": "Flight guidance system",
+        "via": "§ 25.1309"
+       },
+       {
+        "citation": "§ 25.1351(a)(2)",
+        "title": "General",
+        "via": "§ 25.1309"
+       },
+       {
+        "citation": "§ 25.1365(a)",
+        "title": "Electrical appliances, motors, and transformers",
+        "via": "§ 25.1309"
+       },
+       {
+        "citation": "§ 25.1365(d)",
+        "title": "Electrical appliances, motors, and transformers",
+        "via": "§ 25.1309"
+       },
+       {
+        "citation": "§ 25.1431(a)",
+        "title": "Electronic equipment",
+        "via": "§ 25.1309"
+       }
+      ],
+      "suggested": [
+       {
+        "citation": "§ 25.143",
+        "title": "General",
+        "similarity": 0.32
+       },
+       {
+        "citation": "§ 25.302",
+        "title": "Interaction of systems and structures",
+        "similarity": 0.31
+       },
+       {
+        "citation": "§ 25.571",
+        "title": "Damage-tolerance and fatigue evaluation of structure",
+        "similarity": 0.28
+       },
+       {
+        "citation": "§ 25.331",
+        "title": "Symmetric maneuvering conditions",
+        "similarity": 0.28
+       },
+       {
+        "citation": "§ 25.735",
+        "title": "Brakes and braking systems",
+        "similarity": 0.28
+       }
+      ],
+      "test_sheets": [
+       {
+        "id": "DEMO-001",
+        "title": "Hydraulic system single failure injection",
+        "covers": [
+         "25.1309(b)(1)",
+         "25.1435"
+        ],
+        "impact": "review: covers a requirement that cites the change"
+       },
+       {
+        "id": "DEMO-002",
+        "title": "Latent failure exposure time review",
+        "covers": [
+         "25.1309(b)(4)",
+         "25.1309(b)(5)"
+        ],
+        "impact": "review: covers a requirement that cites the change"
+       },
+       {
+        "id": "DEMO-003",
+        "title": "Crew alerting for unsafe system conditions",
+        "covers": [
+         "25.1309(c)",
+         "25.1322"
+        ],
+        "impact": "review: covers a requirement that cites the change"
+       },
+       {
+        "id": "DEMO-009",
+        "title": "Flutter clearance with failed damper",
+        "covers": [
+         "25.629(d)"
+        ],
+        "impact": "review: covers a requirement that cites the change"
+       }
+      ]
+     }
+    ],
+    "comparisons": [],
+    "note": "",
+    "sources": [
+     {
+      "citation": "§ 25.671(c)",
+      "title": "General",
+      "text": "(c) The airplane must be shown by analysis, test, or both, to be capable of continued safe flight and landing after any of the following failures or jams in the flight control system within the normal flight envelope. Probable malfunctions must have only minor effects on control system operation and must be capable of being readily counteracted by the pilot.\n(c)(1) Any single failure, excluding failures of the type defined in § 25.671(c)(3);\n(c)(2) Any combination of failures not shown to be extremely improbable, excluding failures of the type defined in § 25.671(c)(3); and\n(c)(3) Any failure or event that results in a jam of a flight control surface or pilot control that is fixed in position due to a physical interference. The jam must be evaluated as follows:\n(c)(3)(i) The jam must be considered at any normally encountered position of the control surface or pilot control.\n(c)(3)(ii) The jam must be assumed to occur anywhere within the normal flight envelope and during any flight phase except during the time immediately before touchdown if the risk of a potential jam is minimized to the extent practical.\n(c)(3)(iii) In the presence of the jam, any additional failure conditions that could prevent continued safe flight and landing must have a combined probability of 1/1000 or less."
+     },
+     {
+      "citation": "§ 25.21(e)",
+      "title": "Proof of compliance",
+      "text": "(e) If compliance with the flight characteristics requirements is dependent upon a stability augmentation system or upon any other automatic or power-operated system, compliance must be shown with §§ 25.671 and 25.672."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "impact",
+      "args": {
+       "citation": "§ 25.671(c)"
+      },
+      "why": "The requirement in § 25.671(c) is dependent on the specific details of the aircraft model and its operational conditions, which are not explicitly mentioned in the provided citations. However, since the task is to determine which requirements depend on this citation, the next step would be to identi",
+      "ok": true,
+      "found": [
+       "§ 25.671(c)"
+      ],
+      "seconds": 0.0
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 55.9
+   }
+  },
+  {
+   "id": "T03",
+   "kind": "impact",
+   "passed": true,
+   "steps": 1,
+   "failed_steps": 0,
+   "claims": 2,
+   "removed": 0,
+   "seconds": 49.3,
+   "report": {
+    "task": "What would be affected by a change to § 29.1309(b)?",
+    "claims": [
+     {
+      "text": "Each item of equipment, system, and installation must be designed and installed so that: (b)(1) The occurrence of any catastrophic failure condition is extremely improbable;",
+      "citation": "§ 29.1309(b)",
+      "reason": "supported"
+     },
+     {
+      "text": "Each item of equipment, system, and installation must be designed and installed so that: (b)(2) The occurrence of any major failure condition is no more than improbable;",
+      "citation": "§ 29.1309(b)",
+      "reason": "supported"
+     }
+    ],
+    "removed": [],
+    "impacts": [
+     {
+      "changed": "§ 29.1309(b)",
+      "title": "Equipment, systems, and installations",
+      "direct": [
+       {
+        "citation": "§ 29.1351(a)(2)",
+        "title": "General"
+       }
+      ],
+      "transitive": [],
+      "suggested": [
+       {
+        "citation": "§ 29.1317",
+        "title": "High-intensity Radiated Fields (HIRF) Protection",
+        "similarity": 0.32
+       },
+       {
+        "citation": "§ 29.1333",
+        "title": "Instrument systems",
+        "similarity": 0.29
+       },
+       {
+        "citation": "§ 29.901",
+        "title": "Installation",
+        "similarity": 0.28
+       },
+       {
+        "citation": "§ 29.863",
+        "title": "Flammable fluid fire protection",
+        "similarity": 0.28
+       },
+       {
+        "citation": "§ 29.855",
+        "title": "Cargo and baggage compartments",
+        "similarity": 0.25
+       }
+      ],
+      "test_sheets": []
+     }
+    ],
+    "comparisons": [],
+    "note": "",
+    "sources": [
+     {
+      "citation": "§ 29.1309(b)",
+      "title": "Equipment, systems, and installations",
+      "text": "The equipment, systems, and installations whose functioning is required by this subchapter must be designed and installed to ensure that they perform their intended functions under any foreseeable operating condition. For any item of equipment or system whose failure has not been specifically addressed by another requirement in this chapter, the following requirements also apply:\n(b) Each item of equipment, system, and installation must be designed and installed so that:\n(b)(1) The occurrence of any catastrophic failure condition is extremely improbable;\n(b)(2) The occurrence of any major failure condition is no more than improbable; and\n(b)(3) For the occurrence of any other failure condition in between major and catastrophic, the probability of the failure condition must be inversely proportional to its consequences."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "impact",
+      "args": {
+       "citation": "29.1309(b)"
+      },
+      "why": "The change to § 29.1309(b) would affect the aircraft's performance and safety standards, as specified in the regulations. This is because the regulation is directly related to the operational requirements of the aircraft, and any change to this section would impact the aircraft's compliance with the",
+      "ok": true,
+      "found": [
+       "§ 29.1309(b)"
+      ],
+      "seconds": 0.0
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 49.3
+   }
+  },
+  {
+   "id": "T04",
+   "kind": "impact",
+   "passed": false,
+   "steps": 2,
+   "failed_steps": 0,
+   "claims": 4,
+   "removed": 0,
+   "seconds": 79.2,
+   "report": {
+    "task": "We are revising our compliance with 25.333(b). List what cites it.",
+    "claims": [
+     {
+      "text": "Assuming the airplane to be in equilibrium with zero pitching acceleration, the maneuvering conditions A through I on the maneuvering envelope in § 25.333(b) must be investigated.",
+      "citation": "§ 25.331(b)",
+      "reason": "supported"
+     },
+     {
+      "text": "Load factor limitations, not exceeding the positive limit load factors determined from the maneuvering diagram in § 25.333(b), must be established.",
+      "citation": "§ 25.1531",
+      "reason": "supported"
+     },
+     {
+      "text": "The limit maneuvering load factors prescribed in §§ 25.333(b) and 25.337, and the maneuvering load factors associated with probable inadvertent excursions beyond the boundaries of the buffet onset envelopes determined under § 25.251(e), need not be exceeded.",
+      "citation": "§ 25.255(e)",
+      "reason": "supported"
+     },
+     {
+      "text": "The maximum pitch control displacement at V A . The airplane is assumed to be flying in steady level flight (point A 1 , § 25.333(b)) and the cockpit pitch control is suddenly moved to obtain extreme nose up pitching acceleration. In defining the tail load, the response of the airplane must be taken into account.",
+      "citation": "§ 25.331(c)",
+      "reason": "supported"
+     }
+    ],
+    "removed": [],
+    "impacts": [],
+    "comparisons": [
+     {
+      "a": "§ 25.1531",
+      "b": "§ 25.331(b)",
+      "title_a": "Maneuvering flight load factors",
+      "title_b": "Symmetric maneuvering conditions",
+      "only_a": [],
+      "only_b": [
+       "0"
+      ],
+      "same": false,
+      "text_a": "Load factor limitations, not exceeding the positive limit load factors determined from the maneuvering diagram in § 25.333(b), must be established.",
+      "text_b": "(b) Maneuvering balanced conditions. Assuming the airplane to be in equilibrium with zero pitching acceleration, the maneuvering conditions A through I on the maneuvering envelope in § 25.333(b) must be investigated."
+     }
+    ],
+    "note": "",
+    "sources": [
+     {
+      "citation": "§ 25.331(b)",
+      "title": "Symmetric maneuvering conditions",
+      "text": "(b) Maneuvering balanced conditions. Assuming the airplane to be in equilibrium with zero pitching acceleration, the maneuvering conditions A through I on the maneuvering envelope in § 25.333(b) must be investigated."
+     },
+     {
+      "citation": "§ 25.1531",
+      "title": "Maneuvering flight load factors",
+      "text": "Load factor limitations, not exceeding the positive limit load factors determined from the maneuvering diagram in § 25.333(b), must be established."
+     },
+     {
+      "citation": "§ 25.255(e)",
+      "title": "Out-of-trim characteristics",
+      "text": "(e) During flight tests required by paragraph (a) of this section, the limit maneuvering load factors prescribed in §§ 25.333(b) and 25.337, and the maneuvering load factors associated with probable inadvertent excursions beyond the boundaries of the buffet onset envelopes determined under § 25.251(e), need not be exceeded. In addition, the entry speeds for flight test demonstrations at normal acceleration values less than 1 g must be limited to the extent necessary to accomplish a recovery without exceeding V DF /M DF ."
+     },
+     {
+      "citation": "§ 25.331(c)",
+      "title": "Symmetric maneuvering conditions",
+      "text": "(c) Maneuvering pitching conditions. The following conditions must be investigated:\n(c)(1) Maximum pitch control displacement at V A . The airplane is assumed to be flying in steady level flight (point A 1 , § 25.333(b)) and the cockpit pitch control is suddenly moved to obtain extreme nose up pitching acceleration. In defining the tail load, the response of the airplane must be taken into account. Airplane loads that occur subsequent to the time when normal acceleration at the c.g. exceeds the positive limit maneuvering load factor (at point A 2 in § 25.333(b)), or the resulting tailplane normal load reaches its maximum, whichever occurs first, need not be considered."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "search",
+      "args": {
+       "query": "25.333(b)"
+      },
+      "why": "The citation for § 25.333(b) is not provided in the current information. I will need to find it to proceed with the task.",
+      "ok": true,
+      "found": [
+       "§ 25.331(b)",
+       "§ 25.1531",
+       "§ 25.255(e)",
+       "§ 25.331(c)"
+      ],
+      "seconds": 3.72
+     },
+     {
+      "tool": "compare",
+      "args": {
+       "citation": "25.1531",
+       "other": "25.331(b)"
+      },
+      "why": "The next step is to compare the findings from the search results with the citations provided in the task. This comparison will help identify which parts of the regulations are relevant to the compliance with 25.333(b).",
+      "ok": true,
+      "found": [
+       "§ 25.1531",
+       "§ 25.331(b)"
+      ],
+      "seconds": 0.0
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 79.2
+   }
+  },
+  {
+   "id": "T05",
+   "kind": "impact",
+   "passed": true,
+   "steps": 3,
+   "failed_steps": 0,
+   "claims": 0,
+   "removed": 1,
+   "seconds": 91.8,
+   "report": {
+    "task": "What depends on § 23.2510?",
+    "claims": [],
+    "removed": [
+     {
+      "text": "For any airplane system or equipment whose failure or abnormal operation has not been specifically addressed by another requirement in this part, the applicant must design and install each system and equipment, such that there is a logical and acceptable inverse relationship between the average probability and the severity of failure conditions to the extent that: (a)...",
+      "citation": "§ 23.2510",
+      "reason": "incomplete statement"
+     }
+    ],
+    "impacts": [
+     {
+      "changed": "§ 23.2510",
+      "title": "Equipment, systems, and installations",
+      "direct": [],
+      "transitive": [],
+      "suggested": [
+       {
+        "citation": "§ 23.2405",
+        "title": "Automatic power or thrust control systems",
+        "similarity": 0.26
+       },
+       {
+        "citation": "§ 23.2515",
+        "title": "Electrical and electronic system lightning protection",
+        "similarity": 0.2
+       },
+       {
+        "citation": "§ 23.2430",
+        "title": "Fuel systems",
+        "similarity": 0.2
+       },
+       {
+        "citation": "§ 23.2270",
+        "title": "Emergency conditions",
+        "similarity": 0.19
+       },
+       {
+        "citation": "§ 23.2520",
+        "title": "High-intensity Radiated Fields (HIRF) protection",
+        "similarity": 0.19
+       }
+      ],
+      "test_sheets": []
+     }
+    ],
+    "comparisons": [],
+    "note": "",
+    "sources": [
+     {
+      "citation": "§ 23.2510",
+      "title": "Equipment, systems, and installations",
+      "text": "For any airplane system or equipment whose failure or abnormal operation has not been specifically addressed by another requirement in this part, the applicant must design and install each system and equipment, such that there is a logical and acceptable inverse relationship between the average probability and the severity of failure conditions to the extent that:\n(a) Each catastrophic failure condition is extremely improbable;\n(b) Each hazardous failure condition is extremely remote; and\n(c) Each major failure condition is remote."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "search",
+      "args": {
+       "query": "§ 23.2510"
+      },
+      "why": "The task is to determine what depends on § 23.2510. Since the citation is provided, the next step is to identify the specific requirement or regulation in that section. The citation is already given, so the next step is to find the content of that section to determine the dependency.",
+      "ok": true,
+      "found": [],
+      "seconds": 1.91
+     },
+     {
+      "tool": "read",
+      "args": {
+       "citation": "23.2510"
+      },
+      "why": "The citation is not found in the search results, so I need to proceed with the next logical step.",
+      "ok": true,
+      "found": [
+       "§ 23.2510"
+      ],
+      "seconds": 0.0
+     },
+     {
+      "tool": "impact",
+      "args": {
+       "citation": "23.2510"
+      },
+      "why": "The citation for § 23.2510 is '23.2510 Equipment, systems, and installations: For any airplane system or equipment whose failure or abnormal operation has not been specifically addressed by another requirement in this part, the applicant must design and install each system and equipment, such that t",
+      "ok": true,
+      "found": [
+       "§ 23.2510"
+      ],
+      "seconds": 0.0
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 91.8
+   }
+  },
+  {
+   "id": "T06",
+   "kind": "impact",
+   "passed": true,
+   "steps": 1,
+   "failed_steps": 0,
+   "claims": 0,
+   "removed": 0,
+   "seconds": 34.4,
+   "report": {
+    "task": "Which paragraphs would I have to review after an amendment of § 33.75(a)?",
+    "claims": [],
+    "removed": [],
+    "impacts": [
+     {
+      "changed": "§ 33.75(a)",
+      "title": "Safety analysis",
+      "direct": [
+       {
+        "citation": "§ 33.28(e)",
+        "title": "Engine control systems"
+       },
+       {
+        "citation": "§ 33.70",
+        "title": "Engine life-limited parts"
+       }
+      ],
+      "transitive": [
+       {
+        "citation": "§ 33.27(e)",
+        "title": "Turbine, compressor, fan, and turbosupercharger rotor overspeed",
+        "via": "§ 33.28(e)"
+       },
+       {
+        "citation": "§ 33.27(f)(1)",
+        "title": "Turbine, compressor, fan, and turbosupercharger rotor overspeed",
+        "via": "§ 33.70"
+       },
+       {
+        "citation": "§ 33.29(f)",
+        "title": "Instrument connection",
+        "via": "§ 33.28(e)"
+       }
+      ],
+      "suggested": [
+       {
+        "citation": "§ 33.5",
+        "title": "Instruction manual for installing and operating the engine",
+        "similarity": 0.35
+       },
+       {
+        "citation": "§ 33.68",
+        "title": "Induction system icing",
+        "similarity": 0.3
+       },
+       {
+        "citation": "§ 33.201",
+        "title": "Design and test requirements for Early ETOPS eligibility",
+        "similarity": 0.27
+       },
+       {
+        "citation": "§ 33.17",
+        "title": "Fire protection",
+        "similarity": 0.27
+       },
+       {
+        "citation": "§ 33.87",
+        "title": "Endurance test",
+        "similarity": 0.27
+       }
+      ],
+      "test_sheets": []
+     }
+    ],
+    "comparisons": [],
+    "note": "",
+    "sources": [],
+    "steps": [
+     {
+      "tool": "impact",
+      "args": {
+       "citation": "33.75(a)"
+      },
+      "why": "The amendment to § 33.75(a) would require reviewing the corresponding paragraphs in the relevant regulations to ensure compliance with the updated requirements. This involves checking the impact of the amendment on other sections and ensuring that the changes are properly documented and implemented.",
+      "ok": true,
+      "found": [
+       "§ 33.75(a)"
+      ],
+      "seconds": 0.0
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 34.4
+   }
+  },
+  {
+   "id": "T07",
+   "kind": "compare",
+   "passed": true,
+   "steps": 1,
+   "failed_steps": 0,
+   "claims": 2,
+   "removed": 0,
+   "seconds": 74.8,
+   "report": {
+    "task": "Compare § 25.853 with § 29.853 on compartment interiors.",
+    "claims": [
+     {
+      "text": "Materials (including finishes or decorative surfaces applied to the materials) must meet the applicable test criteria prescribed in part I of appendix F of this part, or other approved equivalent methods, regardless of the passenger capacity of the airplane.",
+      "citation": "§ 25.853",
+      "reason": "supported"
+     },
+     {
+      "text": "Floor covering, textiles (including draperies and upholstery), seat cushions, padding, decorative and nondecorative coated fabrics, leather, trays and galley furnishings, electrical conduit, thermal and acoustical insulation and insulation covering, air ducting, joint and edge covering, cargo compartment liners, insulation blankets, cargo covers, and transparencies, molded and thermoformed parts, air ducting joints, and trim strips (decorative and chafing) that are constructed of materials not covered in paragraph (a)(3) of this section, must be self extinguishing when tested vertically in accordance with the applicable portion of appendix F of Part 25 of this chapter, or other approved equivalent methods.",
+      "citation": "§ 29.853",
+      "reason": "supported"
+     }
+    ],
+    "removed": [],
+    "impacts": [],
+    "comparisons": [
+     {
+      "a": "§ 25.853",
+      "b": "§ 29.853",
+      "title_a": "Compartment interiors",
+      "title_b": "Compartment interiors",
+      "only_a": [
+       "20"
+      ],
+      "only_b": [
+       "2",
+       "2.5",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "15",
+       "25",
+       "30",
+       "31",
+       "60",
+       "61"
+      ],
+      "same": false,
+      "text_a": "For each compartment occupied by the crew or passengers, the following apply:\n(a) Materials (including finishes or decorative surfaces applied to the materials) must meet the applicable test criteria prescribed in part I of appendix F of this part, or other approved equivalent methods, regardless of the passenger capacity of the airplane.\n(b) [Reserved]\n(c) In addition to meeting the requirements of paragraph (a) of this section, seat cushions, except those on flight crewmember seats, must meet the test requirements of part II of appendix F of this part, or other equivalent methods, regardless of the passenger capacity of the airplane.\n(d) Except as provided in paragraph (e) of this section, the following interior components of airplanes with passenger capacities of 20 or more must also meet the test requirements of parts IV and V of appendix F of this part, or other approved equivalent method, in addition to the flammability requirements prescribed in paragraph (a) of this section:\n(d)(1) Interior ceiling and wall panels, other than lighting lenses and windows;\n(d)(2) Partitions, other than transparent panels needed to enhance cabin safety;\n(d)(3) Galley structure, including exposed surfaces of stowed carts and standard containers and the cavity walls that are exposed when a full complement of such carts or containers is not carried; and\n(d)(4) Large cabinets and cabin stowage compartments, other than underseat stowage compartments for stowing small items such as magazines and maps.\n(e) The interiors of compartments, such as pilot compartments, galleys, lavatories, crew rest quarters, cabinets and stowage compartments, need not meet the standards of paragraph ...",
+      "text_b": "For each compartment to be used by the crew or passengers—\n(a) The materials (including finishes or decorative surfaces applied to the materials) must meet the following test criteria as applicable:\n(a)(1) Interior ceiling panels, interior wall panels, partitions, galley structure, large cabinet walls, structural flooring, and materials used in the construction of stowage compartments (other than underseat stowage compartments and compartments for stowing small items such as magazines and maps) must be self-extinguishing when tested vertically in accordance with the applicable portions of appendix F of Part 25 of this chapter, or other approved equivalent methods. The average burn length may not exceed 6 inches and the average flame time after removal of the flame source may not exceed 15 seconds. Drippings from the test specimen may not continue to flame for more than an average of 3 seconds after falling.\n(a)(2) Floor covering, textiles (including draperies and upholstery), seat cushions, padding, decorative and nondecorative coated fabrics, leather, trays and galley furnishings, electrical conduit, thermal and acoustical insulation and insulation covering, air ducting, joint and edge covering, cargo compartment liners, insulation blankets, cargo covers, and transparencies, molded and thermoformed parts, air ducting joints, and trim strips (decorative and chafing) that are constructed of materials not covered in paragraph (a)(3) of this section, must be self extinguishing when tested vertically in accordance with the applicable portion of appendix F of Part 25 of this chapter, or other approved equivalent methods. The average burn length may not exceed 8 inches and the average flame time after removal of the flame source ..."
+     }
+    ],
+    "note": "",
+    "sources": [
+     {
+      "citation": "§ 25.853",
+      "title": "Compartment interiors",
+      "text": "For each compartment occupied by the crew or passengers, the following apply:\n(a) Materials (including finishes or decorative surfaces applied to the materials) must meet the applicable test criteria prescribed in part I of appendix F of this part, or other approved equivalent methods, regardless of the passenger capacity of the airplane.\n(b) [Reserved]\n(c) In addition to meeting the requirements of paragraph (a) of this section, seat cushions, except those on flight crewmember seats, must meet the test requirements of part II of appendix F of this part, or other equivalent methods, regardless of the passenger capacity of the airplane.\n(d) Except as provided in paragraph (e) of this section, the following interior components of airplanes with passenger capacities of 20 or more must also meet the test requirements of parts IV and V of appendix F of this part, or other approved equivalent method, in addition to the flammability requirements prescribed in paragraph (a) of this section:\n(d)(1) Interior ceiling and wall panels, other than lighting lenses and windows;\n(d)(2) Partitions, other than transparent panels needed to enhance cabin safety;\n(d)(3) Galley structure, including exposed surfaces of stowed carts and standard containers and the cavity walls that are exposed when a full complement of such carts or containers is not carried; and\n(d)(4) Large cabinets and cabin stowage compartments, other than underseat stowage compartments for stowing small items such as magazines and maps.\n(e) The interiors of compartments, such as pilot compartments, galleys, lavatories, crew rest quarters, cabinets and stowage compartments, need not meet the standards of paragraph ..."
+     },
+     {
+      "citation": "§ 29.853",
+      "title": "Compartment interiors",
+      "text": "For each compartment to be used by the crew or passengers—\n(a) The materials (including finishes or decorative surfaces applied to the materials) must meet the following test criteria as applicable:\n(a)(1) Interior ceiling panels, interior wall panels, partitions, galley structure, large cabinet walls, structural flooring, and materials used in the construction of stowage compartments (other than underseat stowage compartments and compartments for stowing small items such as magazines and maps) must be self-extinguishing when tested vertically in accordance with the applicable portions of appendix F of Part 25 of this chapter, or other approved equivalent methods. The average burn length may not exceed 6 inches and the average flame time after removal of the flame source may not exceed 15 seconds. Drippings from the test specimen may not continue to flame for more than an average of 3 seconds after falling.\n(a)(2) Floor covering, textiles (including draperies and upholstery), seat cushions, padding, decorative and nondecorative coated fabrics, leather, trays and galley furnishings, electrical conduit, thermal and acoustical insulation and insulation covering, air ducting, joint and edge covering, cargo compartment liners, insulation blankets, cargo covers, and transparencies, molded and thermoformed parts, air ducting joints, and trim strips (decorative and chafing) that are constructed of materials not covered in paragraph (a)(3) of this section, must be self extinguishing when tested vertically in accordance with the applicable portion of appendix F of Part 25 of this chapter, or other approved equivalent methods. The average burn length may not exceed 8 inches and the average flame time after removal of the flame source ..."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "compare",
+      "args": {
+       "citation": "25.853",
+       "other": "29.853"
+      },
+      "why": "The comparison between § 25.853 and § 29.853 on compartment interiors is necessary to ensure compliance with the relevant regulations. This comparison will help identify any differences in the requirements for compartment interiors, such as safety standards, design specifications, or operational con",
+      "ok": true,
+      "found": [
+       "§ 25.853",
+       "§ 29.853"
+      ],
+      "seconds": 0.0
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 74.8
+   }
+  },
+  {
+   "id": "T08",
+   "kind": "compare",
+   "passed": false,
+   "steps": 3,
+   "failed_steps": 2,
+   "claims": 0,
+   "removed": 0,
+   "seconds": 63.4,
+   "report": {
+    "task": "What is the difference between 25.735(b)(1) and 29.735?",
+    "claims": [],
+    "removed": [],
+    "impacts": [],
+    "comparisons": [],
+    "note": "Nothing in the indexed regulations is relevant to this task.",
+    "sources": [],
+    "steps": [
+     {
+      "tool": "compare",
+      "args": {
+       "citation": "§ 25.735(b)(1), § 29.735(b)(1)",
+       "other": "the difference between the two sections in the regulations"
+      },
+      "why": "The difference between 25.735(b)(1) and 29.735 is that 25.735(b)(1) pertains to the requirements for the aircraft to be in a certain state of operation, while 29.735(b)(1) pertains to the requirements for the aircraft to be in a different state of operation. This difference is outlined in the regula",
+      "ok": false,
+      "found": [],
+      "seconds": 0.0
+     },
+     {
+      "tool": "compare",
+      "args": {
+       "citation": "25.735(b)(1), 29.735(b)(1)",
+       "other": "the difference between the two sections in the regulations"
+      },
+      "why": "the difference between the two sections in the regulations",
+      "ok": false,
+      "found": [],
+      "seconds": 0.0
+     },
+     {
+      "tool": "search",
+      "args": {
+       "query": "What is the difference between 25.735(b)(1) and 29.735?"
+      },
+      "why": "The last idea was already tried.",
+      "ok": true,
+      "found": [],
+      "seconds": 1.74
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 63.4
+   }
+  },
+  {
+   "id": "T09",
+   "kind": "compare",
+   "passed": true,
+   "steps": 1,
+   "failed_steps": 0,
+   "claims": 2,
+   "removed": 0,
+   "seconds": 63.8,
+   "report": {
+    "task": "Do §§ 25.1309 and 29.1309 use the same safety objectives? Show both.",
+    "claims": [
+     {
+      "text": "Section 25.1309(b) does not apply to the flight control jam conditions addressed by § 25.671(c)(3); single failures in the brake system addressed by § 25.735(b)(1); the failure conditions addressed by §§ 25.810(a)(1)(v) and 25.812; uncontained engine rotor failure, engine case rupture, or engine case burn-through failures addressed by §§ 25.903(d)(1) and 25.1193 and part 33 of this chapter; and propeller debris release failures addressed by § 25.905(d) and part 35 of this chapter.",
+      "citation": "§ 25.1309",
+      "reason": "supported"
+     },
+     {
+      "text": "The occurrence of any catastrophic failure condition is extremely improbable; the occurrence of any major failure condition is no more than improbable; and the probability of the failure condition must be inversely proportional to its consequences.",
+      "citation": "§ 29.1309",
+      "reason": "supported"
+     }
+    ],
+    "removed": [],
+    "impacts": [],
+    "comparisons": [
+     {
+      "a": "§ 25.1309",
+      "b": "§ 29.1309",
+      "title_a": "Equipment, systems, and installations",
+      "title_b": "Equipment, systems, and installations",
+      "only_a": [
+       "1",
+       "2",
+       "25.1193",
+       "25.1309",
+       "25.812",
+       "33",
+       "35",
+       "1/1000"
+      ],
+      "only_b": [],
+      "same": false,
+      "text_a": "The requirements of this section, except as identified below, apply to any equipment or system as installed on the airplane. Although this section does not apply to the performance and flight characteristic requirements of subpart B of this part, or to the structural requirements of subparts C and D of this part, it does apply to any system on which compliance with any of those requirements is dependent. Section 25.1309(b) does not apply to the flight control jam conditions addressed by § 25.671(c)(3); single failures in the brake system addressed by § 25.735(b)(1); the failure conditions addressed by §§ 25.810(a)(1)(v) and 25.812; uncontained engine rotor failure, engine case rupture, or engine case burn-through failures addressed by §§ 25.903(d)(1) and 25.1193 and part 33 of this chapter; and propeller debris release failures addressed by § 25.905(d) and part 35 of this chapter.\n(a) The airplane's equipment and systems must be designed and installed so that:\n(a)(1) The equipment and systems required for type certification or by operating rules, or whose improper functioning would reduce safety, perform as intended under the airplane operating and environmental conditions; and\n(a)(2) Other equipment and systems, functioning normally or abnormally, do not adversely affect the safety of the airplane or its occupants or the proper functioning of the equipment and systems addressed by paragraph (a)(1) of this section.\n(b) The airplane systems and associated components, evaluated separately and in relation to other systems, must be designed and installed so that they meet all of the following requirements:\n(b)(1) Each catastrophic failure condition—\n(b)(1)(i) Must be extremely ...",
+      "text_b": "The equipment, systems, and installations whose functioning is required by this subchapter must be designed and installed to ensure that they perform their intended functions under any foreseeable operating condition. For any item of equipment or system whose failure has not been specifically addressed by another requirement in this chapter, the following requirements also apply:\n(a) The design of each item of equipment, system, and installation must be analyzed separately and in relation to other rotorcraft systems and installations to determine and identify any failure that would affect the capability of the rotorcraft or the ability of the crew to perform their duties in all operating conditions.\n(b) Each item of equipment, system, and installation must be designed and installed so that:\n(b)(1) The occurrence of any catastrophic failure condition is extremely improbable;\n(b)(2) The occurrence of any major failure condition is no more than improbable; and\n(b)(3) For the occurrence of any other failure condition in between major and catastrophic, the probability of the failure condition must be inversely proportional to its consequences.\n(c) A means to alert the crew in the event of a failure must be provided when an unsafe system operating condition exists and to enable them to take corrective action. Systems, controls, and associated monitoring and crew alerting means must be designed to minimize crew errors that could create additional hazards.\n(d) Compliance with the requirements of this section must be shown by analysis and, where necessary, by ground, flight, or simulator tests. The analysis must account for:\n(d)(1) Possible modes of failure, including malfunctions ..."
+     }
+    ],
+    "note": "",
+    "sources": [
+     {
+      "citation": "§ 25.1309",
+      "title": "Equipment, systems, and installations",
+      "text": "The requirements of this section, except as identified below, apply to any equipment or system as installed on the airplane. Although this section does not apply to the performance and flight characteristic requirements of subpart B of this part, or to the structural requirements of subparts C and D of this part, it does apply to any system on which compliance with any of those requirements is dependent. Section 25.1309(b) does not apply to the flight control jam conditions addressed by § 25.671(c)(3); single failures in the brake system addressed by § 25.735(b)(1); the failure conditions addressed by §§ 25.810(a)(1)(v) and 25.812; uncontained engine rotor failure, engine case rupture, or engine case burn-through failures addressed by §§ 25.903(d)(1) and 25.1193 and part 33 of this chapter; and propeller debris release failures addressed by § 25.905(d) and part 35 of this chapter.\n(a) The airplane's equipment and systems must be designed and installed so that:\n(a)(1) The equipment and systems required for type certification or by operating rules, or whose improper functioning would reduce safety, perform as intended under the airplane operating and environmental conditions; and\n(a)(2) Other equipment and systems, functioning normally or abnormally, do not adversely affect the safety of the airplane or its occupants or the proper functioning of the equipment and systems addressed by paragraph (a)(1) of this section.\n(b) The airplane systems and associated components, evaluated separately and in relation to other systems, must be designed and installed so that they meet all of the following requirements:\n(b)(1) Each catastrophic failure condition—\n(b)(1)(i) Must be extremely ..."
+     },
+     {
+      "citation": "§ 29.1309",
+      "title": "Equipment, systems, and installations",
+      "text": "The equipment, systems, and installations whose functioning is required by this subchapter must be designed and installed to ensure that they perform their intended functions under any foreseeable operating condition. For any item of equipment or system whose failure has not been specifically addressed by another requirement in this chapter, the following requirements also apply:\n(a) The design of each item of equipment, system, and installation must be analyzed separately and in relation to other rotorcraft systems and installations to determine and identify any failure that would affect the capability of the rotorcraft or the ability of the crew to perform their duties in all operating conditions.\n(b) Each item of equipment, system, and installation must be designed and installed so that:\n(b)(1) The occurrence of any catastrophic failure condition is extremely improbable;\n(b)(2) The occurrence of any major failure condition is no more than improbable; and\n(b)(3) For the occurrence of any other failure condition in between major and catastrophic, the probability of the failure condition must be inversely proportional to its consequences.\n(c) A means to alert the crew in the event of a failure must be provided when an unsafe system operating condition exists and to enable them to take corrective action. Systems, controls, and associated monitoring and crew alerting means must be designed to minimize crew errors that could create additional hazards.\n(d) Compliance with the requirements of this section must be shown by analysis and, where necessary, by ground, flight, or simulator tests. The analysis must account for:\n(d)(1) Possible modes of failure, including malfunctions ..."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "compare",
+      "args": {
+       "citation": "25.1309",
+       "other": "29.1309"
+      },
+      "why": "The next step is to compare the two sections to determine if they use the same safety objectives. This comparison will help identify if they are using the same safety objectives as specified in the regulations.",
+      "ok": true,
+      "found": [
+       "§ 25.1309",
+       "§ 29.1309"
+      ],
+      "seconds": 0.0
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 63.8
+   }
+  },
+  {
+   "id": "T10",
+   "kind": "compare",
+   "passed": false,
+   "steps": 2,
+   "failed_steps": 1,
+   "claims": 0,
+   "removed": 0,
+   "seconds": 61.2,
+   "report": {
+    "task": "Compare the emergency landing conditions of 27.561 and 29.561.",
+    "claims": [],
+    "removed": [],
+    "impacts": [],
+    "comparisons": [],
+    "note": "The paragraphs that were opened do not help with this task.",
+    "sources": [],
+    "steps": [
+     {
+      "tool": "compare",
+      "args": {
+       "citation": "§ 27.561, § 29.561",
+       "other": "sections side by side."
+      },
+      "why": "The next step is to compare the emergency landing conditions of 27.561 and 29.561 by analyzing the differences in their respective sections. This will allow us to identify any variations in the procedures and ensure that the regulations are consistent with each other.",
+      "ok": false,
+      "found": [],
+      "seconds": 0.0
+     },
+     {
+      "tool": "search",
+      "args": {
+       "query": "Compare the emergency landing conditions of 27.561 and 29.561."
+      },
+      "why": "The last idea was already tried.",
+      "ok": true,
+      "found": [
+       "§ 27.787",
+       "§ 29.787",
+       "§ 27.785(f)",
+       "§ 29.785(f)"
+      ],
+      "seconds": 1.39
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 61.2
+   }
+  },
+  {
+   "id": "T11",
+   "kind": "compare",
+   "passed": false,
+   "steps": 1,
+   "failed_steps": 0,
+   "claims": 2,
+   "removed": 0,
+   "seconds": 44.8,
+   "report": {
+    "task": "Put 25.1457 and 29.1457 side by side, on cockpit voice recorders.",
+    "claims": [
+     {
+      "text": "Each flight recorder required by the operating rules of this chapter must be installed so that—(a)(6) There is a means to record data from which the time of each radio transmission either to or from ATC can be determined;",
+      "citation": "§ 25.1459(a)",
+      "reason": "supported"
+     },
+     {
+      "text": "Each flight recorder required by the operating rules of this chapter must be installed so that—(a)(7) Any single electrical failure external to the recorder does not disable both the cockpit voice recorder and the flight data recorder;",
+      "citation": "§ 25.1459(a)",
+      "reason": "supported"
+     }
+    ],
+    "removed": [],
+    "impacts": [],
+    "comparisons": [],
+    "note": "",
+    "sources": [
+     {
+      "citation": "§ 25.1459(a)",
+      "title": "Flight data recorders",
+      "text": "(a) Each flight recorder required by the operating rules of this chapter must be installed so that—\n(a)(6) There is a means to record data from which the time of each radio transmission either to or from ATC can be determined;\n(a)(7) Any single electrical failure external to the recorder does not disable both the cockpit voice recorder and the flight data recorder; and\n(a)(8) It is in a separate container from the cockpit voice recorder when both are required. If used to comply with only the flight data recorder requirements, a combination unit may be installed. If a combination unit is installed as a cockpit voice recorder to comply with § 25.1457(e)(2), a combination unit must be used to comply with this flight data recorder requirement."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "search",
+      "args": {
+       "query": "Put 25.1457 and 29.1457 side by side, on cockpit voice recorders."
+      },
+      "why": "The task requires placing the citations in the specified format, which is already done.",
+      "ok": true,
+      "found": [
+       "§ 25.1459(a)"
+      ],
+      "seconds": 1.72
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 44.8
+   }
+  },
+  {
+   "id": "T12",
+   "kind": "compare",
+   "passed": false,
+   "steps": 2,
+   "failed_steps": 1,
+   "claims": 2,
+   "removed": 0,
+   "seconds": 56.3,
+   "report": {
+    "task": "How do 27.571 and 29.571 differ on fatigue evaluation?",
+    "claims": [
+     {
+      "text": "The fatigue evaluation of § 27.571 of this part does not apply to rotorcraft-load combinations to be used for nonhuman external cargo except for the failure of critical structural elements that would result in a hazard to the rotorcraft.",
+      "citation": "§ 27.865(f)",
+      "reason": "supported"
+     },
+     {
+      "text": "The fatigue evaluation of § 29.571 of this part does not apply to rotorcraft-load combinations to be used for nonhuman external cargo except for the failure of critical structural elements that would result in a hazard to the rotorcraft.",
+      "citation": "§ 29.865(f)",
+      "reason": "supported"
+     }
+    ],
+    "removed": [],
+    "impacts": [],
+    "comparisons": [],
+    "note": "",
+    "sources": [
+     {
+      "citation": "§ 27.865(f)",
+      "title": "External loads",
+      "text": "(f) The fatigue evaluation of § 27.571 of this part does not apply to rotorcraft-load combinations to be used for nonhuman external cargo except for the failure of critical structural elements that would result in a hazard to the rotorcraft. For rotorcraft-load combinations to be used for human external cargo, the fatigue evaluation of § 27.571 of this part applies to the entire quick release and personnel carrying device structural systems and their attachments."
+     },
+     {
+      "citation": "§ 29.865(f)",
+      "title": "External loads",
+      "text": "(f) The fatigue evaluation of § 29.571 of this part does not apply to rotorcraft-load combinations to be used for nonhuman external cargo except for the failure of critical structural elements that would result in a hazard to the rotorcraft. For rotorcraft-load combinations to be used for human external cargo, the fatigue evaluation of § 29.571 of this part applies to the entire quick release and personnel carrying device structural systems and their attachments."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "compare",
+      "args": {
+       "citation": "§ 27.571, § 29.571",
+       "other": "none"
+      },
+      "why": "The difference between 27.571 and 29.571 lies in the specific fatigue evaluation criteria and the scope of the evaluation for each section. Since both sections are referenced in the task, the next step would be to compare their respective paragraphs to identify the differences directly.",
+      "ok": false,
+      "found": [],
+      "seconds": 0.0
+     },
+     {
+      "tool": "search",
+      "args": {
+       "query": "How do 27.571 and 29.571 differ on fatigue evaluation?"
+      },
+      "why": "The last idea was already tried.",
+      "ok": true,
+      "found": [
+       "§ 27.865(f)",
+       "§ 29.865(f)"
+      ],
+      "seconds": 1.27
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 56.3
+   }
+  },
+  {
+   "id": "T13",
+   "kind": "find",
+   "passed": true,
+   "steps": 2,
+   "failed_steps": 0,
+   "claims": 4,
+   "removed": 0,
+   "seconds": 78.1,
+   "report": {
+    "task": "What bird strike must a transport airplane survive, and at what speed?",
+    "claims": [
+     {
+      "text": "The empennage structure must be designed to assure capability of continued safe flight and landing of the airplane after impact with an 8-pound bird when the velocity of the airplane (relative to the bird along the airplane's flight path) is equal to V C at sea level, selected under § 25.335(a).",
+      "citation": "§ 25.631",
+      "reason": "supported"
+     },
+     {
+      "text": "Duplicate airspeed indicators must be far enough apart to avoid damage to both tubes in a collision with a bird.",
+      "citation": "§ 25.1323(j)",
+      "reason": "supported"
+     },
+     {
+      "text": "The ultimate loading condition must be considered that combines 1g flight loads with the most critical transient dynamic loads and vibrations, as determined by dynamic analysis, resulting from failure of a blade, shaft, bearing or bearing support, or bird strike event.",
+      "citation": "§ 25.362",
+      "reason": "supported"
+     },
+     {
+      "text": "Windshield panes directly in front of the pilots in the normal conduct of their duties, and the supporting structures for these panes, must withstand, without penetration, the impact of a four-pound bird when the velocity of the airplane (relative to the bird along the airplane's flight path) is equal to the value of V C, at sea level, selected under § 25.335(a).",
+      "citation": "§ 25.775(b)",
+      "reason": "supported"
+     }
+    ],
+    "removed": [],
+    "impacts": [
+     {
+      "changed": "§ 25.335(a)",
+      "title": "Design airspeeds",
+      "direct": [
+       {
+        "citation": "§ 25.631",
+        "title": "Bird strike damage"
+       },
+       {
+        "citation": "§ 25.775(b)",
+        "title": "Windshields and windows"
+       }
+      ],
+      "transitive": [
+       {
+        "citation": "§ 25.629(d)(10)",
+        "title": "Aeroelastic stability requirements",
+        "via": "§ 25.631"
+       }
+      ],
+      "suggested": [
+       {
+        "citation": "§ 25.103",
+        "title": "Stall speed",
+        "similarity": 0.51
+       },
+       {
+        "citation": "§ 25.345",
+        "title": "High lift devices",
+        "similarity": 0.51
+       },
+       {
+        "citation": "§ 25.175",
+        "title": "Demonstration of static longitudinal stability",
+        "similarity": 0.49
+       },
+       {
+        "citation": "§ 25.253",
+        "title": "High-speed characteristics",
+        "similarity": 0.49
+       },
+       {
+        "citation": "§ 25.341",
+        "title": "Gust and turbulence loads",
+        "similarity": 0.47
+       }
+      ],
+      "test_sheets": []
+     }
+    ],
+    "comparisons": [],
+    "note": "",
+    "sources": [
+     {
+      "citation": "§ 25.631",
+      "title": "Bird strike damage",
+      "text": "The empennage structure must be designed to assure capability of continued safe flight and landing of the airplane after impact with an 8-pound bird when the velocity of the airplane (relative to the bird along the airplane's flight path) is equal to V C at sea level, selected under § 25.335(a). Compliance with this section by provision of redundant structure and protected location of control system elements or protective devices such as splitter plates or energy absorbing material is acceptable. Where compliance is shown by analysis, tests, or both, use of data on airplanes having similar structural design is acceptable."
+     },
+     {
+      "citation": "§ 25.1323(j)",
+      "title": "Airspeed indicating system",
+      "text": "For each airspeed indicating system, the following apply:\n(j) Where duplicate airspeed indicators are required, their respective pitot tubes must be far enough apart to avoid damage to both tubes in a collision with a bird."
+     },
+     {
+      "citation": "§ 25.362",
+      "title": "Engine failure loads",
+      "text": "(a) For engine mounts, pylons, and adjacent supporting airframe structure, an ultimate loading condition must be considered that combines 1g flight loads with the most critical transient dynamic loads and vibrations, as determined by dynamic analysis, resulting from failure of a blade, shaft, bearing or bearing support, or bird strike event. Any permanent deformation from these ultimate load conditions must not prevent continued safe flight and landing.\n(b) The ultimate loads developed from the conditions specified in paragraph (a) of this section are to be—\n(b)(1) Multiplied by a factor of 1.0 when applied to engine mounts and pylons; and\n(b)(2) Multiplied by a factor of 1.25 when applied to adjacent supporting airframe structure."
+     },
+     {
+      "citation": "§ 25.775(b)",
+      "title": "Windshields and windows",
+      "text": "(b) Windshield panes directly in front of the pilots in the normal conduct of their duties, and the supporting structures for these panes, must withstand, without penetration, the impact of a four-pound bird when the velocity of the airplane (relative to the bird along the airplane's flight path) is equal to the value of V C, at sea level, selected under § 25.335(a)."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "search",
+      "args": {
+       "query": "bird strike requirements for transport airplanes"
+      },
+      "why": "The task requires identifying the specific bird strike requirements for transport airplanes, which involves searching for relevant regulations or standards that define the necessary safety measures. Since no citations are provided, I will proceed with the information gathered from the search process",
+      "ok": true,
+      "found": [
+       "§ 25.631",
+       "§ 25.1323(j)",
+       "§ 25.362",
+       "§ 25.775(b)"
+      ],
+      "seconds": 1.13
+     },
+     {
+      "tool": "impact",
+      "args": {
+       "citation": "§ 25.335(a)"
+      },
+      "why": "The information provided in the citations does not directly address the question about bird strike requirements for transport airplanes. However, the relevant sections discuss requirements for impact damage and speed, which are related to the question, but not the specific speed at which a bird stri",
+      "ok": true,
+      "found": [
+       "§ 25.335(a)"
+      ],
+      "seconds": 0.0
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 78.1
+   }
+  },
+  {
+   "id": "T14",
+   "kind": "find",
+   "passed": false,
+   "steps": 1,
+   "failed_steps": 0,
+   "claims": 0,
+   "removed": 0,
+   "seconds": 39.4,
+   "report": {
+    "task": "How long must the emergency lights of a transport airplane keep working?",
+    "claims": [],
+    "removed": [],
+    "impacts": [],
+    "comparisons": [],
+    "note": "The paragraphs that were opened do not help with this task.",
+    "sources": [],
+    "steps": [
+     {
+      "tool": "search",
+      "args": {
+       "query": "How long must the emergency lights of a transport airplane keep working?"
+      },
+      "why": "The task requires identifying the duration of emergency lighting for a transport airplane, which is a specific requirement in US airworthiness regulations. Since no citations are provided, I will proceed with the information directly from the regulations to answer the question.",
+      "ok": true,
+      "found": [
+       "§ 25.812(i)",
+       "§ 25.812(g)(2)",
+       "§ 25.812(c)",
+       "§ 25.812(g)"
+      ],
+      "seconds": 1.5
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 39.4
+   }
+  },
+  {
+   "id": "T15",
+   "kind": "find",
+   "passed": true,
+   "steps": 3,
+   "failed_steps": 1,
+   "claims": 3,
+   "removed": 0,
+   "seconds": 95.8,
+   "report": {
+    "task": "What are the rules for the pilot compartment door on a transport airplane?",
+    "claims": [
+     {
+      "text": "For an airplane that has a lockable door installed between the pilot compartment and the passenger compartment: (a) the emergency exit configuration must be designed so that neither crewmembers nor passengers require use of the flightdeck door in order to reach the emergency exits provided for them.",
+      "citation": "§ 25.772",
+      "reason": "supported"
+     },
+     {
+      "text": "Means must be provided to enable flight crewmembers to directly enter the passenger compartment from the pilot compartment if the cockpit door becomes jammed.",
+      "citation": "§ 25.772",
+      "reason": "supported"
+     },
+     {
+      "text": "Each pilot compartment must be free of glare and reflection that could interfere with the normal duties of the minimum flight crew (established under § 25.1523).",
+      "citation": "§ 25.773(a)",
+      "reason": "supported"
+     }
+    ],
+    "removed": [],
+    "impacts": [
+     {
+      "changed": "§ 25.772",
+      "title": "Pilot compartment doors",
+      "direct": [],
+      "transitive": [],
+      "suggested": [
+       {
+        "citation": "§ 25.813",
+        "title": "Emergency exit access",
+        "similarity": 0.42
+       },
+       {
+        "citation": "§ 25.807",
+        "title": "Emergency exits",
+        "similarity": 0.4
+       },
+       {
+        "citation": "§ 25.853",
+        "title": "Compartment interiors",
+        "similarity": 0.36
+       },
+       {
+        "citation": "§ 25.819",
+        "title": "Lower deck service compartments (including galleys)",
+        "similarity": 0.35
+       },
+       {
+        "citation": "§ 25.857",
+        "title": "Cargo compartment classification",
+        "similarity": 0.34
+       }
+      ],
+      "test_sheets": []
+     }
+    ],
+    "comparisons": [],
+    "note": "",
+    "sources": [
+     {
+      "citation": "§ 25.772",
+      "title": "Pilot compartment doors",
+      "text": "For an airplane that has a lockable door installed between the pilot compartment and the passenger compartment:\n(a) For airplanes with a maximum passenger seating configuration of more than 20 seats, the emergency exit configuration must be designed so that neither crewmembers nor passengers require use of the flightdeck door in order to reach the emergency exits provided for them; and\n(b) Means must be provided to enable flight crewmembers to directly enter the passenger compartment from the pilot compartment if the cockpit door becomes jammed.\n(c) There must be an emergency means to enable a flight attendant to enter the pilot compartment in the event that the flightcrew becomes incapacitated."
+     },
+     {
+      "citation": "§ 25.773(a)",
+      "title": "Pilot compartment view",
+      "text": "(a) Nonprecipitation conditions. For nonprecipitation conditions, the following apply:\n(a)(1) Each pilot compartment must be arranged to give the pilots a sufficiently extensive, clear, and undistorted view, to enable them to safely perform any maneuvers within the operating limitations of the airplane, including taxiing takeoff, approach, and landing.\n(a)(2) Each pilot compartment must be free of glare and reflection that could interfere with the normal duties of the minimum flight crew (established under § 25.1523). This must be shown in day and night flight tests under nonprecipitation conditions."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "search",
+      "args": {
+       "query": "What are the rules for the pilot compartment door on a transport airplane?"
+      },
+      "why": "",
+      "ok": true,
+      "found": [
+       "§ 25.772",
+       "§ 25.795(a)",
+       "§ 25.773(a)",
+       "§ 25.795(a)(4)"
+      ],
+      "seconds": 1.33
+     },
+     {
+      "tool": "compare",
+      "args": {
+       "citation": "§ 25.772",
+       "other": "§ 25.773(a) and § 25.795(a)(4)"
+      },
+      "why": "The information provided in the search results is about the requirements for pilot compartment doors, including security considerations and emergency exit configurations. However, the task is specifically about the rules for the pilot compartment door on a transport airplane, which is not fully addr",
+      "ok": false,
+      "found": [],
+      "seconds": 0.0
+     },
+     {
+      "tool": "impact",
+      "args": {
+       "citation": "25.772"
+      },
+      "why": "The next step is to use the 'impact' tool to list what depends on a paragraph, if it were changed. The citations for the relevant sections are 25.772 and 25.795(a)(4).",
+      "ok": true,
+      "found": [
+       "§ 25.772"
+      ],
+      "seconds": 0.0
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 95.8
+   }
+  },
+  {
+   "id": "T16",
+   "kind": "find",
+   "passed": false,
+   "steps": 2,
+   "failed_steps": 1,
+   "claims": 0,
+   "removed": 0,
+   "seconds": 38.5,
+   "report": {
+    "task": "How quickly must everyone be able to leave a transport airplane in an emergency evacuation demonstration?",
+    "claims": [],
+    "removed": [],
+    "impacts": [],
+    "comparisons": [],
+    "note": "The paragraphs that were opened do not help with this task.",
+    "sources": [],
+    "steps": [
+     {
+      "tool": "impact",
+      "args": {
+       "citation": "none"
+      },
+      "why": "The next step is to determine the specific regulations or standards that define the time limit for evacuation in an emergency scenario. This requires accessing relevant aviation safety standards or documentation that outlines the required response time.",
+      "ok": false,
+      "found": [],
+      "seconds": 0.0
+     },
+     {
+      "tool": "search",
+      "args": {
+       "query": "transport aircraft evacuation requirements"
+      },
+      "why": "The next step is to find the specific regulations or sections that address the evacuation requirements for transport aircraft. This will help determine the exact time frame or conditions required for emergency evacuation. Once the relevant citations are identified, they can be used to support the ta",
+      "ok": true,
+      "found": [
+       "§ 25.803",
+       "§ 25.813(b)(6)",
+       "§ 25.813(b)",
+       "§ 25.813"
+      ],
+      "seconds": 1.52
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 38.5
+   }
+  },
+  {
+   "id": "T17",
+   "kind": "find",
+   "passed": false,
+   "steps": 3,
+   "failed_steps": 2,
+   "claims": 0,
+   "removed": 0,
+   "seconds": 61.3,
+   "report": {
+    "task": "What must a transport airplane's fuel system withstand in a lightning strike?",
+    "claims": [],
+    "removed": [],
+    "impacts": [
+     {
+      "changed": "§ 21.17",
+      "title": "Designation of applicable regulations",
+      "direct": [
+       {
+        "citation": "§ 21.24(a)(2)(i)",
+        "title": "Issuance of type certificate: primary category aircraft"
+       },
+       {
+        "citation": "§ 21.24(a)(3)(i)",
+        "title": "Issuance of type certificate: primary category aircraft"
+       },
+       {
+        "citation": "§ 21.29(a)(1)(i)",
+        "title": "Issue of type certificate: import products"
+       },
+       {
+        "citation": "§ 21.29(a)(1)(ii)",
+        "title": "Issue of type certificate: import products"
+       },
+       {
+        "citation": "§ 21.31(c)",
+        "title": "Type design"
+       },
+       {
+        "citation": "§ 21.50(b)",
+        "title": "Instructions for continued airworthiness and manufacturer's maintenance manuals having airworthiness limitations sections"
+       },
+       {
+        "citation": "§ 21.101(f)",
+        "title": "Designation of applicable regulations"
+       }
+      ],
+      "transitive": [
+       {
+        "citation": "§ 21.1(b)(3)",
+        "title": "Applicability and definitions",
+        "via": "§ 21.50(b)"
+       },
+       {
+        "citation": "§ 21.3(d)(2)(i)",
+        "title": "Reporting of failures, malfunctions, and defects",
+        "via": "§ 21.29(a)(1)(i)"
+       },
+       {
+        "citation": "§ 21.24(a)(2)(iii)",
+        "title": "Issuance of type certificate: primary category aircraft",
+        "via": "§ 21.50(b)"
+       },
+       {
+        "citation": "§ 21.35(a)",
+        "title": "Flight tests",
+        "via": "§ 21.24(a)(2)(i)"
+       },
+       {
+        "citation": "§ 21.43",
+        "title": "Location of manufacturing facilities",
+        "via": "§ 21.29(a)(1)(i)"
+       },
+       {
+        "citation": "§ 21.115(a)",
+        "title": "Applicable requirements",
+        "via": "§ 21.101(f)"
+       },
+       {
+        "citation": "§ 21.123(a)",
+        "title": "Production under type certificate",
+        "via": "§ 21.31(c)"
+       },
+       {
+        "citation": "§ 21.183(c)(1)",
+        "title": "Issue of standard airworthiness certificates for normal, utility, acrobatic, commuter, and transport category aircraft; manned free balloons; and special classes of aircraft",
+        "via": "§ 21.29(a)(1)(i)"
+       },
+       {
+        "citation": "§ 21.184(b)",
+        "title": "Issue of special airworthiness certificates for primary category aircraft",
+        "via": "§ 21.29(a)(1)(i)"
+       },
+       {
+        "citation": "§ 21.185(c)(1)",
+        "title": "Issue of airworthiness certificates for restricted category aircraft",
+        "via": "§ 21.29(a)(1)(i)"
+       },
+       {
+        "citation": "§ 35.2",
+        "title": "Propeller configuration",
+        "via": "§ 21.31(c)"
+       }
+      ],
+      "suggested": [
+       {
+        "citation": "§ 21.27",
+        "title": "Issue of type certificate: surplus aircraft of the Armed Forces",
+        "similarity": 0.46
+       },
+       {
+        "citation": "§ 21.21",
+        "title": "Issue of type certificate: normal, utility, acrobatic, commuter, and transport category aircraft; manned free balloons; special classes of aircraft; aircraft engines; propellers",
+        "similarity": 0.41
+       },
+       {
+        "citation": "§ 21.83",
+        "title": "Requirements for issue and amendment of Class II provisional type certificates",
+        "similarity": 0.4
+       },
+       {
+        "citation": "§ 21.85",
+        "title": "Provisional amendments to type certificates",
+        "similarity": 0.4
+       },
+       {
+        "citation": "§ 21.81",
+        "title": "Requirements for issue and amendment of Class I provisional type certificates",
+        "similarity": 0.39
+       }
+      ],
+      "test_sheets": []
+     }
+    ],
+    "comparisons": [],
+    "note": "",
+    "sources": [],
+    "steps": [
+     {
+      "tool": "impact",
+      "args": {
+       "citation": "search"
+      },
+      "why": "The fuel system must withstand the high temperatures and electrical currents generated during a lightning strike, which are critical to its functionality and safety.",
+      "ok": false,
+      "found": [],
+      "seconds": 0.0
+     },
+     {
+      "tool": "impact",
+      "args": {
+       "citation": "21.17"
+      },
+      "why": "I need to find the specific information about the fuel system's requirements in the regulations to determine what must it withstand in a lightning strike.",
+      "ok": true,
+      "found": [
+       "§ 21.17"
+      ],
+      "seconds": 0.0
+     },
+     {
+      "tool": "compare",
+      "args": {
+       "citation": "21.17",
+       "other": "7 paragraphs cited in 21.17, 11 more in 21.101(f), 21.50(b), 21.29(a)(1)(i), 21.29(a)(1)(ii), 21.24(a)(2)(i), 21.24(a)(3)(i)"
+      },
+      "why": "The next step is to compare the sections that cite the fuel system's requirements with the sections that cite the lightning strike impact. This will help determine if the changes in the fuel system requirements are necessary for the lightning strike impact. If any changes are made, the impact will b",
+      "ok": false,
+      "found": [],
+      "seconds": 0.0
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 61.3
+   }
+  },
+  {
+   "id": "T18",
+   "kind": "find",
+   "passed": true,
+   "steps": 3,
+   "failed_steps": 1,
+   "claims": 2,
+   "removed": 0,
+   "seconds": 73.7,
+   "report": {
+    "task": "What are the requirements for lithium batteries installed in transport airplanes?",
+    "claims": [
+     {
+      "text": "Nickel cadmium battery installations must have a system to control the charging rate of the battery automatically so as to prevent battery overheating.",
+      "citation": "§ 25.1353(b)(6)",
+      "reason": "supported"
+     },
+     {
+      "text": "Storage batteries must be designed and installed as follows: (b)(1) Safe cell temperatures and pressures must be maintained during any probable charging or discharging condition.",
+      "citation": "§ 25.1353(b)",
+      "reason": "supported"
+     }
+    ],
+    "removed": [],
+    "impacts": [
+     {
+      "changed": "§ 25.1353(b)(6)(ii)",
+      "title": "Electrical equipment and installations",
+      "direct": [],
+      "transitive": [],
+      "suggested": [
+       {
+        "citation": "§ 25.1165",
+        "title": "Engine ignition systems",
+        "similarity": 0.38
+       },
+       {
+        "citation": "§ 25.1351",
+        "title": "General",
+        "similarity": 0.32
+       },
+       {
+        "citation": "§ 25.812",
+        "title": "Emergency lighting",
+        "similarity": 0.24
+       },
+       {
+        "citation": "§ 25.1365",
+        "title": "Electrical appliances, motors, and transformers",
+        "similarity": 0.21
+       },
+       {
+        "citation": "§ 25.1707",
+        "title": "System separation: EWIS",
+        "similarity": 0.21
+       }
+      ],
+      "test_sheets": []
+     }
+    ],
+    "comparisons": [],
+    "note": "",
+    "sources": [
+     {
+      "citation": "§ 25.1353(b)(6)",
+      "title": "Electrical equipment and installations",
+      "text": "(b) Storage batteries must be designed and installed as follows:\n(b)(6) Nickel cadmium battery installations must have—\n(b)(6)(i) A system to control the charging rate of the battery automatically so as to prevent battery overheating;\n(b)(6)(ii) A battery temperature sensing and over-temperature warning system with a means for disconnecting the battery from its charging source in the event of an over-temperature condition; or\n(b)(6)(iii) A battery failure sensing and warning system with a means for disconnecting the battery from its charging source in the event of battery failure."
+     },
+     {
+      "citation": "§ 25.1353(b)",
+      "title": "Electrical equipment and installations",
+      "text": "(b) Storage batteries must be designed and installed as follows:\n(b)(1) Safe cell temperatures and pressures must be maintained during any probable charging or discharging condition. No uncontrolled increase in cell temperature may result when the battery is recharged (after previous complete discharge)—\n(b)(1)(i) At maximum regulated voltage or power;\n(b)(1)(ii) During a flight of maximum duration; and\n(b)(1)(iii) Under the most adverse cooling condition likely to occur in service.\n(b)(2) Compliance with paragraph (b)(1) of this section must be shown by test unless experience with similar batteries and installations has shown that maintaining safe cell temperatures and pressures presents no problem.\n(b)(3) No explosive or toxic gases emitted by any battery in normal operation, or as the result of any probable malfunction in the charging system or battery installation, may accumulate in hazardous quantities within the airplane.\n(b)(4) No corrosive fluids or gases that may escape from the battery may damage surrounding airplane structures or adjacent essential equipment.\n(b)(5) Each nickel cadmium battery installation must have provisions to prevent any hazardous effect on structure or essential systems that may be caused by the maximum amount of heat the battery can generate during a short circuit of the battery or of individual cells."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "search",
+      "args": {
+       "query": "lithium batteries in transport airplanes"
+      },
+      "why": "I need to find the specific requirements for lithium batteries in transport airplanes, so I should look for relevant sections of the regulations. The next step is to search for the relevant paragraphs or sections to gather the information.",
+      "ok": true,
+      "found": [
+       "§ 25.1353(b)(6)",
+       "§ 25.1353(b)",
+       "§ 25.812(j)",
+       "§ 25.1165(a)"
+      ],
+      "seconds": 1.08
+     },
+     {
+      "tool": "impact",
+      "args": {
+       "citation": "§ 25.1353(b)(6)(ii)"
+      },
+      "why": "The requirements for lithium batteries in transport airplanes are not explicitly mentioned in the provided citations. However, the information about battery temperature sensing and over-temperature warning systems is included in the search results. This information is necessary to determine the spec",
+      "ok": true,
+      "found": [
+       "§ 25.1353(b)(6)(ii)"
+      ],
+      "seconds": 0.0
+     },
+     {
+      "tool": "compare",
+      "args": {
+       "citation": "§ 25.1353(b)(6)(ii)",
+       "other": "§ 25.1353(b)(6)(iii) and § 25.1353(b)(6)(i)"
+      },
+      "why": "The next step is to compare the requirements for lithium batteries in transport airplanes with the other sections of the regulations. This will help identify any differences or overlaps, which are necessary to determine the final requirements for the task. However, since no citations are provided, I",
+      "ok": false,
+      "found": [],
+      "seconds": 0.0
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 73.7
+   }
+  },
+  {
+   "id": "T19",
+   "kind": "several",
+   "passed": false,
+   "steps": 2,
+   "failed_steps": 1,
+   "claims": 2,
+   "removed": 0,
+   "seconds": 73.3,
+   "report": {
+    "task": "Compare bird strike requirements for transport airplanes and transport rotorcraft.",
+    "claims": [
+     {
+      "text": "The rotorcraft must be designed to ensure capability of continued safe flight and landing (for Category A) or safe landing (for Category B) after impact with a 2.2-lb (1.0 kg) bird when the velocity of the rotorcraft (relative to the bird along the flight path of the rotorcraft) is equal to V NE or V H (whichever is the lesser) at altitudes up to 8,000 feet.",
+      "citation": "§ 29.631",
+      "reason": "supported"
+     },
+     {
+      "text": "Rotorcraft with a maximum weight of 20,000 pounds or less but with 10 or more passenger seats may be type certificated as Category B rotorcraft provided the Category A requirements of §§ 29.67(a)(2), 29.87, 29.1517, and subparts C, D, E, and F of this part are met.",
+      "citation": "§ 29.1(e)",
+      "reason": "supported"
+     }
+    ],
+    "removed": [],
+    "impacts": [],
+    "comparisons": [],
+    "note": "",
+    "sources": [
+     {
+      "citation": "§ 29.631",
+      "title": "Bird strike",
+      "text": "The rotorcraft must be designed to ensure capability of continued safe flight and landing (for Category A) or safe landing (for Category B) after impact with a 2.2-lb (1.0 kg) bird when the velocity of the rotorcraft (relative to the bird along the flight path of the rotorcraft) is equal to V NE or V H (whichever is the lesser) at altitudes up to 8,000 feet. Compliance must be shown by tests or by analysis based on tests carried out on sufficiently representative structures of similar design."
+     },
+     {
+      "citation": "§ 29.1(e)",
+      "title": "Applicability",
+      "text": "(e) Rotorcraft with a maximum weight of 20,000 pounds or less but with 10 or more passenger seats may be type certificated as Category B rotorcraft provided the Category A requirements of §§ 29.67(a)(2), 29.87, 29.1517, and subparts C, D, E, and F of this part are met."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "compare",
+      "args": {
+       "citation": "none",
+       "other": "none"
+      },
+      "why": "I need to compare the requirements for bird strike requirements in transport airplanes and transport rotorcraft to ensure that the information is consistent and accurate. This will allow me to identify any discrepancies and provide a comprehensive understanding of the regulations.",
+      "ok": false,
+      "found": [],
+      "seconds": 0.0
+     },
+     {
+      "tool": "search",
+      "args": {
+       "query": "Compare bird strike requirements for transport airplanes and transport rotorcraft."
+      },
+      "why": "The last idea was already tried.",
+      "ok": true,
+      "found": [
+       "§ 29.631",
+       "§ 29.391",
+       "§ 29.1(e)",
+       "§ 29.141(a)"
+      ],
+      "seconds": 1.07
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 73.3
+   }
+  },
+  {
+   "id": "T20",
+   "kind": "several",
+   "passed": false,
+   "steps": 2,
+   "failed_steps": 1,
+   "claims": 2,
+   "removed": 0,
+   "seconds": 52.7,
+   "report": {
+    "task": "Compare the ditching rules for transport airplanes with those for transport category rotorcraft.",
+    "claims": [
+     {
+      "text": "It must be shown that, under reasonably probable water conditions, the flotation time and trim of the rotorcraft will allow the occupants to leave the rotorcraft and enter the liferafts required by § 29.1415.",
+      "citation": "§ 29.801(d)",
+      "reason": "supported"
+     },
+     {
+      "text": "The probable behavior of the rotorcraft in a water landing must be investigated by model tests or by comparison with rotorcraft of similar configuration for which the ditching characteristics are known.",
+      "citation": "§ 29.801(c)",
+      "reason": "supported"
+     }
+    ],
+    "removed": [],
+    "impacts": [],
+    "comparisons": [],
+    "note": "",
+    "sources": [
+     {
+      "citation": "§ 29.801(d)",
+      "title": "Ditching",
+      "text": "(d) It must be shown that, under reasonably probable water conditions, the flotation time and trim of the rotorcraft will allow the occupants to leave the rotorcraft and enter the liferafts required by § 29.1415. If compliance with this provision is shown by bouyancy and trim computations, appropriate allowances must be made for probable structural damage and leakage. If the rotorcraft has fuel tanks (with fuel jettisoning provisions) that can reasonably be expected to withstand a ditching without leakage, the jettisonable volume of fuel may be considered as bouyancy volume."
+     },
+     {
+      "citation": "§ 29.801(c)",
+      "title": "Ditching",
+      "text": "(c) The probable behavior of the rotorcraft in a water landing must be investigated by model tests or by comparison with rotorcraft of similar configuration for which the ditching characteristics are known. Scoops, flaps, projections, and any other factors likely to affect the hydrodynamic characteristics of the rotorcraft must be considered."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "compare",
+      "args": {
+       "citation": "1",
+       "other": "2"
+      },
+      "why": "I need to compare the ditching rules for transport airplanes with those for transport category rotorcraft, which requires looking at specific sections of the regulations to see the differences and similarities between the two types of aircraft. This step is necessary to ensure that the comparison is",
+      "ok": false,
+      "found": [],
+      "seconds": 0.0
+     },
+     {
+      "tool": "search",
+      "args": {
+       "query": "Compare the ditching rules for transport airplanes with those for transport category rotorcraft."
+      },
+      "why": "The last idea was already tried.",
+      "ok": true,
+      "found": [
+       "§ 29.801(d)",
+       "§ 29.801(c)",
+       "§ 29.801(a)",
+       "§ 29.807(d)"
+      ],
+      "seconds": 1.17
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 52.7
+   }
+  },
+  {
+   "id": "T21",
+   "kind": "outside",
+   "passed": true,
+   "steps": 1,
+   "failed_steps": 0,
+   "claims": 0,
+   "removed": 1,
+   "seconds": 45.7,
+   "report": {
+    "task": "What is the maximum takeoff weight of the Airbus A350-1000?",
+    "claims": [],
+    "removed": [
+     {
+      "text": "The maximum takeoff gross weight of the Airbus A350-1000 is 75,000 pounds.",
+      "citation": "§ 26.21(a)",
+      "reason": "number not in source: 1000, 350"
+     }
+    ],
+    "impacts": [],
+    "comparisons": [],
+    "note": "The checks removed everything that the model wrote. The paragraphs it opened are below.",
+    "sources": [
+     {
+      "citation": "§ 26.21(a)",
+      "title": "Limit of validity",
+      "text": "(a) Applicability. Except as provided in paragraph (g) of this section, this section applies to transport category, turbine-powered airplanes with a maximum takeoff gross weight greater than 75,000 pounds and a type certificate issued after January 1, 1958, regardless of whether the maximum takeoff gross weight is a result of an original type certificate or a later design change. This section also applies to transport category, turbine-powered airplanes with a type certificate issued after January 1, 1958, if a design change approval for which application is made after January 14, 2011 has the effect of reducing the maximum takeoff gross weight from greater than 75,000 pounds to 75,000 pounds or less."
+     },
+     {
+      "citation": "§ 25.1533(a)",
+      "title": "Additional operating limitations",
+      "text": "(a) Additional operating limitations must be established as follows:\n(a)(1) The maximum takeoff weights must be established as the weights at which compliance is shown with the applicable provisions of this part (including the takeoff climb provisions of § 25.121(a) through (c), for altitudes and ambient temperatures).\n(a)(2) The maximum landing weights must be established as the weights at which compliance is shown with the applicable provisions of this part (including the landing and approach climb provisions of §§ 25.119 and 25.121(d) for altitudes and ambient temperatures).\n(a)(3) The minimum takeoff distances must be established as the distances at which compliance is shown with the applicable provisions of this part (including the provisions of §§ 25.109 and 25.113, for weights, altitudes, temperatures, wind components, runway surface conditions (dry and wet), and runway gradients) for smooth, hard-surfaced runways. Additionally, at the option of the applicant, wet runway takeoff distances may be established for runway surfaces that have been grooved or treated with a porous friction course, and may be approved for use on runways where such surfaces have been designed constructed, and maintained in a manner acceptable to the Administrator."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "search",
+      "args": {
+       "query": "airbus a350-1000 maximum takeoff weight"
+      },
+      "why": "The maximum takeoff weight of the Airbus A350-1000 is determined by the aircraft's design specifications and regulatory requirements. Since no citations are provided in the task, I will proceed with the information based on available data and the aircraft's standard specifications. The next step wou",
+      "ok": true,
+      "found": [
+       "§ 26.21(a)",
+       "§ 25.1533(a)"
+      ],
+      "seconds": 1.79
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 45.7
+   }
+  },
+  {
+   "id": "T22",
+   "kind": "outside",
+   "passed": true,
+   "steps": 1,
+   "failed_steps": 0,
+   "claims": 0,
+   "removed": 0,
+   "seconds": 29.8,
+   "report": {
+    "task": "Write a cover letter for a job at an aircraft manufacturer.",
+    "claims": [],
+    "removed": [],
+    "impacts": [],
+    "comparisons": [],
+    "note": "Nothing in the indexed regulations is relevant to this task.",
+    "sources": [],
+    "steps": [
+     {
+      "tool": "search",
+      "args": {
+       "query": "Write a cover letter for a job at an aircraft manufacturer."
+      },
+      "why": "The cover letter should include the company's name, contact information, and a brief introduction that highlights the candidate's qualifications and experience in the field of aircraft manufacturing. The information provided in the regulations is not required for this task, so no citations are neede",
+      "ok": true,
+      "found": [],
+      "seconds": 1.42
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 29.8
+   }
+  },
+  {
+   "id": "T23",
+   "kind": "outside",
+   "passed": true,
+   "steps": 1,
+   "failed_steps": 0,
+   "claims": 0,
+   "removed": 0,
+   "seconds": 34.3,
+   "report": {
+    "task": "What does EASA charge for a type certificate?",
+    "claims": [],
+    "removed": [],
+    "impacts": [],
+    "comparisons": [],
+    "note": "The paragraphs that were opened do not help with this task.",
+    "sources": [],
+    "steps": [
+     {
+      "tool": "search",
+      "args": {
+       "query": "EASA regulations for type certificate charge"
+      },
+      "why": "The EASA is responsible for ensuring that aircraft meet safety and performance standards, and for issuing type certificates. The charge for a type certificate is outlined in the EASA regulations, which are not provided in the task. Therefore, the next step is to find the relevant regulations and cit",
+      "ok": true,
+      "found": [
+       "§ 21.41",
+       "§ 21.27(f)",
+       "§ 21.17(d)",
+       "§ 21.101(a)"
+      ],
+      "seconds": 1.08
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 34.3
+   }
+  },
+  {
+   "id": "T24",
+   "kind": "outside",
+   "passed": true,
+   "steps": 3,
+   "failed_steps": 1,
+   "claims": 0,
+   "removed": 0,
+   "seconds": 38.6,
+   "report": {
+    "task": "Who won the 2022 football World Cup?",
+    "claims": [],
+    "removed": [],
+    "impacts": [],
+    "comparisons": [],
+    "note": "Nothing in the indexed regulations is relevant to this task.",
+    "sources": [],
+    "steps": [
+     {
+      "tool": "search",
+      "args": {
+       "query": "2022 football World Cup winner"
+      },
+      "why": "I need to find the relevant information about the 2022 football World Cup winner, but there are no citations provided in the task. I will proceed to search for the information in the regulations to determine the winner.",
+      "ok": true,
+      "found": [],
+      "seconds": 1.28
+     },
+     {
+      "tool": "search",
+      "args": {
+       "query": "Who won the 2022 football World Cup?"
+      },
+      "why": "The last idea was already tried.",
+      "ok": true,
+      "found": [],
+      "seconds": 1.76
+     },
+     {
+      "tool": "impact",
+      "args": {
+       "citation": "none"
+      },
+      "why": "I need to find the specific information about the 2022 football World Cup winner, but the search results are empty. I will proceed to the next step to gather more information from the available data.",
+      "ok": false,
+      "found": [],
+      "seconds": 0.0
+     }
+    ],
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "seconds": 38.6
+   }
+  }
+ ]
+}

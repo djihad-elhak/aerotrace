@@ -1,0 +1,40 @@
+# Adds the question service, Prometheus and Grafana to the platform. From the project root:
+#   docker compose --env-file lab/deploy/.env -f lab/deploy/docker-compose.yml -f ops/monitoring/docker-compose.yml up -d --build
+# Grafana: http://127.0.0.1:3000 (only from the server itself, or through an SSH tunnel)
+# Paths below start from lab/deploy, the folder of the first file.
+services:
+  app:
+    environment: { LAB_METRICS_PORT: "9100" }
+    networks: [edge, data, metrics]
+  answers:
+    build: { context: ../.., dockerfile: lab/deploy/Dockerfile, target: answers }
+    restart: unless-stopped
+    environment:
+      AEROTRACE_METRICS_PORT: "9101"
+      AEROTRACE_LLM_URL: ${AEROTRACE_LLM_URL:-}
+      AEROTRACE_LLM_MODEL: ${AEROTRACE_LLM_MODEL:-default}
+    volumes: ["answers_audit:/data"]
+    ports: ["127.0.0.1:8000:8000"]
+    networks: [edge, metrics]
+  prometheus:
+    image: prom/prometheus:v3.0.1
+    restart: unless-stopped
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=30d"]
+    volumes: ["../../ops/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro", "../../ops/monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro", "prometheus_data:/prometheus"]
+    networks: [metrics]
+  grafana:
+    image: grafana/grafana:11.4.0
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?set GRAFANA_PASSWORD in lab/deploy/.env}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes: ["../../ops/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro", "../../ops/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro", "grafana_data:/var/lib/grafana"]
+    ports: ["127.0.0.1:3000:3000"]
+    networks: [metrics, edge]
+networks:
+  metrics: { internal: true }
+volumes:
+  answers_audit:
+  prometheus_data:
+  grafana_data:

@@ -1,0 +1,58 @@
+# After the tests pass on main: build the image, publish it, update Azure, check the live site.
+name: deploy
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+concurrency: { group: deploy, cancel-in-progress: false }
+permissions: { contents: read }
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+  COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
+jobs:
+  image:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    outputs: { name: "${{ steps.tag.outputs.name }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.COMMIT }}" }
+      - id: tag   # image names must be lower case
+        run: |
+          name=$(echo "$IMAGE" | tr '[:upper:]' '[:lower:]')
+          echo "name=$name:$COMMIT" >> "$GITHUB_OUTPUT"; echo "latest=$name:latest" >> "$GITHUB_OUTPUT"
+      - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - run: docker build -f lab/deploy/Dockerfile -t "${{ steps.tag.outputs.name }}" -t "${{ steps.tag.outputs.latest }}" --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" .
+      - run: docker push "${{ steps.tag.outputs.name }}" && docker push "${{ steps.tag.outputs.latest }}"
+  azure:
+    needs: image
+    if: vars.AZURE_CLIENT_ID != ''   # skipped until Terraform has created the site
+    runs-on: ubuntu-latest
+    permissions: { contents: read, id-token: write }
+    steps:
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Remember the current image
+        id: old
+        run: echo "image=$(az containerapp show -n aerotrace -g rg-aerotrace --query 'properties.template.containers[0].image' -o tsv)" >> "$GITHUB_OUTPUT"
+      - run: az containerapp update -n aerotrace -g rg-aerotrace --image "${{ needs.image.outputs.name }}" -o none
+      - name: Check the live site
+        run: |
+          for i in $(seq 30); do
+            live=$(az containerapp revision list -n aerotrace -g rg-aerotrace --query "[?properties.active && properties.runningState=='Running'].properties.template.containers[0].image" -o tsv)
+            if echo "$live" | grep -qF "${{ needs.image.outputs.name }}" && curl -fsS --max-time 60 "${{ vars.APP_URL }}/api/health" | grep -q '"demo":true'; then
+              curl -fsS -X POST -H "Origin: ${{ vars.APP_URL }}" "${{ vars.APP_URL }}/api/auth/demo" -o /dev/null && exit 0
+            fi
+            curl -s --max-time 30 "${{ vars.APP_URL }}/api/health" -o /dev/null || true   # wakes a sleeping site
+            sleep 10
+          done
+          exit 1
+      - name: Go back to the previous image
+        if: failure() && steps.old.outputs.image != ''
+        run: az containerapp update -n aerotrace -g rg-aerotrace --image "${{ steps.old.outputs.image }}" -o none

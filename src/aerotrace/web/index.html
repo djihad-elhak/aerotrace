@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AeroTrace</title>
+<style>
+:root{--bg:#f4f6f7;--panel:#fff;--ink:#14212b;--soft:#52646f;--line:#d5dde1;--accent:#0b5c7a;--accent-soft:#e3f0f5;
+--ok:#1c6b45;--warn:#8a5200;--warn-soft:#fdf2df;--stop:#9b2c2c;--stop-soft:#fbeaea}
+@media (prefers-color-scheme:dark){:root{--bg:#0f171c;--panel:#17222a;--ink:#e6edf1;--soft:#9db0bb;--line:#2b3a44;--accent:#6fc3e0;
+--accent-soft:#1b323d;--ok:#7fd0a5;--warn:#f0c070;--warn-soft:#33291a;--stop:#f0a0a0;--stop-soft:#3a2222}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header{border-bottom:1px solid var(--line);background:var(--panel)}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+h1{font-size:1.25rem;margin:0}
+#info{color:var(--soft);font-size:.875rem}
+[role=tablist]{display:flex;gap:4px;margin:24px 0 16px}
+[role=tab]{border:1px solid transparent;background:none;color:var(--soft);font:inherit;padding:8px 14px;border-radius:6px;cursor:pointer}
+[role=tab][aria-selected=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+form{display:flex;gap:8px}
+input{flex:1;min-width:0;font:inherit;color:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+button.go{font:inherit;font-weight:600;border:0;border-radius:6px;padding:10px 20px;background:var(--accent);color:var(--panel);cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{color:var(--soft);font-size:.9rem;margin:10px 0 0}
+.hint button{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;text-align:left}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0}
+.status{font-weight:600;margin:0 0 8px}
+.answered .status{color:var(--ok)}.extract .status{color:var(--warn)}.refused .status,.error .status{color:var(--stop)}
+.refused,.error{background:var(--stop-soft)}.extract{background:var(--warn-soft)}
+.claim{margin:0 0 10px;font-size:1.06rem}
+.cite{font-weight:600;color:var(--accent);white-space:nowrap}
+.removed{color:var(--soft);font-size:.92rem;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+h2{font-size:1rem;margin:28px 0 6px}
+h2+p{margin:0 0 8px;color:var(--soft);font-size:.92rem}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer}
+.reg{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;font-size:.95rem}
+.label{margin:14px 0 0;color:var(--soft);font-size:.85rem}
+.score{color:var(--soft);font-size:.85rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{text-align:left;padding:7px 14px 7px 0;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600;border-top:0}
+[hidden]{display:none!important}
+footer{color:var(--soft);font-size:.85rem;margin:40px 0 28px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>AeroTrace</h1><span id="info">Connecting…</span></div></header>
+<main class="wrap">
+  <div role="tablist" aria-label="Function">
+    <button role="tab" id="t-ask" aria-selected="true" aria-controls="p-ask">Ask a question</button>
+    <button role="tab" id="t-impact" aria-selected="false" aria-controls="p-impact" tabindex="-1">Change impact</button>
+  </div>
+  <section id="p-ask" role="tabpanel" aria-labelledby="t-ask">
+    <form id="f-ask"><input id="q" aria-label="Question" required minlength="3" maxlength="1000" placeholder="Ask about an airworthiness requirement"><button class="go">Ask</button></form>
+    <p class="hint">Try: <button type="button" data-q="How heavy is the bird that the tail of a transport airplane must survive hitting?">How heavy a bird must an airliner tail survive?</button></p>
+    <div id="r-ask" aria-live="polite"></div>
+  </section>
+  <section id="p-impact" role="tabpanel" aria-labelledby="t-impact" hidden>
+    <form id="f-impact"><input id="c" aria-label="Changed requirement" required maxlength="60" placeholder="Changed paragraph, for example 25.1309(b)"><button class="go">Analyse</button></form>
+    <p class="hint">Try: <button type="button" data-c="25.1309(b)">25.1309(b)</button>, system safety of transport airplanes</p>
+    <div id="r-impact" aria-live="polite"></div>
+  </section>
+  <footer>Text of 14 CFR as amended to July 24, 2026. A research prototype: always check the official source before a compliance decision.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const tabs=['ask','impact'];
+function select(name){for(const t of tabs){const on=t===name;$('t-'+t).setAttribute('aria-selected',on);$('t-'+t).tabIndex=on?0:-1;$('p-'+t).hidden=!on}}
+for(const t of tabs){$('t-'+t).onclick=()=>select(t);
+  $('t-'+t).onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const o=tabs.find(x=>x!==t);select(o);$('t-'+o).focus()}}}
+async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(typeof d.detail==='string'?d.detail:'The request was not accepted. Check the input.');return d}
+function run(form,out,call,render){form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector('.go'),label=b.textContent;
+  b.disabled=true;b.textContent='Working…';
+  try{out.replaceChildren(...render(await call()))}
+  catch(err){const c=el('div','card error');c.append(el('p','status','No result'),el('p','',err.message));out.replaceChildren(c)}
+  finally{b.disabled=false;b.textContent=label}}}
+const STATUS={answered:'Grounded in the cited text. Compare it with the official wording below.',extract:'No generated answer passed the checks. This is the most relevant text, word for word.',refused:'Not answered'};
+function renderAsk(d){const c=el('div','card '+d.status);c.append(el('p','status',STATUS[d.status]));
+  if(d.status==='answered')for(const x of d.claims){const p=el('p','claim',x.text+' ');p.append(el('span','cite',x.citation));c.append(p)}
+  else c.append(el('div','reg',d.text));
+  if(d.status==='answered')for(const x of d.sources)c.append(el('p','label','Official text of '+x.citation),el('div','reg',x.text));
+  for(const x of d.rejected)c.append(el('p','removed','Removed claim: “'+x.text+'” ('+x.reason+')'));
+  const h=el('h2','',d.status==='refused'?'Closest passages, for information':'Passages read');
+  const list=d.passages.map((p,i)=>{const s=el('details');const m=el('summary');
+    m.append(el('span','cite',p.citation),' '+p.title+' ',el('span','score','relevance '+p.score));s.append(m,el('div','reg',p.text));return s});
+  return [c,h,...list]}
+function table(rows,cols){const w=el('div','scroll'),t=el('table'),hr=el('tr');cols.forEach(c=>hr.append(el('th','',c[0])));t.append(hr);
+  for(const r of rows){const tr=el('tr');cols.forEach(([,k],i)=>tr.append(el('td',i?'':'cite',r[k])));t.append(tr)}w.append(t);return w}
+function renderImpact(d){const c=el('div','card');c.append(el('p','status',d.changed+' '+d.title),
+    el('p','',d.direct.length+' requirement(s) cite this paragraph; '+d.transitive.length+' more depend on them; '+d.test_sheets.length+' test sheet(s) to look at.'));
+  const out=[c];
+  const block=(title,note,rows,cols)=>{if(rows.length)out.push(el('h2','',title),el('p','',note),table(rows,cols))};
+  block('Directly affected','These paragraphs cite the changed text.',d.direct,[['Requirement','citation'],['Title','title']]);
+  block('Test sheets','Demonstration data, not real test sheets.',d.test_sheets,[['Sheet','id'],['Title','title'],['Action','impact']]);
+  block('Indirectly affected','These paragraphs cite a directly affected one.',d.transitive,[['Requirement','citation'],['Title','title'],['Through','via']]);
+  block('Worth a look','No explicit citation, but the text is similar. For an engineer to judge.',d.suggested,[['Section','citation'],['Title','title'],['Similarity','similarity']]);
+  return out}
+run($('f-ask'),$('r-ask'),()=>post('ask',{question:$('q').value}),renderAsk);
+run($('f-impact'),$('r-impact'),()=>post('impact',{citation:$('c').value}),renderImpact);
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.q;$('f-ask').requestSubmit()});
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{$('c').value=b.dataset.c;$('f-impact').requestSubmit()});
+fetch('health').then(r=>r.json()).then(d=>{$('info').textContent=d.sections.toLocaleString('en')+' sections, '+d.references.toLocaleString('en')+' cross-references, model: '+d.model}).catch(()=>{$('info').textContent='Server not reachable'});
+</script>
+</body>
+</html>
